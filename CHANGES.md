@@ -138,8 +138,9 @@ the design are in [docs/design.md](docs/design.md).
   now scrolls with Up and Down to show them). Old saves move a dragon ring worn as an accessory to the ring slot.
 - **Dragon Magic for whoever wears the ring.** A member wearing a dragon ring casts its spell from Special in their
   own pose, with the ring's effect on the enemies. Jian no longer needs the ring in an accessory slot.
-- **Cards are used from Special**, not the Item command: the worn card shows in the list with its uses left, each
-  use takes 100 of its points and no MP, and a card at 0 points stays in the bag. The battle Item command opens
+- **Cards are used from Special**, not the Item command: the worn card shows in the list with its uses left out of
+  its full uses (such as 19/20) and says what it does, each use takes 100 of its points and no MP, and a card at 0
+  points stays in the bag. The battle Item command opens
   the item list directly.
 - **Cards follow the skill rules**: one stage per stat change, a 70% chance for sleep, paralysis, or stone, and a
   pick that would change nothing is refused. See Skills for how a card enhances a matching skill.

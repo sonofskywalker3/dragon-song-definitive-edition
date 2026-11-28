@@ -1013,3 +1013,21 @@ differs between the editions). 86 matched their last verified run outright. The 
 
 Not covered by this pass: real hardware (the 3DS), `test_card_leave` (11.4: the plan no longer reaches its leave),
 Shaitan, Phantom on a boss, and a card's blind or poison missing a boss.
+
+### 11.19 The card entry's number and description (from the 3DS test, 2026-11-28)
+
+The 3DS test asked for the card entry to say what the worn card does, not "Use the card in your slot", and to show
+the uses left out of the full uses. feat_card_bar.py:
+
+- Description: func_02044fec reads a 61-byte record at `base + id * 0x3D`; with the spell list up (menu +0x84 not
+  0) the base is the spell descriptions' ([0x020B8710] = sysmenupack 61 + 0x24), and the item descriptions are
+  loaded for the battle as well ([0x020B871C] = sysmenupack 58 + 0x346). cave_card_desc, in place of `mov r7, #0`
+  at 0x02045048 after the base is set, points sb at the worn card's item record for spell 63: the card's own text
+  from card_text.py, the same the Cards equip page shows.
+- Number: cave_card_bar_draw in place of the cost's `bl func_02045208` (0x02044E98) draws, for spell 63, the full
+  uses (full points / 100) at the last column, a slash (code 0x2F, a glyph of the battle font: codes 0x1C to 0x2F
+  are 「」『』()&"=。, a note, a degree mark, %, and /), and the uses left (cave_card_bar's r3) before it.
+- **Seen**: `test_card_use` (Quetzalcoatl at 2000: "Quetzalcoatl 20/20", "Lowers ATK of one enemy"; the use opens the
+  enemy grid and takes 100 points), `test_card_bar_left` (900 points: "9/20"), `test_card_bar_short` (Bealzebub,
+  900 full points, at 500: "Bealzebub 5/9", "One ally never misses"); Healing Water still shows "4" and "Heal one
+  ally". The code is in the main RAM block.

@@ -1,0 +1,23 @@
+# cards: the card entry's name bar with uses left below full (docs/plan-cards.md 11.19). As test_card_use, the
+# Quetzalcoatl card at 900 points: cu_pick shows "Quetzalcoatl 9/20". Run with --save.
+include party2_strong
+poke u8 0x0213BA1B 1
+poke u16 0x020B48AC 900
+poke u16 0x020B46FE 236
+wait 270
+watch u32 0x0228E8E4 lucia_mp
+watch u16 0x020B48AC points
+press A 8
+wait 50
+press A 8
+wait 60
+press A 8
+wait 60
+press Right 8
+wait 50
+press A 8
+wait 60
+shot cu_list
+press Down 8
+wait 30
+shot cu_pick
