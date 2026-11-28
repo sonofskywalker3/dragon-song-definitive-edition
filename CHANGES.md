@@ -140,8 +140,7 @@ the design are in [docs/design.md](docs/design.md).
   own pose, with the ring's effect on the enemies. Jian no longer needs the ring in an accessory slot.
 - **Cards are used from Special**, not the Item command: the worn card shows in the list with its uses left out of
   its full uses (such as 19/20) and says what it does, each use takes 100 of its points and no MP, and a card at 0
-  points stays in the bag. The battle Item command opens
-  the item list directly.
+  points stays in the bag. The battle Item command opens the item list directly.
 - **Cards follow the skill rules**: one stage per stat change, a 70% chance for sleep, paralysis, or stone, and a
   pick that would change nothing is refused. See Skills for how a card enhances a matching skill.
 - **The bestiary** (the System list's Bestiary plank) shows the cards you have found, with each card's level.
@@ -259,7 +258,7 @@ the Classic edition plus the rewrite: the new narration, the new wake-up, and th
 releases were a single patch with the rewritten opening, like today's Retold edition. (The editions were first
 published as Engine and Story; the names changed the same day.)
 
-### v0.1.7 (not released yet)
+### v0.1.7 (2026-11-28)
 
 - **The card overhaul** (see Cards and rings, and Skills): a ring slot and a card slot for every member, Dragon
   Magic for whoever wears the ring, cards used from Special for points and recharged by fighting, cards that
@@ -270,7 +269,7 @@ published as Engine and Story; the names changed the same day.)
   fixes and leave out the battle changes you do not want. Retold's party chat on Y is one of the switches (off by
   default). The page can still save a .bps patch of what it builds.
 - Skills learned by level for Jian, Gabryel, Rufus, and Flora, in both editions (see Skills). Jian's Stone
-  Throw uses his throwing animation and Gabryel's Savage Rush her double claw, both in the original game but
+  Throw uses his throwing animation and Gabryel's Double Strike her double claw, both in the original game but
   never used.
 - Lucia and Flora each have their own spell levels; Flora learns Miracle Tears at 32. Neither healer casts
   Quick, Grand Weapon, or Grand Shell any more: those are Rufus's orders now.
