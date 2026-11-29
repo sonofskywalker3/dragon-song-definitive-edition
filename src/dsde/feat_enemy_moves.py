@@ -387,10 +387,84 @@ def swap_feature(
     )
 
 
+# ---- quick-steps: the glides' sink and emerge play every third cel ---------------------------------------
+# The sink (animation sequence 5) and emerge (4) of the glide scripts are long animations of one-frame cels
+# once enemy-sprite-speed runs them at 3x (Shaitan 40 frames each, four per turn), and the sprite advances
+# at most one cel per update (func_02031e08), so a faster rate cannot shorten them, and capping them popped
+# the enemy in and out. Here the cel step itself advances CEL_SKIP cels for the acting copy while its cut
+# glide script is on a sink or emerge step: the whole animation still plays, from its first cel to its last.
+# Measured on Fast (docs/plan-enemy-attacks.md, "Glide sink and emerge"): Shaitan 215 -> 119 frames, no pop.
+CEL_STEP = 0x02032088  # func_02031e08, forward animation: add r1, r1, #1 (r1 = cel, r6 = battler, r5 = index)
+CEL_STEP_WORD = 0xE2811001
+CEL_COUNT = 0x02032AAC  # r0 = the animation (battler + 0xF4) -> its cel count
+CEL_SKIP = 3
+ACTING_COPY = 12
+FOLLOW_UP_COPY = 13
+STEP_FIELD = 0xCC
+SEQ_HALF = 6  # a step's word 1, upper half: the animation sequence
+EMERGE_SEQ = 4
+SINK_SEQ = 5
+GLIDES = (0x020955E0, 0x02095820)
+
+
+def cel_skip_asm(prefix: str) -> str:
+    first, second = (label(prefix, s) for s in GLIDES)
+    return f"""
+    add   r1, r1, #1
+    cmp   r5, #{ACTING_COPY}
+    cmpne r5, #{FOLLOW_UP_COPY}
+    bxne  lr
+    push  {{r0, r2, r3, r4, r5, lr}}
+    mov   r4, r1
+    ldr   r3, [r6, #{SCRIPT_FIELD:#x}]
+    ldr   ip, cs_first
+    cmp   r3, ip
+    ldrne ip, cs_second
+    cmpne r3, ip
+    bne   cs_done
+    ldrsh ip, [r6, #{STEP_FIELD:#x}]
+    add   r3, r3, ip, lsl #4
+    ldrh  r3, [r3, #{SEQ_HALF}]
+    cmp   r3, #{EMERGE_SEQ}
+    cmpne r3, #{SINK_SEQ}
+    bne   cs_done
+    bl    {CEL_COUNT:#x}
+    lsl   r0, r0, #16
+    lsr   r0, r0, #16
+    add   r4, r4, #{CEL_SKIP - 1}
+    cmp   r4, r0
+    movhi r4, r0
+cs_done:
+    mov   r1, r4
+    pop   {{r0, r2, r3, r4, r5, pc}}
+cs_first:
+    .word ${{{first}}}
+cs_second:
+    .word ${{{second}}}
+"""
+
+
+def cel_skip_parts(prefix: str) -> tuple:
+    return (
+        CaveCode(
+            f"cave_{prefix}_cel_skip",
+            cel_skip_asm(prefix),
+            "glide sink and emerge: every third cel",
+        ),
+        AsmPatch(
+            CEL_STEP,
+            CEL_STEP + 4,
+            CEL_STEP_WORD,
+            CEL_STEP_WORD,
+            f"bl ${{cave_{prefix}_cel_skip}}",
+            "glide sink and emerge: every third cel on Fast and Faster",
+        ),
+    )
+
+
 ENEMY_SHORT_MOVES = swap_feature("enemy-short-moves", "esm", SHORT_MOVES)
-ENEMY_QUICK_STEPS = swap_feature(
-    "enemy-quick-steps", "eqs", QUICK_STEPS, QUICK_ROW_VARIANTS
-)
+_QUICK = swap_feature("enemy-quick-steps", "eqs", QUICK_STEPS, QUICK_ROW_VARIANTS)
+ENEMY_QUICK_STEPS = Feature(_QUICK.name, (*_QUICK.patches, *cel_skip_parts("eqs")))
 # label prefix -> cuts, for the recorder (dsde.enemy_anims_run) to decode cut scripts in ITCM
 CUT_SETS = {
     "esm": SHORT_MOVES,

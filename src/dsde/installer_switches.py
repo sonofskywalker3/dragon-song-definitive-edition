@@ -302,8 +302,8 @@ SWITCHES: tuple[Switch, ...] = (
         30,
         BATTLES,
         "Shorter enemy steps",
-        "On Fast, enemies hop once instead of four times, glide less, and crouch and land quicker. Every swing "
-        "and hit is kept whole.",
+        "On Fast, enemies hop once instead of four times, glide less, sink and rise faster, and crouch and land "
+        "quicker. Every swing and hit is kept whole.",
         ("enemy-quick-steps",),
     ),
     Switch(

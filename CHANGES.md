@@ -100,7 +100,8 @@ the design are in [docs/design.md](docs/design.md).
 - **Picking Auto switches the battle speed to Faster.** R still changes it.
 - **Monsters attack faster on Fast.** Every enemy's turn is cut: the acting monster animates at the same speed
   as the party, its spell effects run faster, four hops become one, glides are shorter, and crouches and
-  landings are trimmed. The swing, the hit, and the charge-up of every spell are kept whole, so nothing lands
+  landings are trimmed. Monsters that sink into the ground and rise next to you (Dagon, Shaitan, Phantom, Ghoula,
+  and Morus) sink and rise three times as fast. The swing, the hit, and the charge-up of every spell are kept whole, so nothing lands
   before you see it. A typical enemy turn went from 166 frames to 58 (the Ice Mongrel's eight-hop attack from
   339 to 58). Normal keeps the original timing.
 
@@ -264,6 +265,9 @@ published as Engine and Story; the names changed the same day.)
 ### Not released yet
 
 - Custom can build the card overhaul without the new skills (it used to need them).
+- Monsters that sink into the ground and rise next to you (Dagon, Shaitan, Phantom, Ghoula, and Morus) sink and
+  rise three times as fast on Fast and Faster, so their turns are about 40% shorter (Shaitan's from about 3.6
+  seconds to 2).
 
 ### v0.1.7 (2026-11-28)
 
