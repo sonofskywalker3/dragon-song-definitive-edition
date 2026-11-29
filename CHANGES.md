@@ -262,7 +262,7 @@ the Classic edition plus the rewrite: the new narration, the new wake-up, and th
 releases were a single patch with the rewritten opening, like today's Retold edition. (The editions were first
 published as Engine and Story; the names changed the same day.)
 
-### Not released yet
+### v0.1.8 (2026-11-29)
 
 - Custom can build the card overhaul without the new skills (it used to need them).
 - Monsters that sink into the ground and rise next to you (Dagon, Shaitan, Phantom, Ghoula, and Morus) sink and

@@ -37,7 +37,7 @@ word for word, **Retold**, which adds the rewrite (still in progress), or **Cust
   </tr>
 </table>
 
-This is an early beta (v0.1.7). A lot of the systems work is done, and more is coming as playtesting turns up
+This is an early beta (v0.1.8). A lot of the systems work is done, and more is coming as playtesting turns up
 what still drags, such as trimming the fluff from enemy attack animations. Work on the story has started too:
 better character development, smoother rough edges, and no more retcons or contradictions with Lunar 1 and 2.
 Feedback is welcome in [Issues](../../issues).
@@ -197,7 +197,7 @@ You need your own copy of the game. This repo never contains the ROM or anything
    SHA-1s of its Classic and Retold ROMs for the release notes:
 
    ```
-   uv run python -m dsde.installer_web --release 0.1.7
+   uv run python -m dsde.installer_web --release 0.1.8
    ```
 
    The Classic dialogue check on its own, for any build (it lists every changed script message and fails unless

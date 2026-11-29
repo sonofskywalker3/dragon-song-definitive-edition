@@ -2,7 +2,7 @@
 
     uv run python -m dsde.installer_pack           # first, the pack
     uv run python -m dsde.installer_web            # -> build/installer/dsde-installer.html
-    uv run python -m dsde.installer_web --release 0.1.7    # a release: see `release`
+    uv run python -m dsde.installer_web --release 0.1.8    # a release: see `release`
 
 The page runs the same Python engine (dsde.installer) in the browser with Pyodide, so the ROM never leaves the
 player's computer. It works opened straight from disk; Pyodide itself loads from its CDN.
