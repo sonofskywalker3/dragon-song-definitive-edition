@@ -78,11 +78,11 @@ def _all_targets(spell: int) -> bool:
     return bool(BY_SPELL[spell].target & ALL_TARGETS)
 
 
-def boost_table(poison_turns: bool = True) -> bytes:
+def boost_table(poison_turns: bool = True, skills: bool = True) -> bytes:
     """Two bytes per spell id: the card that enhances it (card - FIRST_CARD, 0xFF for none) and the uses an
     enhanced cast takes."""
     rows = [(NO_CARD, 0)] * SPELL_COUNT
-    for card, spells in active_boosts(poison_turns).items():
+    for card, spells in active_boosts(poison_turns, skills).items():
         for spell in spells:
             uses = ALL_TARGET_USES if _all_targets(spell) else ONE_TARGET_USES
             rows[spell] = (card - FIRST_CARD, uses)
@@ -238,11 +238,11 @@ bn_buffer:
 """
 
 
-def boost_table_patch(poison_turns: bool) -> CaveCode:
-    """The enhancing cards' table, which depends on poison-turns (cards_data.active_boosts): glue."""
+def boost_table_patch(poison_turns: bool, skills: bool = True) -> CaveCode:
+    """The enhancing cards' table, which depends on poison-turns and the skills (cards_data.active_boosts): glue."""
     return CaveCode(
         "cave_card_boosts",
-        f"    .byte {byte_list(boost_table(poison_turns))}\n    .align 2\n",
+        f"    .byte {byte_list(boost_table(poison_turns, skills))}\n    .align 2\n",
         "the skills each card enhances",
     )
 

@@ -144,6 +144,9 @@ the design are in [docs/design.md](docs/design.md).
 - **Cards follow the skill rules**: one stage per stat change, a 70% chance for sleep, paralysis, or stone, and a
   pick that would change nothing is refused. See Skills for how a card enhances a matching skill.
 - **The bestiary** (the System list's Bestiary plank) shows the cards you have found, with each card's level.
+- **Custom can build the card overhaul without the new skills.** Then nobody learns a skill, Jian, Gabryel, and
+  Rufus still use a worn card from Special, and every card works as its basic version, except that Namia, Shaitan,
+  and Vitra still enhance Lucia's and Flora's own healing spells.
 
 ## Skills
 
@@ -257,6 +260,10 @@ gameplay, interface, and pacing change and keeps the original story and dialogue
 the Classic edition plus the rewrite: the new narration, the new wake-up, and the story work to come. Earlier
 releases were a single patch with the rewritten opening, like today's Retold edition. (The editions were first
 published as Engine and Story; the names changed the same day.)
+
+### Not released yet
+
+- Custom can build the card overhaul without the new skills (it used to need them).
 
 ### v0.1.7 (2026-11-28)
 

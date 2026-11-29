@@ -377,7 +377,7 @@ SWITCHES: tuple[Switch, ...] = (
         SPELLS,
         "Level-learned skills for Jian, Gabryel, Rufus, and Flora",
         "Skills learned by level and cast from Special for MP.",
-        ("skills",),
+        ("skill-engine", "skills"),
         needs=(24,),
     ),
     Switch(
@@ -406,8 +406,8 @@ SWITCHES: tuple[Switch, ...] = (
         CARDS,
         "Card system overhaul",
         "Equip monster cards to use them in battle or power up skills; they recharge as you fight.",
-        ("cards",),
-        needs=(40,),
+        ("skill-engine", "cards"),
+        needs=(24,),
     ),
     Switch(
         45,

@@ -20,7 +20,8 @@ Put together from:
 - feat_card_drops.py: a species' first won battle gives its card, later kills recharge it, boss cards always drop;
 - card_text.py: what each card says on the Cards equip page.
 
-Needs skills (the Special list, the learn levels, and the rules a card shares with the skills).
+Needs skill-engine (the Special list and the rules a card shares with the skills), not the skills switch: without
+it nobody learns a skill, so the only enhancing cards are the healers' (cards_data.active_boosts).
 """
 
 from dsde.card_text import card_text_patches
@@ -60,15 +61,21 @@ CARDS = Feature(
     ),
 )
 POISON_TURNS_NAME = "poison-turns"
+SKILLS_NAME = "skills"
 
 
 def card_boosts(mix: frozenset[str]) -> Feature:
-    """The enhancing cards' table, who upgrades each card, and the card text, for whether poison-turns is chosen
-    (glue, features.GLUE)."""
+    """The enhancing cards' table, who upgrades each card, and the card text, for whether poison-turns and the
+    skills are chosen (glue, features.GLUE)."""
     poison = POISON_TURNS_NAME in mix
+    skills = SKILLS_NAME in mix
     return Feature(
         "card-boosts",
-        (boost_table_patch(poison), learners_patch(poison), *card_text_patches(poison)),
+        (
+            boost_table_patch(poison, skills),
+            learners_patch(poison, skills),
+            *card_text_patches(poison, skills),
+        ),
     )
 
 

@@ -186,13 +186,17 @@ BOOSTS: dict[int, tuple[int, ...]] = {
 }
 
 
-def active_boosts(poison_turns: bool) -> dict[int, tuple[int, ...]]:
+def active_boosts(
+    poison_turns: bool, skills: bool = True
+) -> dict[int, tuple[int, ...]]:
     """The enhancing cards for a build. Without poison-turns no card enhances a poison skill: its strong poison
-    (10% a turn) would last the whole battle (Jeff, 2026-11-26), so Shreeker is then a plain card."""
+    (10% a turn) would last the whole battle (Jeff, 2026-11-26), so Shreeker is then a plain card. Without the
+    skills switch nobody learns a skill, so only the cards that enhance the healers' own spells are left."""
     return {
         card: spells
         for card, spells in BOOSTS.items()
-        if poison_turns or card != SHREEKER
+        if (poison_turns or card != SHREEKER)
+        and (skills or all(spell in GAME_SPELLS for spell in spells))
     }
 
 

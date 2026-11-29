@@ -210,10 +210,11 @@ def _records_asm(arm9: bytes) -> str:
     return _bytes_asm(records)
 
 
-def _learners_asm(poison_turns: bool = True) -> str:
+def _learners_asm(poison_turns: bool = True, skills: bool = True) -> str:
     """Who upgrades each card: the members who learn its paired skill, and only for a card that enhances
-    (cards_data.active_boosts), so without poison-turns Shreeker stays a plain card for everyone."""
-    enhancing = active_boosts(poison_turns)
+    (cards_data.active_boosts), so without poison-turns Shreeker stays a plain card for everyone, and without the
+    skills switch only the healers' cards have learners."""
+    enhancing = active_boosts(poison_turns, skills)
     by_card = {
         pair.card: pair
         for pair in PAIRS
@@ -589,8 +590,10 @@ def target_patches() -> tuple:
     )
 
 
-def learners_patch(poison_turns: bool) -> CaveCode:
-    """The learners table, which follows poison-turns (glue, feat_cards.card_boosts)."""
+def learners_patch(poison_turns: bool, skills: bool = True) -> CaveCode:
+    """The learners table, which follows poison-turns and the skills (glue, feat_cards.card_boosts)."""
     return CaveCode(
-        "cave_card_learners", _learners_asm(poison_turns), "who upgrades each card"
+        "cave_card_learners",
+        _learners_asm(poison_turns, skills),
+        "who upgrades each card",
     )

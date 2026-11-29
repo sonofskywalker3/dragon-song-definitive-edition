@@ -157,7 +157,7 @@ def _learns(member: int, spell: int) -> int | None:
 
 @cache
 def _power_ups(
-    poison_turns: bool = True,
+    poison_turns: bool = True, skills: bool = True
 ) -> tuple[list[tuple[int, int, int, int]], list[bytes]]:
     """(table entries, extra records): per card and member, the card's skills in their kit, highest first; the
     lowest shows from level index 0, so a member who will learn the skill sees it named before they do. A member
@@ -165,7 +165,7 @@ def _power_ups(
     names = list(LINES)
     entries: list[tuple[int, int, int, int]] = []
     extra: list[bytes] = []
-    for card, spells in active_boosts(poison_turns).items():
+    for card, spells in active_boosts(poison_turns, skills).items():
         first_line = LINES[names[card - FIRST_CARD]][0]
         for member in range(CHARACTERS):
             kit = sorted(
@@ -198,7 +198,7 @@ def _vanilla() -> bytes:
     return decompress(read_archive(VANILLA_SYSMENUPACK.read_bytes())[DESCRIPTIONS])
 
 
-def _descriptions(poison_turns: bool) -> bytes:
+def _descriptions(poison_turns: bool, skills: bool) -> bytes:
     if len(LINES) != LAST_CARD - FIRST_CARD + 1:
         raise ValueError("card text needs one entry per card")
     data = _vanilla()
@@ -206,7 +206,7 @@ def _descriptions(poison_turns: bool) -> bytes:
     end_cards = start + len(LINES) * RECORD
     end_records = FIRST_RECORD + GAME_RECORDS * RECORD
     cards = b"".join(record(lines) for lines in LINES.values())
-    _, extra = _power_ups(poison_turns)
+    _, extra = _power_ups(poison_turns, skills)
     return (
         data[:start]
         + cards
@@ -216,8 +216,8 @@ def _descriptions(poison_turns: bool) -> bytes:
     )
 
 
-def _table_asm(poison_turns: bool) -> str:
-    entries, _ = _power_ups(poison_turns)
+def _table_asm(poison_turns: bool, skills: bool) -> str:
+    entries, _ = _power_ups(poison_turns, skills)
     rows = [f"    .byte {c}, {m}, {lv}, {k}" for c, m, lv, k in entries]
     return "\n".join(rows) + f"\n    .byte {TABLE_END}, 0, 0, 0"
 
@@ -277,9 +277,12 @@ ct_first_extra:
 """
 
 
-def card_text_patches(poison_turns: bool = True) -> tuple[CaveCode | DataPatch, ...]:
-    """What each card says; the power-up lines follow cards_data.active_boosts, so this is glue on poison-turns."""
-    entries, _ = _power_ups(poison_turns)
+def card_text_patches(
+    poison_turns: bool = True, skills: bool = True
+) -> tuple[CaveCode | DataPatch, ...]:
+    """What each card says; the power-up lines follow cards_data.active_boosts, so this is glue on poison-turns
+    and the skills."""
+    entries, _ = _power_ups(poison_turns, skills)
     if len(entries) > TABLE_END:
         raise ValueError("too many power-up texts for the byte-sized table")
     return (
@@ -288,13 +291,13 @@ def card_text_patches(poison_turns: bool = True) -> tuple[CaveCode | DataPatch, 
             DESCRIPTIONS,
             0,
             _vanilla(),
-            _descriptions(poison_turns),
+            _descriptions(poison_turns, skills),
             "what each card does, and the skill it powers up for the member shown",
             whole=True,
         ),
         CaveCode(
             "cave_card_text_table",
-            _table_asm(poison_turns),
+            _table_asm(poison_turns, skills),
             "card text: which power-up line for which member",
         ),
         CaveCode(

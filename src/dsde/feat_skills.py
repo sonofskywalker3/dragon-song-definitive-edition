@@ -17,7 +17,12 @@ skills_flora.py, written in the terms of skills_types.py). This feature is put t
 - feat_skills_stone.py: the stone of Stone Throw, a sprite file made from Jian's unused throw;
 - feat_skills_order.py: the spell lists (Special in battle, Magic in the field) in learn order.
 
-Needs manual-targeting (the enemy grid and its helpers).
+Two features. skill-engine is all of the above: what a skill or a worn card needs to be listed, aimed, and cast
+from Special. skills is what makes the party learn them (feat_skills_table.learned_patches): the fighters' learn
+levels and Flora's level bytes. The card overhaul builds on skill-engine alone, so it can be chosen without the
+new skills; then nobody learns one (feat_skills_table.unlearned_patch, glue in features.GLUE).
+
+skill-engine needs manual-targeting (the enemy grid and its helpers).
 """
 
 from dsde.feat_skills_allies import ALLY_PATCHES
@@ -29,12 +34,12 @@ from dsde.feat_skills_look import LOOK_PATCHES
 from dsde.feat_skills_menu import MENU_PATCHES
 from dsde.feat_skills_order import ORDER_PATCHES
 from dsde.feat_skills_stone import stone_patch
-from dsde.feat_skills_table import table_patches
+from dsde.feat_skills_table import learned_patches, table_patches, unlearned_patch
 from dsde.feat_skills_tags import TAG_PATCHES
 from dsde.patching import Feature
 
-SKILLS_FEATURE = Feature(
-    "skills",
+SKILL_ENGINE = Feature(
+    "skill-engine",
     (
         *table_patches(),
         *MENU_PATCHES,
@@ -49,3 +54,5 @@ SKILLS_FEATURE = Feature(
         stone_patch(),
     ),
 )
+SKILLS_FEATURE = Feature("skills", learned_patches())
+UNLEARNED = Feature("skills-unlearned", (unlearned_patch(),))
