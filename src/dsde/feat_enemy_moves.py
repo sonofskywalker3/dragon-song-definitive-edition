@@ -388,11 +388,12 @@ def swap_feature(
 
 
 # ---- quick-steps: the glides' sink and emerge play every third cel ---------------------------------------
-# The sink (animation sequence 5) and emerge (4) of the glide scripts are long animations of one-frame cels
+# The sink and emerge steps of the glide scripts (told apart by their sound selector, 5 and 4) are long animations of one-frame cels
 # once enemy-sprite-speed runs them at 3x (Shaitan 40 frames each, four per turn), and the sprite advances
 # at most one cel per update (func_02031e08), so a faster rate cannot shorten them, and capping them popped
 # the enemy in and out. Here the cel step itself advances CEL_SKIP cels for the acting copy while its cut
 # glide script is on a sink or emerge step: the whole animation still plays, from its first cel to its last.
+# A cue on a skipped cel (func_02032a0c reads only the cel it lands on) does not play; the hits are script steps.
 # Measured on Fast (docs/plan-enemy-attacks.md, "Glide sink and emerge"): Shaitan 215 -> 119 frames, no pop.
 CEL_STEP = 0x02032088  # func_02031e08, forward animation: add r1, r1, #1 (r1 = cel, r6 = battler, r5 = index)
 CEL_STEP_WORD = 0xE2811001
@@ -401,9 +402,9 @@ CEL_SKIP = 3
 ACTING_COPY = 12
 FOLLOW_UP_COPY = 13
 STEP_FIELD = 0xCC
-SEQ_HALF = 6  # a step's word 1, upper half: the animation sequence
-EMERGE_SEQ = 4
-SINK_SEQ = 5
+SOUND_HALF = 6  # a step's word 1, upper half: its sound selector (read at 0x02067688)
+EMERGE_SOUND = 4  # the glide scripts' emerge steps (2 and the last)
+SINK_SOUND = 5  # the glide scripts' sink steps (0 and the one after the hit)
 GLIDES = (0x020955E0, 0x02095820)
 
 
@@ -424,9 +425,9 @@ def cel_skip_asm(prefix: str) -> str:
     bne   cs_done
     ldrsh ip, [r6, #{STEP_FIELD:#x}]
     add   r3, r3, ip, lsl #4
-    ldrh  r3, [r3, #{SEQ_HALF}]
-    cmp   r3, #{EMERGE_SEQ}
-    cmpne r3, #{SINK_SEQ}
+    ldrh  r3, [r3, #{SOUND_HALF}]
+    cmp   r3, #{EMERGE_SOUND}
+    cmpne r3, #{SINK_SOUND}
     bne   cs_done
     bl    {CEL_COUNT:#x}
     lsl   r0, r0, #16

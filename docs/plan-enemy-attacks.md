@@ -459,9 +459,10 @@ the enemy pop (docs/review-enemy-attacks.md).
 
 **Change (in enemy-quick-steps).** Hook at 0x02032088 in func_02031e08 (`add r1, r1, #1`, the forward cel step,
 word 0xE2811001): for battlers 12 and 13 whose script is one of quick-steps' two glide copies and whose current
-step's animation sequence (word 1, upper half) is 4 or 5, the cel advances by `CEL_SKIP` = 3, clamped to the cel
+step's sound selector (word 1, upper half, read at 0x02067688) is 4 or 5 (the glides' emerge and sink steps), the cel advances by `CEL_SKIP` = 3, clamped to the cel
 count (func_02032aac), so the end check runs as before and the last cel is still shown. Normal never runs the cut
-copies, so it is untouched.
+copies, so it is untouched. A sound cue on a skipped cel does not play (func_02032a0c handles only the cel the
+step lands on); the hits are script steps and keep their sounds.
 
 **Measured** (Fast, `dsde.enemy_anims_run --only`, build/celskip/rec and rec3; script frames):
 
