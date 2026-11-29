@@ -4,8 +4,8 @@
 items, and silver, you pick your own targets, battles are faster, spells cost less MP, and the microphone
 is gone.
 
-**[Download the latest installer](../../releases/latest)** (one web page that patches your own USA ROM in your
-browser, see [How to play it](#how-to-play-it)). Pick **Classic**, which keeps the original story and dialogue
+**[Open the installer](https://sonofskywalker3.github.io/dragon-song-definitive-edition/)** (one web page that patches your own USA ROM in your browser, always the latest
+version; see [How to play it](#how-to-play-it)). Pick **Classic**, which keeps the original story and dialogue
 word for word, **Retold**, which adds the rewrite (still in progress), or **Custom**, your own mix of changes (see
 [Which version to pick](#which-version-to-pick)).
 
@@ -124,9 +124,9 @@ You need your own copy of Lunar: Dragon Song (USA). Releases contain the install
 
 1. Check your ROM: SHA-1 `e5ac472b2a5de04215e54ab098c94247a88e1c08`. Other dumps or other regions will not
    work.
-2. Download `Dragon Song Definitive Edition vX.Y.Z installer.html` from the [releases](../../releases) page and
-   open it in your browser. It works straight from your downloads folder, but needs an internet connection to
-   load the patcher.
+2. Open the installer at https://sonofskywalker3.github.io/dragon-song-definitive-edition/. It is always the latest version. To keep a copy, download
+   `Dragon Song Definitive Edition vX.Y.Z installer.html` from the [releases](../../releases) page instead; it
+   works straight from your downloads folder, but needs an internet connection to load the patcher.
 3. Choose your ROM, pick Classic, Retold, or Custom, and build. Your patched `.nds` downloads; the ROM never
    leaves your computer. If you would rather keep a patch, tick "also save a .bps patch".
 4. Play it in a DS emulator, or on a DSi or 3DS with TWiLight Menu++ (tested on a 3DS).
@@ -212,6 +212,14 @@ You need your own copy of the game. This repo never contains the ROM or anything
    ```
 
    A patch for a single ROM: `uv run python -m dsde.bps create <original.nds> <patched.nds> <out.bps>`.
+
+6. Put the release's page on the installer site (GitHub Pages serves the `gh-pages` branch's `index.html`):
+
+   ```
+   git worktree add .worktrees/gh-pages gh-pages
+   cp "build/release/Dragon Song Definitive Edition vX.Y.Z installer.html" .worktrees/gh-pages/index.html
+   git -C .worktrees/gh-pages commit -am "Installer page vX.Y.Z" && git -C .worktrees/gh-pages push
+   ```
 
 An unmodified rebuild (`tools/dsd.exe rom build -c extract/config.yaml -o build/rebuild.nds`) matches the
 original byte for byte except the secure area checksum at header offset 0x6C and the header CRC at 0x15E,
