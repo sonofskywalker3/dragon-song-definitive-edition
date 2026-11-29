@@ -116,7 +116,8 @@ global level, the bonus is applied per battler inside the hook.
 started by the hit step's start (func_02030b44), not by the animation, so they come earlier with the
 animation, in the same order. A faster cel rate makes the existing 2-frame animation-slot hitch
 (docs/re-battle-pacing.md 2) easier to see; if the critic finds a stutter at the start of an animation, the
-smoothness fix is a P9-style preload, not reverting the speed (follow-up, not done here).
+smoothness fix is a P9-style preload, not reverting the speed (built as `enemy-preload`, off by default;
+docs/re-battle-pacing.md 7).
 
 **Look for.** Stutter or skipped poses at the start of each animation step; any party sprite changing speed
 (it must not).

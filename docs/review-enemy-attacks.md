@@ -42,7 +42,8 @@ I would turn on the fixed quick-steps, not short-moves.
 3. **enemy-quick-steps (fixed).** Only together with sprite-speed: its wind-ups and glide steps are now
    animation waits, so without sprite-speed they run at 1x (40 to 62 frames each).
 4. Not needed: enemy-short-moves (its cuts are inside the fixed quick-steps; the two cannot be built together).
-5. Optional follow-up, if Jeff finds them slow after playing: glide sink and emerge at a 24-frame cap (would
+5. (Done another way in v0.1.8: the sink and emerge play every third cel, docs/plan-enemy-attacks.md "Glide sink and
+   emerge".) Optional follow-up, if Jeff finds them slow after playing: glide sink and emerge at a 24-frame cap (would
    bring Dagon and Phantom near 100 frames; Shaitan, Ghoula, and Morus would still snap on the emerge).
 
 Watch on hardware: Blob's wobble on Jian (now 28 frames of its 58), Chupacabra (65), the glides, and Druid's

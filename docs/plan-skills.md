@@ -119,7 +119,10 @@ AGI, DEX, LUK, and INT downs; DEX and LUK ups; all-stats-down; silence; stone; c
 and damage-halving cards; the full-party heal, MP refill, and revive cards; the escape card; the four
 map-enemy cards; the steal and break blockers.
 
-## Open technical work
+## Open technical work (all built by v0.1.7 except one)
+
+Everything below was built for the level-learned skills and the card overhaul (docs/status.md, docs/plan-cards.md),
+except the check of whether Rufus's return exists in the story scripts, which nobody has made.
 
 - Both the spell table (0x02094978, 0x26 entries) and the effect table (0x02096180, 49 rows) are full:
   relocate or extend.
@@ -133,7 +136,7 @@ map-enemy cards; the steal and break blockers.
   ordinary physical hit, docs/plan-weapon-break.md 16; Savage Rush: two hit steps of her own attack script,
   docs/plan-weapon-break.md 18).
 - Whether Rufus's return exists in the story scripts.
-- Removing the Tools / Cards choice from the battle Item command.
+- Removing the Tools / Cards choice from the battle Item command (done: feat_card_use.py, Item opens the item list).
 
 First prototype: Jian's Weapon Break end to end. Built 2026-11-12 (docs/plan-weapon-break.md): in both
 editions, with the pick on the enemy grid, the refusal of a wasted cast, and the name bar tags.

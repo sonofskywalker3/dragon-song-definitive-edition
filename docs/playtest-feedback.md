@@ -135,7 +135,7 @@ and whether NPC routes and scripted walks share the same speed value.
 Done 2026-10-06 (Jeff: walking speed before the demo): walking is 1.25 times as fast; running is unchanged
 (running is now 1.6 times walking instead of 2). Scripted walks are unchanged. See docs/status.md.
 
-## 7. Battle cards: duplicate drops refill durability (Open)
+## 7. Battle cards: duplicate drops refill durability (Superseded by the card overhaul, v0.1.7: every later win recharges a worn card's points, and every card has a use; docs/plan-cards.md)
 
 Jeff (2026-10-06): improve the card system. A card should still drop when you already have one, and a
 duplicate drop refills that card's durability instead of being lost. To find: how card drops are
@@ -208,7 +208,7 @@ Jeff rewrote Cherenkov's wake-up and Jian's run lines:
 Checked from a New Game in the emulator (`opening_run`): every box fits, the run reaches the street and
 hands back control. The room line is one page (Jeff: no A press mid-run), the punchline after a blank line.
 
-## 9. Y button "thinking out loud" becomes party chat (Open, 2026-10-07)
+## 9. Y button "thinking out loud" becomes party chat (Engine built as `party-chat`, off by default, 2026-10-09; the chats themselves are still to write; docs/re-party-chat.md)
 
 In the field the DS Y button shows a line of Jian thinking aloud about what to do next (script 018, e.g.
 "Anyway... I'd better find Lucia, quick! She's probably about ready to boil over!"; Japanese とにかく…). Jeff:
