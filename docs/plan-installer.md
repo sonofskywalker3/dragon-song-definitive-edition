@@ -90,11 +90,11 @@ builder reports any line that cannot be separated cleanly instead of forcing it.
 | 37 | Spells and skills | Spells cost about 40% of their MP | spell-costs |
 | 38 | | MP items restore a flat amount | mp-items (with Mental Gum in shops) |
 | 39 | | Healers learn spells by level | spell-levels |
-| 40 | | Level-learned skills for Jian, Gabryel, Rufus, and Flora (needs 24) | skills (needs 24) |
+| 40 | | Level-learned skills for Jian, Gabryel, Rufus, and Flora (needs 24) | skill-engine, skills (needs 24) |
 | 41 | | Special list icons for every spell and skill (off: the blank boxes). Needs nothing: the icons are data; only the card entry's icon hook needs 43, and the build's REQUIRES entry naming skills goes | skill-icons |
 | 42 | | Poison wears off after 2 to 4 turns | poison-turns |
 | 43 | Cards | Dragon ring slot: a ring slot for every member, and a ring's Dragon Magic for whoever wears it | ring-slot |
-| 44 | | Card system overhaul (tooltip, short: equip monster cards to use them in battle or power up skills; they recharge as you fight). The card slot, cards used from the Special list, power-ups, changed cards, boss passives and Morus's Steal, drops and recharge, and what each card does on the equip page; one switch (Jeff, 2026-11-26: too granular otherwise; nobody wants to equip a card without its text). Needs 40 | cards (needs 40) |
+| 44 | | Card system overhaul (tooltip, short: equip monster cards to use them in battle or power up skills; they recharge as you fight). The card slot, cards used from the Special list, power-ups, changed cards, boss passives and Morus's Steal, drops and recharge, and what each card does on the equip page; one switch (Jeff, 2026-11-26: too granular otherwise; nobody wants to equip a card without its text). Needs 24, not 40 (Jeff, 2026-11-28: the card overhaul without the new skills) | skill-engine, cards (needs 24) |
 | 45 | | The bestiary (the System list's Bestiary plank) (needs 44) | bestiary (needs 44) |
 | 46 | Fixes and extras | Gad's Express jobs grow with the journey | gad-express |
 | 47 | | Retold party chat on Y (default off; the original game's think-aloud is party chat too, so the name says which) | party-chat |
@@ -133,7 +133,10 @@ code showed beyond the approved list, and what was done:
 ## 4. Dependencies
 
 From `features.REQUIRES` (build order) and what each change needs to make sense:
-- skills needs manual-targeting; cards needs skills; skill-icons needs nothing (its card hook is built only with
+- skill-engine (the Special list for everyone, the spell table entries, aiming, and the effects) needs
+  manual-targeting; skills (the learn levels) and cards each need skill-engine, so cards can be built without the
+  skills (Jeff, 2026-11-28). Then nobody learns a skill (glue `skills-unlearned`), and only the cards that
+  enhance the healers' own spells (Namia, Shaitan, Vitra) enhance anything; the rest are basic for everyone; skill-icons needs nothing (its card hook is built only with
   cards).
 - The timed dash needs no HP drain; the run gauge needs the timed dash.
 - Card enhancement of poison (10% a turn) is built only with poison-turns (Jeff: no whole-battle poison at 10%).

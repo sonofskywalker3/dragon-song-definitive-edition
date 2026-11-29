@@ -100,7 +100,8 @@ the design are in [docs/design.md](docs/design.md).
 - **Picking Auto switches the battle speed to Faster.** R still changes it.
 - **Monsters attack faster on Fast.** Every enemy's turn is cut: the acting monster animates at the same speed
   as the party, its spell effects run faster, four hops become one, glides are shorter, and crouches and
-  landings are trimmed. The swing, the hit, and the charge-up of every spell are kept whole, so nothing lands
+  landings are trimmed. Monsters that sink into the ground and rise next to you (Dagon, Shaitan, Phantom, Ghoula,
+  and Morus) sink and rise three times as fast. The swing, the hit, and the charge-up of every spell are kept whole, so nothing lands
   before you see it. A typical enemy turn went from 166 frames to 58 (the Ice Mongrel's eight-hop attack from
   339 to 58). Normal keeps the original timing.
 
@@ -144,6 +145,9 @@ the design are in [docs/design.md](docs/design.md).
 - **Cards follow the skill rules**: one stage per stat change, a 70% chance for sleep, paralysis, or stone, and a
   pick that would change nothing is refused. See Skills for how a card enhances a matching skill.
 - **The bestiary** (the System list's Bestiary plank) shows the cards you have found, with each card's level.
+- **Custom can build the card overhaul without the new skills.** Then nobody learns a skill, Jian, Gabryel, and
+  Rufus still use a worn card from Special, and every card works as its basic version, except that Namia, Shaitan,
+  and Vitra still enhance Lucia's and Flora's own healing spells.
 
 ## Skills
 
@@ -257,6 +261,13 @@ gameplay, interface, and pacing change and keeps the original story and dialogue
 the Classic edition plus the rewrite: the new narration, the new wake-up, and the story work to come. Earlier
 releases were a single patch with the rewritten opening, like today's Retold edition. (The editions were first
 published as Engine and Story; the names changed the same day.)
+
+### v0.1.8 (2026-11-29)
+
+- Custom can build the card overhaul without the new skills (it used to need them).
+- Monsters that sink into the ground and rise next to you (Dagon, Shaitan, Phantom, Ghoula, and Morus) sink and
+  rise three times as fast on Fast and Faster, so their turns are about 40% shorter (Shaitan's from about 3.6
+  seconds to 2).
 
 ### v0.1.7 (2026-11-28)
 

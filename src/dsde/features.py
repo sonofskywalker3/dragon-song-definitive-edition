@@ -46,7 +46,7 @@ from dsde.feat_party_chat import PARTY_CHAT
 from dsde.feat_results import RESULT_SCREENS, SILVER_LINE
 from dsde.feat_run import NO_RUN_HP_COST, POCKETWATCH, POCKETWATCH_PATCHES, TIMED_RUN
 from dsde.feat_skill_icons import card_icon_patches, icon_patches
-from dsde.feat_skills import SKILLS_FEATURE
+from dsde.feat_skills import SKILL_ENGINE, SKILLS_FEATURE, UNLEARNED
 from dsde.feat_spell_levels import SPELL_LEVELS_FEATURE
 from dsde.feat_statue import STATUE_ANY_SIDE
 from dsde.feat_targeting import MANUAL_TARGETING
@@ -317,6 +317,7 @@ FEATURES: tuple[Feature, ...] = (
     SPELL_COSTS,
     MP_ITEMS,
     SPELL_LEVELS_FEATURE,
+    SKILL_ENGINE,
     SKILLS_FEATURE,
     RING_SLOT,
     CARDS,
@@ -384,6 +385,7 @@ CLASSIC_FEATURES: tuple[str, ...] = (
     SPELL_COSTS.name,
     MP_ITEMS.name,
     SPELL_LEVELS_FEATURE.name,
+    SKILL_ENGINE.name,
     SKILLS_FEATURE.name,
     RING_SLOT.name,  # the dragon ring slot (docs/plan-cards.md)
     CARDS.name,  # the card slot and the card overhaul (docs/plan-cards.md)
@@ -437,8 +439,9 @@ REQUIRES = MappingProxyType(
         OPENING.name: (OPENING_FLAGS.name,),
         OPENING_TEXT.name: (OPENING.name,),
         TITLE_SEAL_RETOLD.name: (TITLE_SEAL.name,),
-        SKILLS_FEATURE.name: (MANUAL_TARGETING.name,),
-        CARDS.name: (SKILLS_FEATURE.name,),
+        SKILL_ENGINE.name: (MANUAL_TARGETING.name,),
+        SKILLS_FEATURE.name: (SKILL_ENGINE.name,),
+        CARDS.name: (SKILL_ENGINE.name,),
         BESTIARY.name: (CARDS.name,),
     }
 )
@@ -456,7 +459,13 @@ GLUE: tuple[Glue, ...] = (
         all_of=(NO_VIRTUE_CLOCK.name,),
     ),
     *mixes(SLOTS_MIX, slots_mix),
-    Glue(card_boosts, any_of=(CARDS.name,), uses=(POISON_TURNS_FEATURE.name,)),
+    Glue(
+        card_boosts,
+        any_of=(CARDS.name,),
+        uses=(POISON_TURNS_FEATURE.name, SKILLS_FEATURE.name),
+    ),
+    # The card overhaul without the new skills: nobody learns one.
+    Glue(UNLEARNED, any_of=(SKILL_ENGINE.name,), none_of=(SKILLS_FEATURE.name,)),
     Glue(
         Feature("strong-poison", STRONG_POISON_PATCHES),
         any_of=(SKILLS_FEATURE.name,),

@@ -449,3 +449,31 @@ short-moves), then all levers (sprite + spell + quick-steps); "< 60" and the ste
 | 154_Gideon_3_a0_skill16 | 0x02094e84 | 102 | 72 | 102 | 102 | 78 | 50 | 48 | yes | 0:12f 1:36a |
 | 154_Gideon_3_a1_skill30 | 0x02094e64 | 226 | 126 | 226 | 226 | 142 | 100 | 72 | no | 0:12f 1:60a |
 | 155_Ignatius_a0_skill16 | 0x02094e84 | 254 | 104 | 254 | 254 | 128 | 86 | 52 | yes | 0:12f 1:40a |
+
+## Glide sink and emerge (v0.1.8)
+
+The glide species (Dagon, Shaitan, Phantom, Ghoula, Morus; scripts 0x020955E0 and 0x02095820) were the slowest
+turns left on Fast: four whole sink (animation sequence 5) and emerge (sequence 4) animations per turn, each a
+run of cels already one frame long at 3x, so a faster sprite rate could not shorten them, and capping them made
+the enemy pop (docs/review-enemy-attacks.md).
+
+**Change (in enemy-quick-steps).** Hook at 0x02032088 in func_02031e08 (`add r1, r1, #1`, the forward cel step,
+word 0xE2811001): for battlers 12 and 13 whose script is one of quick-steps' two glide copies and whose current
+step's sound selector (word 1, upper half, read at 0x02067688) is 4 or 5 (the glides' emerge and sink steps), the cel advances by `CEL_SKIP` = 3, clamped to the cel
+count (func_02032aac), so the end check runs as before and the last cel is still shown. Normal never runs the cut
+copies, so it is untouched. A sound cue on a skipped cel does not play (func_02032a0c handles only the cel the
+step lands on); the hits are script steps and keep their sounds.
+
+**Measured** (Fast, `dsde.enemy_anims_run --only`, build/celskip/rec and rec3; script frames):
+
+| Action | v0.1.7 | every 2nd cel | every 3rd cel |
+|---|---|---|---|
+| Dagon attack | 135 | 95 | 79 |
+| Shaitan attack | 215 | 135 | 119 |
+| Phantom attack | 131 | 99 | 83 |
+| Ghoula attack | 195 | 131 | 115 |
+| Morus attack | 238 | 150 | 122 |
+| Morus steal | 278 | 190 | 162 |
+
+All complete. Contact sheets (build/celskip/*_sheet*.png): the sink shrinks and the emerge grows in steps with no
+pop, and the strikes (Dagon's orange crescent, Shaitan's wing flare, Morus' bubble, both hits and sparks) are whole.

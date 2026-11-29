@@ -300,7 +300,7 @@ Gad should be properly angry that Jian is hours late. Compare his lines with the
 and rewrite the package pickup scene. Drop the Gad's Express job-picking interface for this first delivery: Gad just
 hands over the package.
 
-## 17. Slow enemy attack animations (Open, Jeff 2026-10-07)
+## 17. Slow enemy attack animations (Done in v0.1.5: `enemy-sprite-speed`, `enemy-spell-speed`, `enemy-quick-steps`; docs/plan-enemy-attacks.md)
 
 On the 3DS, Jian's attacks feel good but being attacked is slow. The Ice Mongrel (Thieves' Woods) hops forward four
 times, attacks, then hops back four times. The battle-pace work sped up the party's moves, kills and camera, not
@@ -394,7 +394,7 @@ and the emulator plans), then a feature module, a test plan, a status.md row and
     joins later at a higher level: either the same schedule or her byte stays 0 (keep 255 on spell 5, Miracle
     Tears, which she never gets). Check that a save made with spells already known does not break.
 
-Also still open: item 16 (Gad and the first package) and item 17 (slow enemy attack animations).
+Also still open: item 16 (Gad and the first package). Item 17 (slow enemy attacks) was done in v0.1.5.
 
 ## 21. HUD and field decisions (Jeff, 2026-10-08)
 

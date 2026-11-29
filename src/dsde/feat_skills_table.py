@@ -15,7 +15,8 @@ Descriptions. One 61-byte record per spell id in sysmenupack entry 61, appended 
 
 Cave tables, indexed by spell id: `cave_skill_levels` (one row of learn level indices per fighter, 255 = not
 his or hers; a healer's skill is learned by the level bytes of its table entry) and `cave_skill_fx`
-(kind, argument, delta, look, chance, self, sprite; see skills_common.FX_*).
+(kind, argument, delta, look, chance, self, sprite; see skills_common.FX_*). The learn levels are the skills
+switch's (learned_patches); without it, with the card overhaul alone, every row is "never" (unlearned_patch).
 """
 
 import struct
@@ -128,23 +129,25 @@ def _word(arm9: bytes, addr: int) -> int:
     return struct.unpack_from("<I", arm9, addr - ARM9_BASE)[0]
 
 
-def _entry_patches(arm9: bytes) -> tuple[Patch, ...]:
-    """Each skill's spell table entry: flags, MP cost, the healers' level bytes, and the effect row.
+LEVELS_WORD = 2  # the entry word with the effect row and the healers' level bytes
 
-    The game lists a spell for Lucia or Flora when her level index reaches her byte of the entry
-    (func_02050c50), so a healer's skill is learned through that byte and the fighters' rows of
-    `cave_skill_levels` do not know it; everyone else's skills have "never" in both bytes.
+
+def _levels_word(skill: Skill, learned: bool) -> int:
+    """An entry's word 2: the effect row, and Lucia's and Flora's learn level indices (never, unless learned)."""
+    lucia = skill.level - 1 if learned and skill.owner == LUCIA else NEVER
+    flora = skill.level - 1 if learned and skill.owner == FLORA else NEVER
+    return skill.row << 16 | flora << 8 | lucia
+
+
+def _entry_patches(arm9: bytes) -> tuple[Patch, ...]:
+    """Each skill's spell table entry: flags, MP cost, and the effect row, with "never" in the healers' level
+    bytes. The game lists a spell for Lucia or Flora when her level index reaches her byte of the entry
+    (func_02050c50), so a healer's skill is learned through that byte: learned_patches sets it.
     """
     patches = []
     for skill in SKILLS:
         addr = SPELL_TABLE + skill.spell * SPELL_ENTRY_SIZE
-        lucia = skill.level - 1 if skill.owner == LUCIA else NEVER
-        flora = skill.level - 1 if skill.owner == FLORA else NEVER
-        words = (
-            FLAG_BATTLE | skill.target,
-            skill.cost,
-            skill.row << 16 | flora << 8 | lucia,
-        )
+        words = (FLAG_BATTLE | skill.target, skill.cost, _levels_word(skill, False))
         for index, new in enumerate(words):
             at = addr + 4 * index
             patches.append(
@@ -280,13 +283,13 @@ def _descriptions() -> bytes:
     return b"".join(records)
 
 
-def _levels_asm() -> str:
-    """Learn level index per spell id, one row per fighter in LEVEL_ROWS order."""
+def _levels_asm(learned: bool) -> str:
+    """Learn level index per spell id, one row per fighter in LEVEL_ROWS order; all "never" unless learned."""
     lines = []
     for owner in LEVEL_ROWS:
         row = [NEVER] * SPELL_COUNT
         for skill in SKILLS:
-            if skill.owner == owner:
+            if learned and skill.owner == owner:
                 row[skill.spell] = skill.level - 1
         lines.append(f"    .byte {byte_list(bytes(row))}")
     return "\n".join(lines) + "\n    .align 2\n"
@@ -357,6 +360,23 @@ def table_patches() -> tuple[Patch | AsmPatch | CaveCode | DataPatch, ...]:
             DESCRIPTIONS_TAIL + _descriptions(),
             "spell descriptions up to the last skill",
         ),
-        CaveCode("cave_skill_levels", _levels_asm(), "skill learn levels"),
         CaveCode("cave_skill_fx", _fx_asm(), "skill effect records"),
     )
+
+
+def learned_patches() -> tuple[Patch | CaveCode, ...]:
+    """The skills switch: the learn levels, the fighters' rows and the healers' level bytes."""
+    patches: list[Patch | CaveCode] = [
+        CaveCode("cave_skill_levels", _levels_asm(True), "skill learn levels")
+    ]
+    for skill in SKILLS:
+        before, after = _levels_word(skill, False), _levels_word(skill, True)
+        if before != after:
+            at = SPELL_TABLE + skill.spell * SPELL_ENTRY_SIZE + 4 * LEVELS_WORD
+            patches.append(Patch(at, before, after, f"{skill.name}: learned by level"))
+    return tuple(patches)
+
+
+def unlearned_patch() -> CaveCode:
+    """Without the skills switch (the card overhaul alone): nobody learns a skill (glue, features.GLUE)."""
+    return CaveCode("cave_skill_levels", _levels_asm(False), "no skill is learned")
