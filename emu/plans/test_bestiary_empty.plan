@@ -1,0 +1,59 @@
+# Test: the Bestiary plank before any card is found (GitHub issue 2). X, Right to System, A, Down to the plank, A:
+# the System list stays, and Up, Down, and B still work.
+# Then one card (Quetzalcoatl) is given and A opens the bestiary on it.
+include boot_from_save
+wait 100
+watch u32 0x020B0010 menu_state
+wait 150
+press X 3
+wait 90
+press Right 3
+wait 30
+press Right 3
+wait 30
+press Right 3
+wait 30
+press Right 3
+wait 30
+press A 3
+wait 60
+press Down 6
+wait 20
+press Down 6
+wait 20
+press Down 6
+wait 30
+shot be_01_plank
+press A 6
+wait 90
+shot be_02_refused
+peek u32 0x02139FE0 list_count
+press Up 6
+wait 30
+shot be_03_up
+press Down 6
+wait 30
+shot be_04_down
+poke u8 0x0213BA1B 1
+press A 6
+wait 90
+shot be_05_one_card
+press B 6
+wait 90
+shot be_06_back
+poke u8 0x0213BA1B 0
+press A 6
+wait 90
+shot be_07_refused_again
+press B 6
+wait 90
+shot be_08_top_menu
+press Left 3
+wait 30
+press Left 3
+wait 30
+press Left 3
+wait 30
+press Left 3
+wait 30
+shot be_09_first_tab
