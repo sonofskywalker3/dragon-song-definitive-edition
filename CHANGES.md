@@ -262,6 +262,12 @@ the Classic edition plus the rewrite: the new narration, the new wake-up, and th
 releases were a single patch with the rewritten opening, like today's Retold edition. (The editions were first
 published as Engine and Story; the names changed the same day.)
 
+### v0.1.9 (2026-12-12)
+
+- Fixed the Bestiary showing garbage data before you have found any cards: it now stays closed until you have one, as
+  the original's empty item lists do ([issue 2](https://github.com/sonofskywalker3/dragon-song-definitive-edition/issues/2),
+  reported by nf6429).
+
 ### v0.1.8 (2026-11-29)
 
 - Custom can build the card overhaul without the new skills (it used to need them).

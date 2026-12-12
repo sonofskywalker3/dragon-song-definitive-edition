@@ -369,7 +369,11 @@ TABLES_ASM = f"""
 # The Item page and field menu state the System list's way in and out uses.
 ITEM_PAGE_NEXT = 1  # the state to go to through 0x4F
 ITEM_PAGE_KIND = 3  # 1 the list page, 2 the equip page
+LIST_PAGE = 1
 ITEM_PAGE_CATEGORY = 4
+ITEM_PAGE_COUNT = 0xC  # u32 entries in the category, set by BUILD_LIST
+ITEM_PAGE_NUMBER = 0x10  # u32 the list's page, 1-based
+BUILD_LIST = 0x02063E5C  # lists the bag's items of the Item page's category
 CATEGORY_CARDS = 7
 PICK_PAGE_STATE = 0x17
 MENU_STATE = 0x020AFF84  # +0x8c the field menu's state
@@ -377,6 +381,7 @@ MENU_STATE_OFFSET = 0x8C
 CHANGE_STATE = 0x4F
 PLAY_SOUND = 0x02043FD8  # (0, 1) the confirm sound
 CONFIRM_SOUND = 1
+REFUSE_SOUND = 2
 
 
 # The card viewer's exit (state 0x59) frees the card pictures and goes to the categories with the category
@@ -518,6 +523,9 @@ SYSTEM_KEY_WORD = 0xE350000C
 MENU_CURSOR = 0x02139F40  # the shown list's cursor; state 0x18 opens the card list at cursor / 2 + 1
 # In as the top menu's Items does (func_02059f84 case 10): the header tab, the Item page's screen block
 # (func_02066c88(4, 0x3A, 0x1A1, 0) kept at 0x02139EF0), then state 0x53, which goes to the categories (0x14).
+# Before any card is found it stays on the System list, as A on an empty category does (func_02057e70: the list is
+# built, and with no entries the refusal sound plays): the card list page has no empty state and would show item 0
+# as a card.
 HEADER_TAB_ENTER_ITEMS = 0
 ALLOC = 0x02066C88
 ALLOC_KIND = 4
@@ -532,6 +540,23 @@ SYSTEM_KEY_ASM = f"""
     cmp   r0, #{BESTIARY_KEY}
     bne   sk_done
     push  {{r1-r3, lr}}
+    ldr   r1, sk_page
+    mov   r0, #{LIST_PAGE}
+    strb  r0, [r1, #{ITEM_PAGE_KIND}]
+    str   r0, [r1, #{ITEM_PAGE_NUMBER:#x}]
+    mov   r0, #{CATEGORY_CARDS}
+    strb  r0, [r1, #{ITEM_PAGE_CATEGORY}]
+    bl    {BUILD_LIST:#x}
+    ldr   r1, sk_page
+    mov   r0, #0
+    strb  r0, [r1, #{ITEM_PAGE_CATEGORY}]
+    ldr   r0, [r1, #{ITEM_PAGE_COUNT:#x}]
+    cmp   r0, #0
+    bne   sk_open
+    mov   r1, #{REFUSE_SOUND}
+    bl    {PLAY_SOUND:#x}
+    b     sk_ignore
+sk_open:
     mov   r0, #0
     mov   r1, #{CONFIRM_SOUND}
     bl    {PLAY_SOUND:#x}
@@ -556,6 +581,7 @@ SYSTEM_KEY_ASM = f"""
     ldr   r1, sk_state
     mov   r0, #{CHANGE_STATE:#x}
     str   r0, [r1, #{MENU_STATE_OFFSET:#x}]
+sk_ignore:
     pop   {{r1-r3, lr}}
     mov   r0, #{NOTHING_KEY}
 sk_done:
@@ -659,7 +685,6 @@ ITEM_KEY_WORD = 0xE3500018
 KEY_A = 0
 KEY_IGNORED = 2
 LAST_ITEM_KEY = 0x18
-LIST_PAGE = 1
 
 NO_USE_ASM = f"""
     cmp   r0, #{KEY_A}
