@@ -128,7 +128,10 @@ You need your own copy of Lunar: Dragon Song (USA). Releases contain the install
    `Dragon Song Definitive Edition vX.Y.Z installer.html` from the [releases](../../releases) page instead; it
    works straight from your downloads folder, but needs an internet connection to load the patcher.
 3. Choose your ROM, pick Classic, Retold, or Custom, and build. Your patched `.nds` downloads; the ROM never
-   leaves your computer. If you would rather keep a patch, tick "also save a .bps patch".
+   leaves your computer. If you would rather keep a patch, tick "also save a .bps patch". The page counts visits and
+   which version or changes people pick, with their country (in some countries the state or region), browser, and
+   operating system, through [GoatCounter](https://www.goatcounter.com/help/privacy): no cookies, no stored IP addresses, and nothing from your
+   ROM. Untick "Count my build" to leave your build out.
 4. Play it in a DS emulator, or on a DSi or 3DS with TWiLight Menu++ (tested on a 3DS).
 
 Start a **New Game** to see the new opening. Saves from the original game work, but a few changes (such as

@@ -39,7 +39,7 @@ EDITIONS = ("classic", "retold")
 PYODIDE_VERSION = "0.29.4"
 # The GoatCounter site releases send their counts to (its code, as in https://CODE.goatcounter.com); empty: no counts.
 # Development builds never count.
-COUNTER_CODE = ""
+COUNTER_CODE = "sonofskywalker3"
 COUNTER_URL = "https://{code}.goatcounter.com/count"
 ENGINE = (
     "__init__.py",

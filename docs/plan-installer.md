@@ -164,12 +164,12 @@ From `features.REQUIRES` (build order) and what each change needs to make sense:
   switch mixes give the same arm9, ITCM, and archive entries as the build pipeline; installer-built ROMs boot and
   battle in the emulator (defaults, a mixed set, everything off); the page in Chrome builds the same ROM
   (same SHA-1) in about 5 seconds.
-- **Counts** (2026-12-12; off until `COUNTER_CODE` in installer_web.py names a GoatCounter site): a release page sends
+- **Counts** (2026-12-12; to the GoatCounter site `COUNTER_CODE` in installer_web.py; empty turns them off): a release page sends
   one image request when it opens ("v0.1.9 open") and one per build: "v0.1.9 build classic", "build retold", or
   "build custom off 43 44 on 48", the switches that differ from Classic. No script is loaded, no referrer is sent,
   and nothing about the ROM. The page says so under the Build button with a box to turn the build count off, and a
-  browser with Global Privacy Control on sends nothing. Development builds never count. When it is switched on, say
-  so in README's "How to play it" and the release notes.
+  browser with Global Privacy Control on sends nothing. Development builds never count. README's "How to
+  play it" says so too; the first release with it must say so in its notes.
 - **Main RAM caves** (2026-11-27, docs/plan-memory.md): a cave can live in the main RAM block, the arm9's third
   autoload (pack caves carry `"main": true`; `linker.build_main`; the installer appends the autoload). With party
   chat on, the install equals the dsd build in both editions (whole file, same SHA-1), and 400 random switch
