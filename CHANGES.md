@@ -262,6 +262,11 @@ the Classic edition plus the rewrite: the new narration, the new wake-up, and th
 releases were a single patch with the rewritten opening, like today's Retold edition. (The editions were first
 published as Engine and Story; the names changed the same day.)
 
+### Unreleased
+
+- The installer page counts visits and which version or changes people pick (no cookies, no stored IP addresses, and
+  nothing from your ROM), with a box to leave your build out.
+
 ### v0.1.9 (2026-12-12)
 
 - Fixed the Bestiary showing garbage data before you have found any cards: it now stays closed until you have one, as

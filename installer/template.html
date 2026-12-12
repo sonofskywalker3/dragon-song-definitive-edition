@@ -45,7 +45,8 @@
   .report { display: block; margin: 8px 0 0; padding: 10px 14px; background: #fbfaf5; border-left: 3px solid #f0c36d; font-size: 0.93rem; }
   .report h3 { font-size: 0.95rem; margin: 8px 0 2px; }
   .report ul { margin: 0; padding-left: 20px; }
-  #custom-box[hidden], #report[hidden] { display: none; }
+  .counts { margin: 12px 0 0; color: var(--muted); font-size: 0.88rem; }
+  #custom-box[hidden], #report[hidden], .counts[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -90,6 +91,11 @@
       <label><input type="checkbox" id="want-bps"> also save a .bps patch</label>
     </div>
     <div class="status" id="build-status"></div>
+    <p class="counts" id="counts" hidden><label><input type="checkbox" id="want-counts"> Count my build.</label>
+      It tells me which version people pick and, for Custom, which changes are switched on or off, along with the
+      country (in some countries the state or region), browser, and operating system. No cookies, no names, and nothing from your ROM. I use
+      <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, which does not store IP addresses. Opening this
+      page is counted the same way.</p>
   </div>
 
   <footer>Version @@VERSION@@. The patching runs in your browser with <a href="https://pyodide.org">Pyodide</a>
@@ -105,6 +111,8 @@ const SWITCHES = @@SWITCHES@@;
 const ROM_SHA1 = "@@ROM_SHA1@@";
 const EDITIONS = @@EDITIONS@@;
 const REPORT = @@REPORT@@;
+const COUNT_URL = "@@COUNT_URL@@";  // empty: nothing is counted
+const VERSION = "@@VERSION@@";
 const NAMES = { classic: "Classic", retold: "Retold, in progress", custom: "custom" };
 
 const byNumber = new Map(SWITCHES.map(s => [s.number, s]));
@@ -237,6 +245,25 @@ document.getElementById("rom").addEventListener("change", async ev => {
   }
 });
 
+// Counts are one image request each, so the page loads no tracking script.
+const mayCount = COUNT_URL !== "" && !navigator.globalPrivacyControl;
+document.getElementById("counts").hidden = !mayCount;
+document.getElementById("want-counts").checked = mayCount;
+function count(name) {
+  const image = new Image();
+  image.referrerPolicy = "no-referrer";
+  image.src = COUNT_URL + "?" + new URLSearchParams({ p: name, e: "true", rnd: Math.random().toString(36).slice(2) });
+}
+function buildName(switches) {
+  // "v0.1.9 build custom off 43 44 on 48": the switches that differ from Classic.
+  const name = "v" + VERSION + " build " + edition;
+  if (edition !== "custom") return name;
+  const off = EDITIONS.classic.filter(n => !switches.includes(n));
+  const added = switches.filter(n => !EDITIONS.classic.includes(n));
+  return name + (off.length ? " off " + off.join(" ") : "") + (added.length ? " on " + added.join(" ") : "");
+}
+if (mayCount) count("v" + VERSION + " open");
+
 let pyodide = null;
 async function engine(say) {
   if (pyodide) return pyodide;
@@ -289,6 +316,7 @@ document.getElementById("build").addEventListener("click", async () => {
     const file = "Dragon Song Definitive Edition (" + NAMES[edition] + ")";
     download(patched, file + ".nds");
     if (patch.length) download(patch, file + ".bps");
+    if (mayCount && document.getElementById("want-counts").checked) count(buildName(switches));
     status.className = "status ok";
     status.textContent = edition === "custom"
       ? "Done: your patched ROM is downloading. Switches on: " + switches.join(", ") + "."
