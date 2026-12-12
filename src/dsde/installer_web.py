@@ -37,6 +37,10 @@ RELEASE_DIR = PROJECT_ROOT / "build" / "release"
 RELEASE_NAME = "Dragon Song Definitive Edition v{version} installer.html"
 EDITIONS = ("classic", "retold")
 PYODIDE_VERSION = "0.29.4"
+# The GoatCounter site releases send their counts to (its code, as in https://CODE.goatcounter.com); empty: no counts.
+# Development builds never count.
+COUNTER_CODE = ""
+COUNTER_URL = "https://{code}.goatcounter.com/count"
 ENGINE = (
     "__init__.py",
     "archive.py",
@@ -57,7 +61,9 @@ def _script_json(value: object) -> str:
     return json.dumps(value).replace("<", "\\u003c")
 
 
-def build_page(version: str, pack: Path = PACK_OUT, out: Path = PAGE_OUT) -> Path:
+def build_page(
+    version: str, pack: Path = PACK_OUT, out: Path = PAGE_OUT, count_url: str = ""
+) -> Path:
     modules = {name: (SOURCE_DIR / name).read_text(encoding="utf-8") for name in ENGINE}
     switches = [
         {
@@ -82,6 +88,7 @@ def build_page(version: str, pack: Path = PACK_OUT, out: Path = PAGE_OUT) -> Pat
         "ROM_SHA1": ROM_SHA1,
         "PYODIDE": PYODIDE_VERSION,
         "VERSION": html.escape(version),
+        "COUNT_URL": count_url,
     }
     template = TEMPLATE.read_text(encoding="utf-8")
     missing = set(values) - set(PLACEHOLDER.findall(template))
@@ -107,7 +114,10 @@ def release(version: str, original: Path = ORIGINAL_ROM) -> Path:
     """
     pack_path = write_pack()
     page = build_page(
-        version, pack_path, RELEASE_DIR / RELEASE_NAME.format(version=version)
+        version,
+        pack_path,
+        RELEASE_DIR / RELEASE_NAME.format(version=version),
+        COUNTER_URL.format(code=COUNTER_CODE) if COUNTER_CODE else "",
     )
     pack = load_pack(pack_path)
     source = original.read_bytes()
