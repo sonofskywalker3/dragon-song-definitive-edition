@@ -357,7 +357,11 @@ plan above, and what the emulator showed (docs/status.md has the test list):
 - **Counters are left alone.** func_02068890 also sets up a party member's counterattack (mode bit 1 in r1,
   from 0x0202D6FC), and a countering battler keeps its queued command and spell, so the wrapper skips the
   override in counter mode; otherwise Jian countering with Weapon Break queued would lose his counter script
-  and write his file into the attacking enemy's slot 0. Not reproduced in the emulator.
+  and write his file into the attacking enemy's slot 0. Seen 2026-12-21 (`test_skill_counter`: three fast
+  Ticks, a strong Jian wearing the Counter Prototype with Weapon Break queued each round): the first Tick's
+  attack is countered as an ordinary counter (0x0202D6FC runs, battle work +0xC8 = 1, the Tick's HP 500 -> 200,
+  no stage change), and Weapon Break still casts on his turn (MP 50 -> 42, the picked Tick's ATK stage -1) in
+  all three rounds.
 - **A pick follows the enemy.** The pick is a battler slot. When a front-row enemy dies the back-row enemy of
   that column is copied into its slot (func_02053918), and a pending pick of the old slot used to be treated
   as dead, so the cast went to the next enemy. cave_tgt_moved (feat_targeting_drop.py, hook 0x02053E4C, reached
@@ -675,8 +679,10 @@ SKILLS is sorted by id rather than gathered by owner). Kind.HIT, Look.THROW.
   level 4): Special lists Stone Throw alone ("Throw a stone at one monster", 3 MP); the grid picks the
   second back-row flyer; Jian tosses and swings where he stands while the camera follows the stone to it;
   MP 50 -> 47. Without help the stone missed (MISS); with the sure-hit flag set, 148 and the flyer falls
-  (build/stone_hit/stone_throw.gif). Not seen: a front-row target, a target that dies before Jian acts,
-  Jian's other skills' casts after this change (their path is unchanged code).
+  (build/stone_hit/stone_throw.gif). A front-row target that dies before Jian acts (`test_skill_stone_front`,
+  2026-12-21: two Ticks in front, he picks battler 9, a strong Lucia kills it first): the stone flies at
+  battler 10 and hits (HP 32 -> 26), MP 50 -> 47. Not seen: Jian's other skills' casts after this change (their
+  path is unchanged code).
 
 ## 17. Spell lists in learn order (2026-11-18)
 

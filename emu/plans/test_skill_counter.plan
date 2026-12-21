@@ -1,0 +1,120 @@
+# skills: Jian counters while a skill is queued (docs/plan-weapon-break.md 11, "Counters are left alone... Not
+# reproduced"). Jian alone at level index 8, strong (so his counter triggers; the Ticks' HP is pinned to 500), wearing the save's Counter Prototype; three Ticks
+# with AGI 30000 attack before he acts. Each round he queues Weapon Break (round 1 on the first Tick, later rounds
+# on the next ones). cover = battle work + 0xC8 (1 while he counters). Expect: a counter is his ordinary counter
+# (the attacker's HP drops, no stage changes then), and his Weapon Break still casts on his own turn (the picked
+# Tick's ATK stage 0 -> -1, MP -8). Run with --save.
+include boot_from_save
+pin u16 0x020B466C 999
+pin u16 0x020B4668 999
+pin u16 0x020B77EC 6
+press Right 40
+press Down,Right 40
+press Right 40
+press Down 80
+wait 200
+unpin
+include cheats_strong
+pin u32 0x020B4664 8
+pinptr u32 0x020B8620 0x18 50
+pinptr u32 0x020B8620 0x14 999
+poke u16 0x2098a10 30000
+poke u16 0x2098a24 30000
+execpoke 0x0202BC28 u16 0x020B85EA 40
+execpoke 0x0202BC28 u16 0x020B85EC 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85EE 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F0 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F2 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F4 40
+execpoke 0x0202BC28 u16 0x020B85F6 40
+execpoke 0x0202BC28 u16 0x020B85F8 40
+execpoke 0x0202BC28 u16 0x020B85FA 0xFFFF
+poke u16 0x020B7838 0
+poke u16 0x020B783A 0
+poke u32 0x020B0010 0x73
+waituntil u32 0x020B0010 7 3000
+wait 110
+peek u32 0x020B8550 work
+watch u32 0x020B0010 state
+watch u32 0x02282A08 cover
+watch u32 0x0228EBD4 hp8
+watch u32 0x0228EC40 hp9
+watch u32 0x0228ECAC hp10
+pin u32 0x0228EBD4 500
+pin u32 0x0228EC40 500
+pin u32 0x0228ECAC 500
+exec 0x0202D6FC counter_setup
+watch u16 0x0228EC00 stage8
+watch u16 0x0228EC6C stage9
+watch u16 0x0228ECD8 stage10
+watch u32 0x0228e878 jian_mp
+battlers
+press A 8
+wait 50
+press Right 8
+wait 50
+press A 8
+wait 50
+press Down 8
+wait 50
+press A 8
+wait 70
+shot cs_pick0
+press A 8
+wait 60
+waituntil u32 0x020B0010 8 300
+waituntil u32 0x020B0010 7 4000
+wait 110
+shot cs_round0
+press Right 8
+wait 50
+press A 8
+wait 50
+press Down 8
+wait 50
+press A 8
+wait 70
+press Right 8
+wait 25
+shot cs_pick1
+press A 8
+wait 60
+waituntil u32 0x020B0010 8 300
+waituntil u32 0x020B0010 7 4000
+wait 110
+shot cs_round1
+press Right 8
+wait 50
+press A 8
+wait 50
+press Down 8
+wait 50
+press A 8
+wait 70
+press Right 8
+wait 25
+press Right 8
+wait 25
+shot cs_pick2
+press A 8
+wait 60
+waituntil u32 0x020B0010 8 300
+waituntil u32 0x020B0010 7 4000
+wait 110
+shot cs_round2
+press Right 8
+wait 50
+press A 8
+wait 50
+press Down 8
+wait 50
+press A 8
+wait 70
+shot cs_pick3
+press A 8
+wait 60
+waituntil u32 0x020B0010 8 300
+waituntil u32 0x020B0010 7 4000
+wait 110
+shot cs_round3
+battlers

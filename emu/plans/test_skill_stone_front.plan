@@ -1,0 +1,91 @@
+# skills: Stone Throw at a front-row target, and at a target that dies before he acts (docs/status.md skills
+# row, "Not seen: a front-row target, a target that dies before he acts"). Jian (level index 3, Stone Throw only,
+# sure-hit flag pinned) and a strong Lucia; forced formation of two Ticks in front. Round 1: Jian picks battler 9,
+# Lucia kills it first: the stone must fly at battler 10. Run with --save.
+include boot_from_save
+include party2_lucia_strong
+pin u16 0x020B77EC 6
+press Right 40
+press Down,Right 40
+press Right 40
+press Down 80
+wait 200
+unpin
+include party2_lucia_strong
+pin u32 0x020B4664 3
+pinptr u32 0x020B8550 0x0 4
+pinptr u32 0x020B8620 0x18 50
+pinptr u32 0x020B8620 0x14 999
+pinptr u32 0x020B8620 0x80 999
+execpoke 0x0202BC28 u16 0x020B85EA 40
+execpoke 0x0202BC28 u16 0x020B85EC 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85EE 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F0 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F2 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F4 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F6 40
+execpoke 0x0202BC28 u16 0x020B85F8 40
+execpoke 0x0202BC28 u16 0x020B85FA 0xFFFF
+poke u16 0x020B7838 0
+poke u16 0x020B783A 0
+poke u32 0x020B0010 0x73
+waituntil u32 0x020B0010 7 3000
+wait 110
+watch u32 0x020B0010 state
+watch u32 0x0228e878 jian_mp
+watch u16 0x0228EC6C stage9
+watch u16 0x0228ECD8 stage10
+watch u32 0x0228EC40 hp9
+watch u32 0x0228ECAC hp10
+battlers
+press A 8
+wait 50
+press Right 8
+wait 50
+press A 8
+wait 50
+shot st_list
+press A 8
+wait 70
+shot st_jian_grid
+press A 8
+wait 70
+press A 8
+wait 60
+press A 8
+wait 40
+shot st_r00
+wait 40
+shot st_r01
+wait 40
+shot st_r02
+wait 40
+shot st_r03
+wait 40
+shot st_r04
+wait 40
+shot st_r05
+waituntil u32 0x020B0010 7 3000
+wait 110
+battlers
+press Right 8
+wait 50
+press A 8
+wait 50
+press A 8
+wait 70
+shot st_grid2
+press A 8
+wait 70
+press Right 8
+wait 50
+press A 8
+wait 50
+shot st_lucia_special
+press B 8
+wait 50
+press Right 8
+wait 30
+press Right 8
+wait 30
+shot st_lucia_cmd2
