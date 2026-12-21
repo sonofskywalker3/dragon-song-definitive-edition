@@ -148,6 +148,9 @@ The skills everyone learns by level (new in v0.1.7) answer a comment by ThatGuyO
 video [Can a ROM Hack De-Suckify Lunar: Dragon Song?](https://www.youtube.com/watch?v=rtFWnvgGQUU), which pointed
 out that the hack didn't help with each character's bare-bones learnset. Thanks for that push.
 
+The silver balance was reworked after nf6429 reported on GitHub that battles paid too much. Thanks for playing
+it closely enough to notice, and for saying so.
+
 Lunar: Dragon Song was developed by Japan Art Media with Game Arts and published by Marvelous Interactive
 (Japan), Ubisoft (North America), and Rising Star Games (Europe). This repository contains no game data;
 you need your own copy of the game.

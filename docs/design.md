@@ -39,7 +39,8 @@ The battle system itself stays non-positional. It was different from Lunar 1 and
 
 ## 3. Money
 
-- Battles drop silver. Each enemy's silver is based on its EXP value, tuned in playtesting.
+- Battles drop silver. Each enemy's silver is its EXP value, counted at no more than 4 levels above its area's
+  base level ([plan-silver.md](plan-silver.md) has the model behind the number).
 - Gad's Express delivery jobs stay as they are, now optional extra income.
 
 ## 4. Targeting

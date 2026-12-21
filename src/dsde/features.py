@@ -4,7 +4,7 @@ from pathlib import Path
 from types import MappingProxyType
 
 from dsde.boss_exp import boss_exp, check_tables
-from dsde.enemies import ENEMY_ROW_SIZE, ENEMY_TABLE, read_enemies
+from dsde.enemies import ENEMY_ROW_SIZE, ENEMY_ROWS, ENEMY_TABLE, read_enemies
 from dsde.feat_cards import CARDS, RING_SLOT, SLOTS_MIX, card_boosts, slots_mix
 from dsde.feat_skills_boost import STRONG_POISON_PATCHES
 from dsde.feat_bestiary import BESTIARY
@@ -161,22 +161,98 @@ FIX_SAVE_GLITCH = Feature(
     ),
 )
 
-# Silver from battles (design 3). At the EXP step func_02052fb8 fetches the battle's EXP pool
-# (before the game doubles it); the hook adds the same amount of silver. Tune SILVER_PER_EXP later.
-# The amount is also kept in cave_silver_gained for the Silver line on the result-screens EXP page.
+# Silver from battles (design 3; rule of 2026-12-21, docs/plan-silver.md). Each kill that adds its EXP to the
+# battle's pool (0x02053674, func_02053384) also adds silver to cave_silver_pending: the enemy's EXP at its own
+# level, or at SILVER_LEVEL_CAP levels above the area's base level when it rolled higher. Enemy levels follow the
+# party's, so without the cap a party far above an area was paid far more for the same enemies. At the EXP step
+# func_02052fb8 fetches the pool (before the game doubles it) and the hook pays the pending silver, which is
+# also kept in cave_silver_gained for the Silver line on the result-screens EXP page.
 SILVER = 0x020B4824
 SILVER_CAP = 999_999
+SILVER_LEVEL_CAP = 4
 GET_EXP_POOL = 0x0202AF34
 SILVER_HOOK = 0x02052FE0
+KILL_EXP_ADD = 0x02053674  # `bl func_0202af3c` (battle, EXP): r4 = the dead enemy's offset in the stat records
+KILL_EXP_ADD_WORD = 0xEBFF5E30
+ADD_EXP_POOL = 0x0202AF3C
+BATTLE_EXP_POOL = 0x58
+STAT_RECORDS_PTR = 0x020B8620
+STAT_ROW = 0x04
+STAT_LEVEL = 0x0C
+AREA_BASE_LEVEL = (
+    0x02139EE0  # the area's minimum enemy level (a boss fight's own, where it has one)
+)
+ENEMY_EXP_LOW = 0x14
+ENEMY_EXP_HIGH = 0x28
+EXP_AT_LEVEL = 0x02069D54  # (EXP at level 0, EXP at level 98, level) -> EXP
 SILVER_DROPS = Feature(
     "silver-drops",
     (
+        CaveCode(
+            "cave_silver_kill",
+            f"""
+    push  {{r4-r6, lr}}
+    ldr   r5, kill_pending
+    ldr   r2, [r0, #{BATTLE_EXP_POOL:#x}]
+    cmp   r2, #0
+    streq r2, [r5]
+    bl    {ADD_EXP_POOL:#x}
+    ldr   r0, kill_records
+    ldr   r0, [r0]
+    add   r6, r0, r4
+    ldr   r0, [r6, #{STAT_ROW:#x}]
+    cmp   r0, #{ENEMY_ROWS}
+    bhs   kill_done
+    ldr   r2, [r6, #{STAT_LEVEL:#x}]
+    ldr   r1, kill_base
+    ldr   r1, [r1]
+    add   r1, r1, #{SILVER_LEVEL_CAP}
+    cmp   r2, r1
+    movgt r2, r1
+    ldr   r1, kill_rows
+    mov   r3, #{ENEMY_ROW_SIZE:#x}
+    mla   r1, r0, r3, r1
+    ldr   r0, [r1, #{ENEMY_EXP_LOW:#x}]
+    ldr   r1, [r1, #{ENEMY_EXP_HIGH:#x}]
+    bl    {EXP_AT_LEVEL:#x}
+    ldr   r1, [r5]
+    add   r1, r1, r0
+    str   r1, [r5]
+kill_done:
+    pop   {{r4-r6, pc}}
+kill_pending:
+    .word ${{cave_silver_pending}}
+kill_records:
+    .word {STAT_RECORDS_PTR:#x}
+kill_base:
+    .word {AREA_BASE_LEVEL:#x}
+kill_rows:
+    .word {ENEMY_TABLE:#x}
+""",
+            "a kill's silver, at no more than a few levels above the area's base level",
+        ),
+        CaveCode(
+            "cave_silver_pending", "    .word 0", "silver earned by this battle's kills"
+        ),
+        AsmPatch(
+            KILL_EXP_ADD,
+            KILL_EXP_ADD + 4,
+            KILL_EXP_ADD_WORD,
+            KILL_EXP_ADD_WORD,
+            "bl ${cave_silver_kill}",
+            "a kill also counts its silver",
+        ),
         CaveCode(
             "cave_silver",
             f"""
     push  {{r4, lr}}
     bl    {GET_EXP_POOL:#x}
-    mov   r4, r0
+    ldr   r1, silver_pool
+    str   r0, [r1]
+    ldr   r1, silver_pending
+    ldr   r4, [r1]
+    mov   r2, #0
+    str   r2, [r1]
     ldr   r1, silver_gained
     str   r4, [r1]
     ldr   r1, silver
@@ -186,18 +262,26 @@ SILVER_DROPS = Feature(
     cmp   r2, r3
     movhi r2, r3
     str   r2, [r1]
-    mov   r0, r4
     pop   {{r4, pc}}
+silver_pending:
+    .word ${{cave_silver_pending}}
 silver:
     .word {SILVER:#x}
 silver_cap:
     .word {SILVER_CAP:#x}
 silver_gained:
     .word ${{cave_silver_gained}}
+silver_pool:
+    .word ${{cave_silver_pool}}
 """,
-            "battle EXP pool -> silver",
+            "the EXP step pays the silver its kills earned",
         ),
         CaveCode("cave_silver_gained", "    .word 0", "silver gained this battle"),
+        CaveCode(
+            "cave_silver_pool",
+            "    .word 0",
+            "this battle's EXP pool, for the count-up",
+        ),
         AsmPatch(
             SILVER_HOOK,
             SILVER_HOOK + 4,

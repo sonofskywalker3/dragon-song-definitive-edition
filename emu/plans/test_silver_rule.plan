@@ -1,0 +1,137 @@
+# silver-drops, the rule of 2026-12-21 (docs/plan-silver.md): each kill pays the enemy's EXP at its own level,
+# or at four levels above the area's base level when it rolled higher (enemy levels follow the party's).
+# Delrich Temple (map 6, base level 4), forced formation of four Ticks (row 40: EXP 6 at level 0, 570 at 98).
+# Battle 1, a strong Jian alone at level index 0: the Ticks are level 4, 29 EXP each; pool 116, silver + 116
+# (150 -> 266), the same as before the rule. Battle 2, his level index pinned to 18: the Ticks roll level 16 to
+# 18 and the pool is 397, but each pays as at level 8, 52: silver + 208 (266 -> 474). The sr_pour shots catch the Silver line
+# counting up alongside the EXP in both battles. Run with --save.
+include boot_from_save
+include cheats_strong
+pin u16 0x020B77EC 6
+press Right 40
+press Down,Right 40
+press Right 40
+press Down 80
+wait 200
+unpin
+include cheats_strong
+watch u32 0x020B4824 silver
+watch u32 0x020B8610 exp_pool
+execpoke 0x0202BC28 u16 0x020B85EA 40
+execpoke 0x0202BC28 u16 0x020B85EC 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85EE 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F0 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F2 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F4 40
+execpoke 0x0202BC28 u16 0x020B85F6 40
+execpoke 0x0202BC28 u16 0x020B85F8 40
+execpoke 0x0202BC28 u16 0x020B85FA 40
+poke u16 0x020B7838 0
+poke u16 0x020B783A 0
+poke u32 0x020B0010 0x73
+waituntil u32 0x020B0010 7 3000
+wait 110
+peek u32 0x02139EE0 base_level
+battlers
+press Right 3
+wait 10
+press A 3
+wait 20
+press A 3
+waituntil u32 0x020B0010 10 6000
+shot sr_victory1
+press A 3
+wait 12
+shot sr_pour1_0a
+wait 14
+shot sr_pour1_0b
+wait 14
+press A 3
+wait 12
+shot sr_pour1_1a
+wait 14
+shot sr_pour1_1b
+wait 14
+press A 3
+wait 12
+shot sr_pour1_2a
+wait 14
+shot sr_pour1_2b
+wait 14
+press A 3
+wait 12
+shot sr_pour1_3a
+wait 14
+shot sr_pour1_3b
+wait 14
+shot sr_result1
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+waituntil u32 0x020B0010 20 2000
+wait 60
+peek u32 0x020B4824 silver_after1
+pin u32 0x020B4664 18
+poke u16 0x020B7838 0
+poke u16 0x020B783A 0
+poke u32 0x020B0010 0x73
+waituntil u32 0x020B0010 7 3000
+wait 110
+peek u32 0x02139EE0 base_level
+battlers
+press Right 3
+wait 10
+press A 3
+wait 20
+press A 3
+waituntil u32 0x020B0010 10 6000
+shot sr_victory2
+press A 3
+wait 12
+shot sr_pour2_0a
+wait 14
+shot sr_pour2_0b
+wait 14
+press A 3
+wait 12
+shot sr_pour2_1a
+wait 14
+shot sr_pour2_1b
+wait 14
+press A 3
+wait 12
+shot sr_pour2_2a
+wait 14
+shot sr_pour2_2b
+wait 14
+press A 3
+wait 12
+shot sr_pour2_3a
+wait 14
+shot sr_pour2_3b
+wait 14
+shot sr_result2
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+waituntil u32 0x020B0010 20 2000
+wait 60
+peek u32 0x020B4824 silver_after2

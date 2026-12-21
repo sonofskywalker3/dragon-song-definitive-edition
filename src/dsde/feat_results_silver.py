@@ -156,6 +156,9 @@ FRAME_ROW_ASM = f"""
 """
 
 # Window 6 text (r0 x, r1 y): "Silver" and the amount, in black.
+DIVIDE = 0x02015F80  # (a, b) -> a / b
+# The line shows the purse less the silver still to come: the battle's silver times the share of the (doubled)
+# EXP pool not yet poured, so it reaches the full amount as the EXP count-up ends, whatever the two amounts are.
 SILVER_TEXT_ASM = f"""
     push  {{r4, r5, r6, lr}}
     sub   sp, sp, #8
@@ -176,9 +179,16 @@ SILVER_TEXT_ASM = f"""
     str   r0, [sp]
     ldr   r1, round_ctx
     ldr   r1, [r1]
-    ldr   r1, [r1, #{POOL_LEFT:#x}]
-    add   r1, r1, #1
-    mov   r1, r1, lsr #1
+    ldr   r0, [r1, #{POOL_LEFT:#x}]
+    ldr   r3, silver_gained
+    ldr   r3, [r3]
+    mul   r0, r3, r0
+    ldr   r1, silver_pool
+    ldr   r1, [r1]
+    movs  r1, r1, lsl #1
+    moveq r0, #0
+    blne  {DIVIDE:#x}
+    mov   r1, r0
     ldr   r3, silver_gained
     ldr   r3, [r3]
     cmp   r1, r3
@@ -195,6 +205,8 @@ SILVER_TEXT_ASM = f"""
     pop   {{r4, r5, r6, pc}}
 silver_gained:
     .word ${{cave_silver_gained}}
+silver_pool:
+    .word ${{cave_silver_pool}}
 purse:
     .word {PURSE:#x}
 round_ctx:
