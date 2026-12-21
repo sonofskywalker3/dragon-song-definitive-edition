@@ -1,0 +1,168 @@
+# The System list's planks and every screen behind them (GitHub issue 2's neighbours): Message Speed, Save,
+# Music Hall, the Bestiary with no cards, Quit Game, Select from each, and Select from the field to Save.
+# With the Bestiary plank the list has five planks: Message Speed (s4_y0_speed_1A) must show three planks and no
+# "Quit Game" under LOW, and the Save screen (s4_y1_save_1A, s4_z1_sel_save) no plank over the play time row.
+# Run with --save.
+include boot_from_save
+wait 100
+watch u32 0x020B0010 state
+press X 3
+wait 90
+save top
+press Right 6
+wait 30
+shot s4_g0_cursor
+press A 6
+wait 70
+shot s4_g1_A
+press A 6
+wait 70
+shot s4_g2_AA
+press Down 6
+wait 40
+shot s4_g3_d
+press Select 6
+wait 120
+shot s4_g4_sel
+load top
+wait 10
+press Right 6
+wait 30
+press Down 6
+wait 30
+shot s4_y0_cursor
+press A 6
+wait 70
+save sys
+load sys
+wait 10
+shot s4_y0_speed_0
+press A 6
+wait 90
+shot s4_y0_speed_1A
+press Down 6
+wait 40
+shot s4_y0_speed_2d
+press A 6
+wait 90
+shot s4_y0_speed_3A
+press B 6
+wait 70
+shot s4_y0_speed_4B
+press Select 6
+wait 120
+shot s4_y0_speed_5sel
+load sys
+wait 10
+press Down 6
+wait 30
+shot s4_y1_save_0
+press A 6
+wait 90
+shot s4_y1_save_1A
+press Down 6
+wait 40
+shot s4_y1_save_2d
+press A 6
+wait 90
+shot s4_y1_save_3A
+press B 6
+wait 70
+shot s4_y1_save_4B
+press Select 6
+wait 120
+shot s4_y1_save_5sel
+load sys
+wait 10
+press Down 6
+wait 30
+press Down 6
+wait 30
+shot s4_y2_music_0
+press A 6
+wait 90
+shot s4_y2_music_1A
+press Down 6
+wait 40
+shot s4_y2_music_2d
+press A 6
+wait 90
+shot s4_y2_music_3A
+press B 6
+wait 70
+shot s4_y2_music_4B
+press Select 6
+wait 120
+shot s4_y2_music_5sel
+load sys
+wait 10
+press Down 6
+wait 30
+press Down 6
+wait 30
+press Down 6
+wait 30
+shot s4_y3_best_0
+press A 6
+wait 90
+shot s4_y3_best_1A
+press Down 6
+wait 40
+shot s4_y3_best_2d
+press A 6
+wait 90
+shot s4_y3_best_3A
+press B 6
+wait 70
+shot s4_y3_best_4B
+press Select 6
+wait 120
+shot s4_y3_best_5sel
+load sys
+wait 10
+press Down 6
+wait 30
+press Down 6
+wait 30
+press Down 6
+wait 30
+press Down 6
+wait 30
+shot s4_y4_quit_0
+press A 6
+wait 90
+shot s4_y4_quit_1A
+press Down 6
+wait 40
+shot s4_y4_quit_2d
+press A 6
+wait 90
+shot s4_y4_quit_3A
+press B 6
+wait 70
+shot s4_y4_quit_4B
+press Select 6
+wait 120
+shot s4_y4_quit_5sel
+load top
+wait 10
+press Select 6
+wait 120
+shot s4_z0_field
+press Select 6
+wait 120
+shot s4_z1_sel_save
+press B 6
+wait 70
+shot s4_z2_B
+press B 6
+wait 70
+shot s4_z3_BB
+press B 6
+wait 90
+shot s4_z4_BBB
+press Select 6
+wait 120
+press Select 6
+wait 120
+shot s4_z5_sel_sel

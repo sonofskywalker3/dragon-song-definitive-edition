@@ -52,7 +52,11 @@ def install_save(save: Path, rom: Path) -> None:
 
 
 def run_plan(
-    plan: Path, rom: Path = DEFAULT_ROM, save: Path | None = None, out: Path = EMU_OUT
+    plan: Path,
+    rom: Path = DEFAULT_ROM,
+    save: Path | None = None,
+    out: Path = EMU_OUT,
+    timeout: int = TIMEOUT_SECONDS,
 ) -> str:
     """Run one plan to completion and return the run log text.
 
@@ -75,12 +79,12 @@ def run_plan(
                 f"--lua={RUNNER}",
                 str(rom),
             ],
-            timeout=TIMEOUT_SECONDS,
+            timeout=timeout,
             check=False,
             env={**os.environ, "DSDE_EMU_OUT": str(out)},
         )
     except subprocess.TimeoutExpired:
-        logger.error("EmuHawk did not finish within %d s", TIMEOUT_SECONDS)
+        logger.error("EmuHawk did not finish within %d s", timeout)
         raise
     return log_path.read_text() if log_path.exists() else ""
 
@@ -100,8 +104,14 @@ def main() -> None:
     parser.add_argument(
         "--out", type=Path, default=EMU_OUT, help="output dir (one per parallel run)"
     )
+    parser.add_argument(
+        "--timeout",
+        type=int,
+        default=TIMEOUT_SECONDS,
+        help="seconds before the emulator is stopped (long soak plans need more)",
+    )
     args = parser.parse_args()
-    logger.info(run_plan(args.plan, args.rom, args.save, args.out))
+    logger.info(run_plan(args.plan, args.rom, args.save, args.out, args.timeout))
 
 
 if __name__ == "__main__":

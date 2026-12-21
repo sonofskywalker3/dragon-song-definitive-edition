@@ -513,6 +513,12 @@ QUIT_RETURNS = (
 # A on Quit Game puts its brackets on the plank's entry (func_02058fe4(list, 6, ...)): 8 now.
 QUIT_BRACKETS = (0x02060010, 0xE3A01006, 0xE3A01008)
 LAST_KEY = 0xC
+# Message Speed (state 0x38), Save (0x3B), and one more screen hide the System list's planks themselves, sprites
+# 6 to 13 of the list (`cmp r6, #8`): with five planks the last one's two sprites, 14 and 15, stayed on screen
+# ("Quit Game" under LOW, and over the play time on the Save screen).
+PLANK_HIDE_LOOPS = (0x02060124, 0x02060664, 0x0206143C)
+PLANK_HIDE_WORD = 0xE3560008
+PLANK_HIDE_WORD_NEW = 0xE356000A
 
 # State 0x35 dispatches the key code with `cmp r0, #0xc` / `addls pc, pc, r0, lsl #2` (0x0205FE78). Quit Game's
 # code moves from 12 to 14 and is turned back into 12; 12 is now the Bestiary plank: it opens the game's card list
@@ -857,6 +863,15 @@ BESTIARY = Feature(
             for addr, old, new in QUIT_RETURNS
         ),
         Patch(*QUIT_BRACKETS, "Quit Game's prompt keeps its brackets on Quit Game"),
+        *(
+            Patch(
+                addr,
+                PLANK_HIDE_WORD,
+                PLANK_HIDE_WORD_NEW,
+                "screens that hide the System list hide all five planks",
+            )
+            for addr in PLANK_HIDE_LOOPS
+        ),
         CaveCode("cave_bestiary_no_use", NO_USE_ASM, "A in the bestiary uses no card"),
         hook(
             ITEM_KEY,

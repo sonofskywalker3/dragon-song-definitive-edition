@@ -47,6 +47,7 @@ local pins = {}
 local held = {}
 local rec = nil -- enemy turn recorder (see `rec`)
 local execpoke_count = 0
+local execpokes = {}
 
 local function say(msg)
 	log:write(string.format("[%6d] %s\n", frame, msg))
@@ -371,12 +372,20 @@ for line in io.lines(path) do
 		end
 		say("battlers " .. table.concat(parts, " "))
 	elseif cmd == "execpoke" then
+		-- one callback per (address, target): a later execpoke of the same pair only changes the value
+		-- (callbacks slow every frame, so a plan that forces many battles must not pile them up)
 		local target, kind, value = tonumber(words[4]), words[3], tonumber(words[5])
-		execpoke_count = execpoke_count + 1
-		event.on_bus_exec(function()
-			writers[kind](target, value)
-		end, tonumber(words[2]), "execpoke" .. execpoke_count)
-		say("execpoke at " .. words[2] .. ": " .. words[4] .. " = " .. words[5])
+		local key = words[2] .. ":" .. words[4]
+		if execpokes[key] then
+			execpokes[key].kind, execpokes[key].value = kind, value
+		else
+			local entry = { kind = kind, value = value }
+			execpokes[key] = entry
+			execpoke_count = execpoke_count + 1
+			event.on_bus_exec(function()
+				writers[entry.kind](target, entry.value)
+			end, tonumber(words[2]), "execpoke" .. execpoke_count)
+		end
 	elseif cmd == "execpokereg" then
 		local reg, offset, kind, value = "ARM9 r" .. words[3], tonumber(words[4]), words[5], tonumber(words[6])
 		execpoke_count = execpoke_count + 1

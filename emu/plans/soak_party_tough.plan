@@ -1,0 +1,25 @@
+# Soak party: Jian, Lucia, and Gabryel, level index 24, ordinary attacks, battle HP pinned to 999, standing in Delrich Temple
+# (map 6) off the enemy spawn points. Used by the plans emu/gen_soak_plans.py writes.
+include boot_from_save
+pin u16 0x020B464C 0
+pin u16 0x020B4650 1
+pin u16 0x020B4654 2
+pin u32 0x020B4664 24
+pin u32 0x020B46C0 24
+pin u32 0x020B471C 24
+pin u16 0x020B77EC 6
+press Right 40
+press Down,Right 40
+press Right 40
+press Down 80
+wait 200
+unpin
+pin u16 0x020B464C 0
+pin u16 0x020B4650 1
+pin u16 0x020B4654 2
+pin u32 0x020B4664 24
+pin u32 0x020B46C0 24
+pin u32 0x020B471C 24
+pinptr u32 0x020B8620 0x14 999
+pinptr u32 0x020B8620 0x80 999
+pinptr u32 0x020B8620 0xEC 999
