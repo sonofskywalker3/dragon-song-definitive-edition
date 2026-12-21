@@ -15,6 +15,7 @@ EMU_OUT = PROJECT_ROOT / "build" / "emu"
 DEFAULT_ROM = PROJECT_ROOT / "rom" / "Lunar - Dragon Song (USA).nds"
 EMUHAWK_CONFIG = EMUHAWK.parent / "config.ini"
 TOUCH_AXES = ("Touch X", "Touch Y")
+SOUND_SWITCHES = ("SoundEnabled", "SoundEnabledNormal", "SoundEnabledRWFF")
 TIMEOUT_SECONDS = 600
 SAVERAM_DIR = EMUHAWK.parent / "NDS" / "SaveRAM"
 # In-game save made right after the intro (slot 1, Jian in his room). Plans that start with
@@ -34,6 +35,10 @@ def write_harness_config(out: Path) -> Path:
     nds_axes = config["AllTrollersAnalog"]["NDS Controller"]
     for axis in TOUCH_AXES:
         nds_axes[axis]["Value"] = ""
+    # Plan runs are always silent: the PC is in use while they run.
+    for key in SOUND_SWITCHES:
+        config[key] = False
+    config["SoundVolume"] = 0
     harness_config = out / "harness_config.ini"
     harness_config.write_text(json.dumps(config, indent=2), encoding="utf-8")
     return harness_config
