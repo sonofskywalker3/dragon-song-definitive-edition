@@ -626,6 +626,11 @@ feat_card_slots.py, feature `cards` (both editions, after `skills`):
   it (Lucia 236, Jian 0); A again takes it off (Lucia 0); back on Jian's page A slots it again.
 - **Open, for Jeff with pictures:** how the list marks an entry worn by someone else, and whether the box's "new"
   side should read blank when the pick takes the worn item off (it shows the item's name today).
+- **Decided (Jeff, 2026-12-21):** after a card or ring is taken off, the box's worn line shows the black square of
+  a never-filled slot. Built the same day: the worn icon's draw (0x0206482C), finding nothing worn, fills the
+  icon's 0x100 bytes of tiles with colour 1 instead of leaving them (the game never takes anything off, so the
+  old icon stayed there with no name). `test_fresh_card_ring_menu`: only the shots after a take-off change, and
+  only in the icon's 16 by 16 square.
 - **Review fixes.** Moving a ring or card with no free copy now clears only the first member who wears it (with
   both Earth Rings worn, a third member's pick took both). The two loops that hide the box's icon when the worn
   slot is empty (0x0205CF60 and 0x0205D670, states 0x18 and 0x19) ask cave_card_worn too, so the Cards page and

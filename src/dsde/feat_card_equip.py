@@ -55,6 +55,13 @@ PAGE_KIND_WORD = 0xE3510005
 WORN_ICON = 0x0206482C  # func_02064824 after its prologue: the category switch and slot 0's lookup
 WORN_ICON_END = 0x0206488C  # draws the icon of item r2
 WORN_ICON_EXIT = 0x020648A8
+ICON_TILES = 0x020AFF50  # the tile set func_02067188 draws an item's icon into
+ICON_PAGE = 0x0213B87C
+ICON_TILE_SLOT = 0x34  # s16: the worn icon's tile slot
+ICON_BYTES = 0x100
+ICON_BLACK = 0x01010101  # four pixels of colour 1, the black of a never-filled slot's square
+TILE_ADDRESS = 0x0201B718  # (tile set, slot) -> where the slot's tiles go
+COPY_TILES = 0x02005F3C  # (from, to, bytes)
 WORN_NAME = 0x02064A5C  # func_02064a4c after `bl 0x02067098`: the category switch and slot 0's lookup
 WORN_NAME_END = 0x02064AB8  # draws the name of item r2
 WORN_NAME_EXIT = 0x02064CA4
@@ -356,11 +363,36 @@ COUNT_BLOCK_ASM = f"""
     b     {COUNT_BLOCK_END:#x}
 """
 
+# Nothing worn: the icon's tiles are filled with black, so the line shows the black square of a never-filled slot after a
+# card or ring is taken off too (the game never takes anything off, and left the old icon's tiles in place).
 WORN_ICON_ASM = f"""
     bl    ${{cave_card_worn}}
     movs  r2, r0
-    beq   {WORN_ICON_EXIT:#x}
-    b     {WORN_ICON_END:#x}
+    bne   {WORN_ICON_END:#x}
+    ldr   r0, icon_tiles
+    ldr   r0, [r0]
+    ldr   r1, icon_page
+    ldrsh r1, [r1, #{ICON_TILE_SLOT:#x}]
+    bl    {TILE_ADDRESS:#x}
+    mov   r1, r0
+    sub   sp, sp, #{ICON_BYTES:#x}
+    mov   r0, sp
+    mov   r2, #{ICON_BYTES:#x}
+    ldr   r3, icon_black
+icon_blank:
+    subs  r2, r2, #4
+    str   r3, [r0, r2]
+    bne   icon_blank
+    mov   r2, #{ICON_BYTES:#x}
+    bl    {COPY_TILES:#x}
+    add   sp, sp, #{ICON_BYTES:#x}
+    b     {WORN_ICON_EXIT:#x}
+icon_tiles:
+    .word {ICON_TILES:#x}
+icon_black:
+    .word {ICON_BLACK:#x}
+icon_page:
+    .word {ICON_PAGE:#x}
 """
 
 WORN_NAME_ASM = f"""

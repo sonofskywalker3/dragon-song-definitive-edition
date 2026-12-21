@@ -102,7 +102,8 @@ After opening, door to map 7 and back:
 
 An **unopened** blue chest across a restock (`test_blue_chest_restock`, 2026-12-21): map 6, locked at 0 / 5; kills
 poked to the total without opening it; the door to map 7 and back restocks to 0 / 7 and the chest is locked again;
-with the kills at the new total, A opens it. As expected from the `func_0206ec84` check.
+with the kills at the new total, A opens it. As expected from the `func_0206ec84` check. Jeff, 2026-12-21: keep
+it, the chest locks again after a restock.
 
 ## 3. Save glitch (Flora in the Underground Tunnel)
 

@@ -256,6 +256,7 @@ original's, scene for scene.
   it covered the play time (not yet released).
 - On the enemy picker with four enemies in one row, touching PAGE no longer leaves the cursor on an empty cell
   where A did nothing (not yet released).
+- After a card or ring is taken off, the equip box no longer keeps its icon on the worn line (not yet released).
 
 ## Version history
 

@@ -18,6 +18,8 @@ v0.1.10: build from that branch (`uv run python -m dsde.patches`, and `--edition
 4. **System list.** X, System, then Message Speed and Save, and Select-to-save from the field: no "Quit Game" plank
    may stay on screen (fixed on the branch; in v0.1.7 to v0.1.10 it covered the play time on the Save screen).
    Then Quit Game itself, back to the title, and Continue.
+5. **Taking a card or ring off.** Items, Cards (or Accessories for a dragon ring), A on the worn one: the worn
+   line should show the black square of an empty slot, not the old icon (fixed on the branch).
 
 ## Worth a look while playing
 
@@ -25,7 +27,7 @@ v0.1.10: build from that branch (`uv run python -m dsde.patches`, and `--edition
    round: the cast should move to another enemy, or be dropped with no MP or points spent when none is left.
 6. **Status cards.** A second poison or blind on the same enemy is refused with "No effect!" and costs nothing.
 7. **Blue chests.** Clear a room, leave without opening its blue chest, come back: it is locked again until the
-   restocked enemies are beaten (see the question below).
+   restocked enemies are beaten (intended).
 8. **A story leave with a card and a ring worn.** When a member leaves the party, their card and ring should be
    back in the bag. Driven in the emulator only by forcing the leave, never through the story.
 9. **Bosses reached through the story.** Every boss fight in the emulator was forced from the field. EXP and
@@ -43,6 +45,6 @@ v0.1.10: build from that branch (`uv run python -m dsde.patches`, and `--edition
 
 ## Questions waiting on Jeff
 
-- An unopened blue chest locks again when its room restocks. Keep, or stay unlocked once earned?
-- After a card or ring is taken off, the worn line keeps the icon with no name beside it. What should it show?
+- Answered 2026-12-21: an unopened blue chest locking again after a restock stays as it is, and the worn line
+  shows the black square after a card or ring is taken off.
 - A player (GitHub issue 2) finds silver per fight far too high. Balance is on hold until after the playtest.
