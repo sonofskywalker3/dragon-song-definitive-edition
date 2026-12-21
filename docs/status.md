@@ -58,6 +58,10 @@ Build the ROM with `uv run python -m dsde.patches` (writes `build/dsde.nds`). Fe
   own party (40 battles in 6.5 minutes; `--save "experiments/3ds-saves/<file>.sav"`). 2026-12-21: 30 forced battles
   and 22 more with another seed on Classic, and 40 from each of Jeff's two 3DS saves of 2026-11-28 (Classic and
   Retold), ended with no hang and the heap back at the same 1319104 (1315808) bytes in use after every battle.
+- The two fixes of 2026-12-21 (PAGE tab, System planks) were run on Classic, on Retold, and on a ROM built by
+  `dsde.installer` from a pack rebuilt after them (`tgt_page_tab`, `test_system_screens`: the same shots on all
+  three). `test_custom_mix_fight` on an installer ROM with manual targeting off (`--off 24`): Fight starts the
+  round with no picker, the battle is won in two rounds, and the field comes back.
 - A second `execpoke` of the same address and target changes the value of the first instead of adding a callback
   (callbacks piled up and slowed a long plan to a crawl). BizHawk's `event.unregisterbyid` and `unregisterbyname`
   stop the script when used on these callbacks: do not use them.

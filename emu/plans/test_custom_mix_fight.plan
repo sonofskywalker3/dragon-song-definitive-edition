@@ -1,0 +1,75 @@
+# Installer custom mix with manual targeting off (and so no skills, cards, or bestiary): Fight is pressed in a
+# forced battle of two Ticks. Expect the original game's Fight (no picker; the round starts) through to victory
+# and the field. Run with --save on a ROM built by dsde.installer with --off 24.
+include boot_from_save
+include cheats_strong
+pin u16 0x020B77EC 6
+press Right 40
+press Down,Right 40
+press Right 40
+press Down 80
+wait 200
+unpin
+include cheats_strong
+execpoke 0x0202BC28 u16 0x020B85EA 40
+execpoke 0x0202BC28 u16 0x020B85EC 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85EE 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F0 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F2 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F4 40
+execpoke 0x0202BC28 u16 0x020B85F6 40
+execpoke 0x0202BC28 u16 0x020B85F8 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85FA 0xFFFF
+poke u16 0x020B7838 0
+poke u16 0x020B783A 0
+poke u32 0x020B0010 0x73
+waituntil u32 0x020B0010 7 3000
+wait 110
+watch u32 0x020B0010 state
+shot mf_00_command
+press A 8
+wait 60
+shot mf_01_jian
+press A 8
+wait 30
+waituntil u32 0x020B0010 8 300
+shot mf_02_round
+waituntil u32 0x020B0010 7 1500
+wait 110
+press A 8
+wait 60
+press A 8
+wait 30
+waituntil u32 0x020B0010 10 3000
+shot mf_03_victory
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+press A 3
+wait 40
+waituntil u32 0x020B0010 20 2000
+wait 60
+shot mf_04_field
