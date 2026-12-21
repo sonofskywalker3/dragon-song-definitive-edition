@@ -1,0 +1,80 @@
+# skills: a picked enemy that dies before the cast, with nothing to take its slot (docs/status.md skills row,
+# "Not seen: a picked enemy dying before the cast"). Jian (level index 8) and Lucia, both strong; forced
+# formation of two Ticks in front (battlers 9 and 10), no back row. Jian picks Weapon Break on battler 9, Lucia
+# Fights battler 9 and kills it first (only Lucia is strong, so she acts first). Expect: hp9 to 0, then Jian's
+# cast lands on battler 10 (its ATK stage 0 -> -1, MP 10 -> 2). With one Tick only (slot 6 emptied) the battle is
+# won before the cast and no MP is spent. Run with --save.
+include boot_from_save
+include party2_lucia_strong
+pin u16 0x020B77EC 6
+press Right 40
+press Down,Right 40
+press Right 40
+press Down 80
+wait 200
+unpin
+include party2_lucia_strong
+pin u32 0x020B4664 8
+pinptr u32 0x020B8620 0x14 999
+pinptr u32 0x020B8620 0x80 999
+execpoke 0x0202BC28 u16 0x020B85EA 40
+execpoke 0x0202BC28 u16 0x020B85EC 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85EE 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F0 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F2 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F4 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F6 40
+execpoke 0x0202BC28 u16 0x020B85F8 40
+execpoke 0x0202BC28 u16 0x020B85FA 0xFFFF
+poke u16 0x020B7838 0
+poke u16 0x020B783A 0
+poke u32 0x020B0010 0x73
+waituntil u32 0x020B0010 7 3000
+wait 110
+watch u32 0x020B0010 state
+watch u32 0x0228e878 jian_mp
+watch u16 0x0228EC6C stage9
+watch u16 0x0228ECD8 stage10
+watch u32 0x0228EC40 hp9
+watch u32 0x0228ECAC hp10
+battlers
+press A 8
+wait 50
+press Right 8
+wait 50
+press A 8
+wait 50
+press Down 8
+wait 50
+shot pd_list
+press A 8
+wait 70
+shot pd_jian_grid
+press A 8
+wait 70
+shot pd_lucia_cmd
+press A 8
+wait 60
+shot pd_lucia_grid
+press A 8
+wait 40
+shot pd_r00
+wait 40
+shot pd_r01
+wait 40
+shot pd_r02
+wait 40
+shot pd_r03
+wait 40
+shot pd_r04
+wait 40
+shot pd_r05
+wait 40
+shot pd_r06
+wait 40
+shot pd_r07
+battlers
+waituntil u32 0x020B0010 7 3000
+wait 60
+shot pd_next
+battlers

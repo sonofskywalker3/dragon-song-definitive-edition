@@ -1,0 +1,26 @@
+# Field menu Special for Jian with the Blazing Ring only in the bag, then worn as the accessory (slot 4).
+include boot_from_save
+wait 60
+poke u8 0x0213B9FA 1
+press X 3
+wait 160
+press Down 6
+wait 40
+press A 6
+wait 110
+shot fs_bag
+press B 6
+wait 110
+press B 6
+wait 200
+poke u16 0x020B46A0 0xCB
+press X 3
+wait 160
+press Down 6
+wait 40
+press A 6
+wait 110
+shot fs_worn
+press A 6
+wait 110
+shot fs_worn_A

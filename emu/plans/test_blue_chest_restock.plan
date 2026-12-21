@@ -1,0 +1,147 @@
+# An unopened blue chest (map 6 object 1) across a restock: locked on arrival; kills poked to the total (not opened);
+# door to map 7 and back restocks map 6; the chest should be locked again; kills poked to the total again: it opens.
+include boot_from_save
+include fld_cheats
+pin u16 0x020B77EC 6
+press Right 40
+press Down,Right 40
+press Right 40
+press Down 80
+wait 200
+unpin
+include fld_cheats
+pin u32 0x020b7058 0x138000
+pin u32 0x020b705c 0x220000
+pin u32 0x020b7098 0x138000
+pin u32 0x020b709c 0x220000
+pin u32 0x020b70d8 0x138000
+pin u32 0x020b70dc 0x220000
+pin u32 0x020b7118 0x138000
+pin u32 0x020b711c 0x220000
+pin u32 0x020b7158 0x138000
+pin u32 0x020b715c 0x220000
+pin u32 0x020b7198 0x138000
+pin u32 0x020b719c 0x220000
+pin u32 0x020b71d8 0x138000
+pin u32 0x020b71dc 0x220000
+pin u32 0x020b7218 0x138000
+pin u32 0x020b721c 0x220000
+wait 20
+watch u8 0x020B4912 kills6
+watch u8 0x020B4913 total6
+watch u16 0x020B7034 bluechest_opened
+watch u32 0x020B0010 fstate
+poke u32 0x020B6CB4 0x41c000
+poke u32 0x020B6CB8 0xec000
+press Up 4
+wait 10
+press A 3
+wait 60
+shot bc_1_arrive
+press A 3
+wait 60
+press A 3
+wait 60
+peek u16 0x020B7034 chest_opened_1_arrive
+peek u32 0x020B0010 fstate_1_arrive
+peek u8 0x020B4912 kills_1_arrive
+peek u8 0x020B4913 total_1_arrive
+poke u32 0x020B6CB4 0x208000
+poke u32 0x020B6CB8 0xd4000
+wait 10
+poke u8 0x020B4912 6
+poke u8 0x020B4913 6
+wait 30
+shot bc_1b_cleared_hud
+unpin
+include fld_cheats
+poke u16 0x020B77EC 7
+poke u16 0x020B77F0 0x270f
+poke u16 0x020B77F2 400
+poke u32 0x020B0010 0x86
+wait 120
+peek u16 0x020B6BE4 map_now
+pin u32 0x020b7058 0x138000
+pin u32 0x020b705c 0x220000
+pin u32 0x020b7098 0x138000
+pin u32 0x020b709c 0x220000
+pin u32 0x020b70d8 0x138000
+pin u32 0x020b70dc 0x220000
+pin u32 0x020b7118 0x138000
+pin u32 0x020b711c 0x220000
+pin u32 0x020b7158 0x138000
+pin u32 0x020b715c 0x220000
+pin u32 0x020b7198 0x138000
+pin u32 0x020b719c 0x220000
+pin u32 0x020b71d8 0x138000
+pin u32 0x020b71dc 0x220000
+pin u32 0x020b7218 0x138000
+pin u32 0x020b721c 0x220000
+wait 20
+unpin
+include fld_cheats
+poke u16 0x020B77EC 6
+poke u16 0x020B77F0 0x270f
+poke u16 0x020B77F2 400
+poke u32 0x020B0010 0x86
+wait 120
+peek u16 0x020B6BE4 map_now
+pin u32 0x020b7058 0x138000
+pin u32 0x020b705c 0x220000
+pin u32 0x020b7098 0x138000
+pin u32 0x020b709c 0x220000
+pin u32 0x020b70d8 0x138000
+pin u32 0x020b70dc 0x220000
+pin u32 0x020b7118 0x138000
+pin u32 0x020b711c 0x220000
+pin u32 0x020b7158 0x138000
+pin u32 0x020b715c 0x220000
+pin u32 0x020b7198 0x138000
+pin u32 0x020b719c 0x220000
+pin u32 0x020b71d8 0x138000
+pin u32 0x020b71dc 0x220000
+pin u32 0x020b7218 0x138000
+pin u32 0x020b721c 0x220000
+wait 20
+shot bc_2_back
+poke u32 0x020B6CB4 0x41c000
+poke u32 0x020B6CB8 0xec000
+press Up 4
+wait 10
+press A 3
+wait 60
+shot bc_2_restocked
+press A 3
+wait 60
+press A 3
+wait 60
+peek u16 0x020B7034 chest_opened_2_restocked
+peek u32 0x020B0010 fstate_2_restocked
+peek u8 0x020B4912 kills_2_restocked
+peek u8 0x020B4913 total_2_restocked
+poke u32 0x020B6CB4 0x208000
+poke u32 0x020B6CB8 0xd4000
+wait 10
+peek u8 0x020B4913 total_now
+poke u8 0x020B4912 6
+poke u8 0x020B4913 6
+wait 30
+poke u32 0x020B6CB4 0x41c000
+poke u32 0x020B6CB8 0xec000
+press Up 4
+wait 10
+press A 3
+wait 60
+shot bc_3_cleared_again
+press A 3
+wait 60
+press A 3
+wait 60
+peek u16 0x020B7034 chest_opened_3_cleared_again
+peek u32 0x020B0010 fstate_3_cleared_again
+peek u8 0x020B4912 kills_3_cleared_again
+peek u8 0x020B4913 total_3_cleared_again
+poke u32 0x020B6CB4 0x208000
+poke u32 0x020B6CB8 0xd4000
+wait 10
+shot bc_4_end

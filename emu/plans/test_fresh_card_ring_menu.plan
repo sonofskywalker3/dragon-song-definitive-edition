@@ -1,0 +1,474 @@
+# One card and one ring, in the bag, worn, taken off, and a worn card at 0 points: the Cards and Accessories
+# equip pages, the Status rows, and the bestiary. Run with --save.
+include boot_from_save
+wait 100
+watch u32 0x020B0010 state
+save field
+load field
+wait 10
+poke u8 0x0213BA1B 1
+poke u16 0x020B48AC 2000
+wait 5
+press X 3
+wait 90
+save top
+press Down 6
+wait 40
+press Down 6
+wait 40
+press A 6
+wait 60
+press Down 6
+wait 30
+press Right 6
+wait 30
+press A 6
+wait 70
+shot s5_a_card_bag_1cards
+press A 6
+wait 70
+shot s5_a_card_bag_2cards_A
+press A 6
+wait 70
+shot s5_a_card_bag_3cards_AA
+press R 6
+wait 50
+shot s5_a_card_bag_4cards_R
+press B 6
+wait 60
+shot s5_a_card_bag_5cards_B
+load top
+wait 10
+press Down 6
+wait 40
+press Down 6
+wait 40
+press A 6
+wait 60
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+press A 6
+wait 70
+shot s5_a_card_bag_6acc
+press Right 6
+wait 40
+shot s5_a_card_bag_7acc_right
+press A 6
+wait 70
+shot s5_a_card_bag_8acc_A
+press A 6
+wait 70
+shot s5_a_card_bag_9acc_AA
+load top
+wait 10
+press A 6
+wait 60
+press Down 6
+wait 40
+press Down 6
+wait 40
+shot s5_a_card_bag_Astatus
+load top
+wait 10
+press Right 6
+wait 30
+press Down 6
+wait 30
+press A 6
+wait 70
+press Down 6
+wait 30
+press Down 6
+wait 30
+press Down 6
+wait 30
+press A 6
+wait 90
+shot s5_a_card_bag_Bbest
+press A 6
+wait 60
+shot s5_a_card_bag_Cbest_A
+press B 6
+wait 90
+shot s5_a_card_bag_Dbest_B
+load field
+wait 10
+poke u8 0x0213B9FA 1
+wait 5
+press X 3
+wait 90
+save top
+press Down 6
+wait 40
+press Down 6
+wait 40
+press A 6
+wait 60
+press Down 6
+wait 30
+press Right 6
+wait 30
+press A 6
+wait 70
+shot s5_b_ring_bag_1cards
+press A 6
+wait 70
+shot s5_b_ring_bag_2cards_A
+press A 6
+wait 70
+shot s5_b_ring_bag_3cards_AA
+press R 6
+wait 50
+shot s5_b_ring_bag_4cards_R
+press B 6
+wait 60
+shot s5_b_ring_bag_5cards_B
+load top
+wait 10
+press Down 6
+wait 40
+press Down 6
+wait 40
+press A 6
+wait 60
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+press A 6
+wait 70
+shot s5_b_ring_bag_6acc
+press Right 6
+wait 40
+shot s5_b_ring_bag_7acc_right
+press A 6
+wait 70
+shot s5_b_ring_bag_8acc_A
+press A 6
+wait 70
+shot s5_b_ring_bag_9acc_AA
+load top
+wait 10
+press A 6
+wait 60
+press Down 6
+wait 40
+press Down 6
+wait 40
+shot s5_b_ring_bag_Astatus
+load top
+wait 10
+press Right 6
+wait 30
+press Down 6
+wait 30
+press A 6
+wait 70
+press Down 6
+wait 30
+press Down 6
+wait 30
+press Down 6
+wait 30
+press A 6
+wait 90
+shot s5_b_ring_bag_Bbest
+press A 6
+wait 60
+shot s5_b_ring_bag_Cbest_A
+press B 6
+wait 90
+shot s5_b_ring_bag_Dbest_B
+load field
+wait 10
+poke u8 0x0213BA1B 1
+poke u16 0x020B48AC 2000
+poke u8 0x0213B9FA 1
+poke u16 0x020B46A2 236
+poke u16 0x020B46A4 0xCB
+wait 5
+press X 3
+wait 90
+save top
+press Down 6
+wait 40
+press Down 6
+wait 40
+press A 6
+wait 60
+press Down 6
+wait 30
+press Right 6
+wait 30
+press A 6
+wait 70
+shot s5_c_both_worn_1cards
+press A 6
+wait 70
+shot s5_c_both_worn_2cards_A
+press A 6
+wait 70
+shot s5_c_both_worn_3cards_AA
+press R 6
+wait 50
+shot s5_c_both_worn_4cards_R
+press B 6
+wait 60
+shot s5_c_both_worn_5cards_B
+load top
+wait 10
+press Down 6
+wait 40
+press Down 6
+wait 40
+press A 6
+wait 60
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+press A 6
+wait 70
+shot s5_c_both_worn_6acc
+press Right 6
+wait 40
+shot s5_c_both_worn_7acc_right
+press A 6
+wait 70
+shot s5_c_both_worn_8acc_A
+press A 6
+wait 70
+shot s5_c_both_worn_9acc_AA
+load top
+wait 10
+press A 6
+wait 60
+press Down 6
+wait 40
+press Down 6
+wait 40
+shot s5_c_both_worn_Astatus
+load top
+wait 10
+press Right 6
+wait 30
+press Down 6
+wait 30
+press A 6
+wait 70
+press Down 6
+wait 30
+press Down 6
+wait 30
+press Down 6
+wait 30
+press A 6
+wait 90
+shot s5_c_both_worn_Bbest
+press A 6
+wait 60
+shot s5_c_both_worn_Cbest_A
+press B 6
+wait 90
+shot s5_c_both_worn_Dbest_B
+load field
+wait 10
+poke u8 0x0213BA1B 1
+poke u16 0x020B48AC 0
+poke u16 0x020B46A2 236
+wait 5
+press X 3
+wait 90
+save top
+press Down 6
+wait 40
+press Down 6
+wait 40
+press A 6
+wait 60
+press Down 6
+wait 30
+press Right 6
+wait 30
+press A 6
+wait 70
+shot s5_d_card0_worn_1cards
+press A 6
+wait 70
+shot s5_d_card0_worn_2cards_A
+press A 6
+wait 70
+shot s5_d_card0_worn_3cards_AA
+press R 6
+wait 50
+shot s5_d_card0_worn_4cards_R
+press B 6
+wait 60
+shot s5_d_card0_worn_5cards_B
+load top
+wait 10
+press Down 6
+wait 40
+press Down 6
+wait 40
+press A 6
+wait 60
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+press A 6
+wait 70
+shot s5_d_card0_worn_6acc
+press Right 6
+wait 40
+shot s5_d_card0_worn_7acc_right
+press A 6
+wait 70
+shot s5_d_card0_worn_8acc_A
+press A 6
+wait 70
+shot s5_d_card0_worn_9acc_AA
+load top
+wait 10
+press A 6
+wait 60
+press Down 6
+wait 40
+press Down 6
+wait 40
+shot s5_d_card0_worn_Astatus
+load top
+wait 10
+press Right 6
+wait 30
+press Down 6
+wait 30
+press A 6
+wait 70
+press Down 6
+wait 30
+press Down 6
+wait 30
+press Down 6
+wait 30
+press A 6
+wait 90
+shot s5_d_card0_worn_Bbest
+press A 6
+wait 60
+shot s5_d_card0_worn_Cbest_A
+press B 6
+wait 90
+shot s5_d_card0_worn_Dbest_B
+load field
+wait 10
+poke u8 0x0213BA1B 1
+poke u16 0x020B48AC 0
+wait 5
+press X 3
+wait 90
+save top
+press Down 6
+wait 40
+press Down 6
+wait 40
+press A 6
+wait 60
+press Down 6
+wait 30
+press Right 6
+wait 30
+press A 6
+wait 70
+shot s5_e_card0_bag_1cards
+press A 6
+wait 70
+shot s5_e_card0_bag_2cards_A
+press A 6
+wait 70
+shot s5_e_card0_bag_3cards_AA
+press R 6
+wait 50
+shot s5_e_card0_bag_4cards_R
+press B 6
+wait 60
+shot s5_e_card0_bag_5cards_B
+load top
+wait 10
+press Down 6
+wait 40
+press Down 6
+wait 40
+press A 6
+wait 60
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+press A 6
+wait 70
+shot s5_e_card0_bag_6acc
+press Right 6
+wait 40
+shot s5_e_card0_bag_7acc_right
+press A 6
+wait 70
+shot s5_e_card0_bag_8acc_A
+press A 6
+wait 70
+shot s5_e_card0_bag_9acc_AA
+load top
+wait 10
+press A 6
+wait 60
+press Down 6
+wait 40
+press Down 6
+wait 40
+shot s5_e_card0_bag_Astatus
+load top
+wait 10
+press Right 6
+wait 30
+press Down 6
+wait 30
+press A 6
+wait 70
+press Down 6
+wait 30
+press Down 6
+wait 30
+press Down 6
+wait 30
+press A 6
+wait 90
+shot s5_e_card0_bag_Bbest
+press A 6
+wait 60
+shot s5_e_card0_bag_Cbest_A
+press B 6
+wait 90
+shot s5_e_card0_bag_Dbest_B

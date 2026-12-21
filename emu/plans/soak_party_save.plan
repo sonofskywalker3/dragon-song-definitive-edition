@@ -1,0 +1,7 @@
+# Soak party: whatever the battery save holds, standing where it was saved (a map with enemies), battle HP
+# pinned to 999 for the three party slots. Used by the plans emu/gen_soak_plans.py writes with --party save.
+include boot_from_save
+wait 100
+pinptr u32 0x020B8620 0x14 999
+pinptr u32 0x020B8620 0x80 999
+pinptr u32 0x020B8620 0xEC 999

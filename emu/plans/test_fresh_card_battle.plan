@@ -1,0 +1,191 @@
+# Battle Special for a level 1 Jian: no card (refused), a full card (20/20, then 19/20), one use left, 0 points
+# (greyed and refused, the menu stays), and a ring worn (Inferno). Run with --save.
+include boot_from_save
+wait 60
+save field
+load field
+wait 10
+include cheats_strong
+include warp6
+include cheats_strong
+wait 270
+press A 8
+wait 50
+shot s6_none_0cmd
+press Right 8
+wait 50
+shot s6_none_1special
+press A 8
+wait 60
+shot s6_none_2A
+press A 8
+wait 60
+shot s6_none_3AA
+press A 8
+wait 200
+shot s6_none_4AAA
+press B 8
+wait 50
+press B 8
+wait 50
+wait 300
+shot s6_none_5later
+press A 8
+wait 50
+press Right 8
+wait 50
+press A 8
+wait 60
+shot s6_none_6round2
+unpin
+load field
+wait 10
+include cheats_strong
+poke u8 0x0213BA1B 1
+poke u16 0x020B48AC 2000
+poke u16 0x020B46A2 236
+include warp6
+include cheats_strong
+wait 270
+press A 8
+wait 50
+shot s6_full_0cmd
+press Right 8
+wait 50
+shot s6_full_1special
+press A 8
+wait 60
+shot s6_full_2A
+press A 8
+wait 60
+shot s6_full_3AA
+press A 8
+wait 200
+shot s6_full_4AAA
+press B 8
+wait 50
+press B 8
+wait 50
+wait 300
+shot s6_full_5later
+press A 8
+wait 50
+press Right 8
+wait 50
+press A 8
+wait 60
+shot s6_full_6round2
+unpin
+load field
+wait 10
+include cheats_strong
+poke u8 0x0213BA1B 1
+poke u16 0x020B48AC 0
+poke u16 0x020B46A2 236
+include warp6
+include cheats_strong
+wait 270
+press A 8
+wait 50
+shot s6_zero_0cmd
+press Right 8
+wait 50
+shot s6_zero_1special
+press A 8
+wait 60
+shot s6_zero_2A
+press A 8
+wait 60
+shot s6_zero_3AA
+press A 8
+wait 200
+shot s6_zero_4AAA
+press B 8
+wait 50
+press B 8
+wait 50
+wait 300
+shot s6_zero_5later
+press A 8
+wait 50
+press Right 8
+wait 50
+press A 8
+wait 60
+shot s6_zero_6round2
+unpin
+load field
+wait 10
+include cheats_strong
+poke u8 0x0213BA1B 1
+poke u16 0x020B48AC 100
+poke u16 0x020B46A2 236
+include warp6
+include cheats_strong
+wait 270
+press A 8
+wait 50
+shot s6_one_0cmd
+press Right 8
+wait 50
+shot s6_one_1special
+press A 8
+wait 60
+shot s6_one_2A
+press A 8
+wait 60
+shot s6_one_3AA
+press A 8
+wait 200
+shot s6_one_4AAA
+press B 8
+wait 50
+press B 8
+wait 50
+wait 300
+shot s6_one_5later
+press A 8
+wait 50
+press Right 8
+wait 50
+press A 8
+wait 60
+shot s6_one_6round2
+unpin
+load field
+wait 10
+include cheats_strong
+poke u8 0x0213B9FA 1
+poke u16 0x020B46A4 0xCB
+include warp6
+include cheats_strong
+wait 270
+press A 8
+wait 50
+shot s6_ring_0cmd
+press Right 8
+wait 50
+shot s6_ring_1special
+press A 8
+wait 60
+shot s6_ring_2A
+press A 8
+wait 60
+shot s6_ring_3AA
+press A 8
+wait 200
+shot s6_ring_4AAA
+press B 8
+wait 50
+press B 8
+wait 50
+wait 300
+shot s6_ring_5later
+press A 8
+wait 50
+press Right 8
+wait 50
+press A 8
+wait 60
+shot s6_ring_6round2
+unpin

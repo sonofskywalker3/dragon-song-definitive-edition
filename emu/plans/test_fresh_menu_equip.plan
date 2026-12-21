@@ -1,0 +1,189 @@
+# Fresh state sweep (post-intro save, nothing poked): the equip pages with the ring and card slots empty.
+# Run with --save.
+include boot_from_save
+wait 100
+watch u32 0x020B0010 state
+press X 3
+wait 90
+press Down 6
+wait 40
+press Down 6
+wait 40
+press A 6
+wait 60
+save cat
+load cat
+wait 10
+shot s3_r0c0_0cat
+press A 6
+wait 70
+shot s3_r0c0_1A
+press A 6
+wait 70
+shot s3_r0c0_2AA
+press Down 6
+wait 40
+shot s3_r0c0_3d
+press Select 6
+wait 120
+shot s3_r0c0_4sel
+load cat
+wait 10
+press Right 6
+wait 30
+shot s3_r0c1_0cat
+press A 6
+wait 70
+shot s3_r0c1_1A
+press A 6
+wait 70
+shot s3_r0c1_2AA
+press Down 6
+wait 40
+shot s3_r0c1_3d
+press Select 6
+wait 120
+shot s3_r0c1_4sel
+load cat
+wait 10
+press Right 6
+wait 30
+press Right 6
+wait 30
+shot s3_r0c2_0cat
+press A 6
+wait 70
+shot s3_r0c2_1A
+press A 6
+wait 70
+shot s3_r0c2_2AA
+press Down 6
+wait 40
+shot s3_r0c2_3d
+press Select 6
+wait 120
+shot s3_r0c2_4sel
+load cat
+wait 10
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+shot s3_r0c3_0cat
+press A 6
+wait 70
+shot s3_r0c3_1A
+press A 6
+wait 70
+shot s3_r0c3_2AA
+press Down 6
+wait 40
+shot s3_r0c3_3d
+press Select 6
+wait 120
+shot s3_r0c3_4sel
+load cat
+wait 10
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+shot s3_r0c4_0cat
+press A 6
+wait 70
+shot s3_r0c4_1A
+press A 6
+wait 70
+shot s3_r0c4_2AA
+press Down 6
+wait 40
+shot s3_r0c4_3d
+press Select 6
+wait 120
+shot s3_r0c4_4sel
+load cat
+wait 10
+press Down 6
+wait 30
+shot s3_r1c0_0cat
+press A 6
+wait 70
+shot s3_r1c0_1A
+press A 6
+wait 70
+shot s3_r1c0_2AA
+press Down 6
+wait 40
+shot s3_r1c0_3d
+press Select 6
+wait 120
+shot s3_r1c0_4sel
+load cat
+wait 10
+press Down 6
+wait 30
+press Right 6
+wait 30
+shot s3_r1c1_0cat
+press A 6
+wait 70
+shot s3_r1c1_1A
+press A 6
+wait 70
+shot s3_r1c1_2AA
+press Down 6
+wait 40
+shot s3_r1c1_3d
+press Select 6
+wait 120
+shot s3_r1c1_4sel
+load cat
+wait 10
+press Down 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+shot s3_r1c2_0cat
+press A 6
+wait 70
+shot s3_r1c2_1A
+press A 6
+wait 70
+shot s3_r1c2_2AA
+press Down 6
+wait 40
+shot s3_r1c2_3d
+press Select 6
+wait 120
+shot s3_r1c2_4sel
+load cat
+wait 10
+press Down 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+press Right 6
+wait 30
+shot s3_r1c3_0cat
+press A 6
+wait 70
+shot s3_r1c3_1A
+press A 6
+wait 70
+shot s3_r1c3_2AA
+press Down 6
+wait 40
+shot s3_r1c3_3d
+press Select 6
+wait 120
+shot s3_r1c3_4sel

@@ -1,0 +1,56 @@
+# Installer custom mixes: one temple battle with a worn card (for mixes that keep the cards). Run with --save.
+include boot_from_save
+wait 60
+include cheats_strong
+poke u8 0x0213BA1B 1
+poke u16 0x020B48AC 2000
+poke u16 0x020B46A2 236
+include warp6
+include cheats_strong
+wait 330
+press A 8
+wait 90
+shot b_00cmd
+press Right 8
+wait 60
+press A 8
+wait 90
+shot b_01special
+press A 8
+wait 90
+shot b_02special_A
+press Up 8
+wait 40
+shot b_03up
+press A 8
+wait 90
+shot b_04A
+wait 400
+shot b_05after
+press A 8
+wait 90
+shot b_06cmd
+press A 8
+wait 90
+shot b_07fight
+press A 8
+wait 90
+shot b_08fight_A
+wait 60
+shot b_09
+wait 400
+shot b_10after
+press A 8
+wait 90
+press Down 8
+wait 60
+press A 8
+wait 90
+shot b_11item
+press B 8
+wait 90
+press L,R 45
+wait 60
+shot b_12run
+wait 200
+shot b_13end

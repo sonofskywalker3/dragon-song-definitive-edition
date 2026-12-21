@@ -100,8 +100,9 @@ After opening, door to map 7 and back:
   restock cannot give the chest again.
 - Original: same open state; kills stay 5 / 5 and no symbols come back.
 
-Not tested: an **unopened** blue chest on a map that restocks before the player cleared it (expected: locked again
-until the new total is beaten, by the same `func_0206ec84` check).
+An **unopened** blue chest across a restock (`test_blue_chest_restock`, 2026-12-21): map 6, locked at 0 / 5; kills
+poked to the total without opening it; the door to map 7 and back restocks to 0 / 7 and the chest is locked again;
+with the kills at the new total, A opens it. As expected from the `func_0206ec84` check.
 
 ## 3. Save glitch (Flora in the Underground Tunnel)
 

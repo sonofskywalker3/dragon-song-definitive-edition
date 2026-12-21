@@ -6,7 +6,10 @@ row and the rest in front, one to four of each. Every battle logs the battlers a
 Auto, waits for the victory state, presses A through the result pages, and waits for the field. A line
 "TIMED OUT" in the run log marks a battle to look at; a shot is taken at each victory and after each battle.
 
-Usage: uv run python emu/gen_soak_plans.py [--seed N] [--plans N] [--battles N] [--party strong|tough]
+With --party save the plan fights the formations of the map the battery save stands on, with the save's own
+party (run it with --save <a real save>): nothing is forced but the battle start, and battle HP is pinned.
+
+Usage: uv run python emu/gen_soak_plans.py [--seed N] [--plans N] [--battles N] [--party strong|tough|save]
 Writes emu/plans/soak_<party>_<seed>_<i>.plan (not committed; regenerate them).
 """
 
@@ -70,13 +73,17 @@ def formation(rng: random.Random, flying: frozenset[int]) -> tuple[int, list[int
     return slots[lead_slot], slots
 
 
-def battle(index: int, lead: int, slots: list[int]) -> list[str]:
-    lines = [f"# battle {index}: lead row {lead}, slots {slots}"]
-    lines.append(f"execpoke {FORMATION_HOOK:#x} u16 {LEAD_ROW:#x} {lead}")
-    lines += [
-        f"execpoke {FORMATION_HOOK:#x} u16 {SLOTS + 2 * i:#x} {row}"
-        for i, row in enumerate(slots)
-    ]
+def battle(index: int, lead: int | None, slots: list[int]) -> list[str]:
+    """One battle; with no lead row the map's own formation is fought (no exec hooks, so it runs fast)."""
+    if lead is None:
+        lines = [f"# battle {index}: the map's own formation"]
+    else:
+        lines = [f"# battle {index}: lead row {lead}, slots {slots}"]
+        lines.append(f"execpoke {FORMATION_HOOK:#x} u16 {LEAD_ROW:#x} {lead}")
+        lines += [
+            f"execpoke {FORMATION_HOOK:#x} u16 {SLOTS + 2 * i:#x} {row}"
+            for i, row in enumerate(slots)
+        ]
     lines += [
         "poke u16 0x020B7838 0",
         "poke u16 0x020B783A 0",
@@ -110,7 +117,7 @@ def plan(rng: random.Random, battles: int, party: str, flying: frozenset[int]) -
         f"watch u32 {MAIN_STATE:#x} state",
     ]
     for i in range(battles):
-        lines += battle(i, *formation(rng, flying))
+        lines += battle(i, *((None, []) if party == "save" else formation(rng, flying)))
     return "\n".join(lines) + "\n"
 
 
@@ -119,7 +126,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--plans", type=int, default=2)
     parser.add_argument("--battles", type=int, default=12)
-    parser.add_argument("--party", choices=("strong", "tough"), default="strong")
+    parser.add_argument("--party", choices=("strong", "tough", "save"), default="strong")
     args = parser.parse_args()
     rng = random.Random(args.seed)
     flying = flyers()

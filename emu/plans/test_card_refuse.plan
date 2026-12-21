@@ -1,0 +1,67 @@
+# cards: a status card refused (docs/plan-cards.md 11.7, "Not seen: a status card's refusal"). Lucia wears Shreeker
+# (poison on one enemy); round 1 poisons the first enemy (points 1300 -> 1200); round 2 the same pick must be
+# refused with "No effect!", the grid staying up and the points kept. Run with --save.
+include party2_strong
+poke u8 0x0213ba09 1
+poke u16 0x020b4888 1300
+poke u16 0x020b46fe 218
+poke u32 0x020b46c0 0
+pin u32 0x0228ea24 500
+pin u32 0x0228ea90 500
+pin u32 0x0228eafc 500
+pin u32 0x0228ebd4 500
+pin u32 0x0228ec40 500
+pin u32 0x0228ecac 500
+wait 270
+watch u8 0x0228ea18 status_4
+watch u8 0x0228ea84 status_5
+watch u8 0x0228eaf0 status_6
+watch u8 0x0228eb5c status_7
+watch u8 0x0228ebc8 status_8
+watch u8 0x0228ec34 status_9
+watch u8 0x0228eca0 status_10
+watch u16 0x020b4888 points
+press A 8
+wait 50
+press A 8
+wait 60
+press A 8
+wait 60
+press Right 8
+wait 50
+press A 8
+wait 60
+press Down 8
+wait 30
+shot shreeker_basic_card
+press A 8
+wait 60
+shot shreeker_basic_pick
+press A 8
+wait 40
+waituntil u32 0x020B0010 8 600
+waituntil u32 0x020B0010 7 4000
+wait 110
+shot cr_round2_cmd
+press A 8
+wait 60
+press A 8
+wait 70
+shot cr_lucia_cmd
+press Right 8
+wait 50
+press A 8
+wait 60
+press Down 8
+wait 30
+press A 8
+wait 60
+press Down 8
+wait 30
+shot cr_pick2
+press A 8
+wait 30
+shot cr_refused
+wait 100
+shot cr_after
+peek u16 0x020b4888 points_end

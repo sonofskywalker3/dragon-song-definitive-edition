@@ -1,0 +1,165 @@
+# Fresh state sweep (post-intro save, nothing poked): the top menu, the Status page scrolled to the empty ring
+# and card rows at both ends, Special and the grey Job entry refused, Select out of each. Run with --save.
+include boot_from_save
+wait 100
+watch u32 0x020B0010 state
+press X 3
+wait 90
+shot s1_01_top
+press A 6
+wait 60
+shot s1_02_status
+press Down 6
+wait 40
+shot s1_03_status_d1
+press Down 6
+wait 40
+shot s1_04_status_d2
+press Down 6
+wait 40
+shot s1_05_status_d3
+press Up 6
+wait 40
+press Up 6
+wait 40
+press Up 6
+wait 40
+shot s1_06_status_up
+press R 6
+wait 40
+shot s1_07_status_R
+press L 6
+wait 40
+press A 6
+wait 40
+shot s1_08_status_A
+press B 6
+wait 60
+shot s1_09_back_top
+press Down 6
+wait 40
+press A 6
+wait 60
+shot s1_10_magic
+press A 6
+wait 40
+shot s1_11_magic_A
+press Down 6
+wait 40
+shot s1_12_magic_d
+press B 6
+wait 60
+press Down 6
+wait 40
+press A 6
+wait 60
+shot s1_13_items_cat
+press A 6
+wait 60
+shot s1_14_items_r0c0
+press Down 6
+wait 40
+shot s1_15_items_r0c0_d
+press B 6
+wait 60
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s1_16_items_r0c1
+press Down 6
+wait 40
+shot s1_17_items_r0c1_d
+press B 6
+wait 60
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s1_18_items_r0c2
+press Down 6
+wait 40
+shot s1_19_items_r0c2_d
+press B 6
+wait 60
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s1_20_items_r0c3
+press Down 6
+wait 40
+shot s1_21_items_r0c3_d
+press B 6
+wait 60
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s1_22_items_r0c4
+press Down 6
+wait 40
+shot s1_23_items_r0c4_d
+press B 6
+wait 60
+press Right 6
+wait 30
+press Down 6
+wait 30
+shot s1_24_items_row0_after_down
+press A 6
+wait 60
+shot s1_25_items_r1c0
+press Down 6
+wait 40
+shot s1_26_items_r1c0_d
+press B 6
+wait 60
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s1_27_items_r1c1
+press Down 6
+wait 40
+shot s1_28_items_r1c1_d
+press B 6
+wait 60
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s1_29_items_r1c2
+press Down 6
+wait 40
+shot s1_30_items_r1c2_d
+press B 6
+wait 60
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s1_31_items_r1c3
+press Down 6
+wait 40
+shot s1_32_items_r1c3_d
+press B 6
+wait 60
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s1_33_items_r1c4
+press Down 6
+wait 40
+shot s1_34_items_r1c4_d
+press B 6
+wait 60
+press Right 6
+wait 30
+press Down 6
+wait 30
+shot s1_35_items_row1_after_down
+press B 6
+wait 60
+shot s1_36_after_items_b

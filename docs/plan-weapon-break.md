@@ -737,5 +737,5 @@ Gabryel, level 1 (she has it on joining), 5 MP, one enemy in either row, spell i
   takes 9 and 4 (13 -> 4 -> 0) after her leap and falls on the second swipe (build/savage/savage_rush.gif).
   If the first swipe kills, the second is spent on nothing: the hit-on-a-dead-enemy retarget
   (feat_targeting.py, cave_tgt_hit) and the follow-up (feat_targeting_anim.py) only act for Fight, so the
-  second hit stays on the dead target and its alive check skips the damage (traced in the code, not seen in
-  the emulator). Not seen either: a miss without the flag.
+  second hit stays on the dead target and its alive check skips the damage (seen 2026-12-21 with a strong
+  Gabryel: battler 9's HP to 0 on the first swipe, no other enemy's HP changes, and the round goes on). Not seen either: a miss without the flag.

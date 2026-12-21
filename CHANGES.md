@@ -252,6 +252,10 @@ original's, scene for scene.
 ## Fixes
 
 - A crash when an enemy was killed by a counterattack during its own attack (v0.1.3).
+- The System list's "Quit Game" plank no longer stays on screen in Message Speed and on the Save screen, where
+  it covered the play time (not yet released).
+- On the enemy picker with four enemies in one row, touching PAGE no longer leaves the cursor on an empty cell
+  where A did nothing (not yet released).
 
 ## Version history
 

@@ -1,0 +1,46 @@
+# The System list where saving is not allowed (story flag 0xCF: byte [0x020B4640] + 0x19, bit 0x80, pinned).
+# The Save plank should be greyed and refuse A; Select in the field should open the menu as X does.
+include boot_from_save
+wait 60
+pinptr u8 0x020B4640 0x19 0x80
+wait 10
+watch u32 0x020B0010 state
+press X 3
+wait 160
+press Right 6
+wait 40
+press Down 6
+wait 40
+press A 6
+wait 110
+shot sl_0_system
+press Down 6
+wait 40
+shot sl_1_save_cursor
+press A 6
+wait 110
+shot sl_2_save_A
+press Down 6
+wait 40
+press Down 6
+wait 40
+shot sl_3_down2
+press Down 6
+wait 40
+shot sl_4_down3
+press A 6
+wait 110
+shot sl_5_A
+press B 6
+wait 110
+press B 6
+wait 110
+press B 6
+wait 200
+shot sl_6_field
+press Select 6
+wait 200
+shot sl_7_select
+press Select 6
+wait 200
+shot sl_8_select2

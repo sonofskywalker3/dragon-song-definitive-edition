@@ -1,0 +1,158 @@
+# Fresh state sweep (post-intro save, nothing poked): every Items category, the empty ones refusing A, Cards with
+# none owned, Select out of each. Run with --save.
+include boot_from_save
+wait 100
+watch u32 0x020B0010 state
+press X 3
+wait 90
+press Down 6
+wait 40
+press Down 6
+wait 40
+press A 6
+wait 60
+shot s2_01_items_cat
+press A 6
+wait 60
+shot s2_02_r0c0
+press A 6
+wait 50
+shot s2_03_r0c0_A
+press Down 6
+wait 40
+shot s2_04_r0c0_d
+press B 6
+wait 60
+shot s2_05_r0c0_b
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s2_06_r0c1
+press A 6
+wait 50
+shot s2_07_r0c1_A
+press Down 6
+wait 40
+shot s2_08_r0c1_d
+press B 6
+wait 60
+shot s2_09_r0c1_b
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s2_10_r0c2
+press A 6
+wait 50
+shot s2_11_r0c2_A
+press Down 6
+wait 40
+shot s2_12_r0c2_d
+press B 6
+wait 60
+shot s2_13_r0c2_b
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s2_14_r0c3
+press A 6
+wait 50
+shot s2_15_r0c3_A
+press Down 6
+wait 40
+shot s2_16_r0c3_d
+press B 6
+wait 60
+shot s2_17_r0c3_b
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s2_18_r0c4
+press A 6
+wait 50
+shot s2_19_r0c4_A
+press Down 6
+wait 40
+shot s2_20_r0c4_d
+press B 6
+wait 60
+shot s2_21_r0c4_b
+press Right 6
+wait 30
+press Down 6
+wait 30
+press A 6
+wait 60
+shot s2_22_r1c0
+press A 6
+wait 50
+shot s2_23_r1c0_A
+press Down 6
+wait 40
+shot s2_24_r1c0_d
+press B 6
+wait 60
+shot s2_25_r1c0_b
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s2_26_r1c1
+press A 6
+wait 50
+shot s2_27_r1c1_A
+press Down 6
+wait 40
+shot s2_28_r1c1_d
+press B 6
+wait 60
+shot s2_29_r1c1_b
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s2_30_r1c2
+press A 6
+wait 50
+shot s2_31_r1c2_A
+press Down 6
+wait 40
+shot s2_32_r1c2_d
+press B 6
+wait 60
+shot s2_33_r1c2_b
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s2_34_r1c3
+press A 6
+wait 50
+shot s2_35_r1c3_A
+press Down 6
+wait 40
+shot s2_36_r1c3_d
+press B 6
+wait 60
+shot s2_37_r1c3_b
+press Right 6
+wait 30
+press A 6
+wait 60
+shot s2_38_r1c4
+press A 6
+wait 50
+shot s2_39_r1c4_A
+press Down 6
+wait 40
+shot s2_40_r1c4_d
+press B 6
+wait 60
+shot s2_41_r1c4_b
+press Right 6
+wait 30
+press Down 6
+wait 30

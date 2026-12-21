@@ -162,8 +162,16 @@ Weakness   (icons, as today)
   list page; B leaves through the viewer exit (0x59), frees the Item page's three blocks as B on its categories
   does, shows the top panel, and returns to the System list on the plank. Quit Game's key code, hint, prompt
   brackets, and returns move one plank down. `test_bestiary_system` (Classic and Retold): the list, the plank,
-  the bestiary, Down, B back, Quit's hint and prompt, B, and Music Hall. Not seen: the Save plank greyed out
-  where saving is not allowed (state 0x33 edits it through 0x02060454, repointed to the new table).
+  the bestiary, Down, B back, Quit's hint and prompt, B, and Music Hall. The Save plank where saving is not allowed
+  (state 0x33 edits it through 0x02060454, repointed to the new table): `test_save_locked` (2026-12-21, story flag
+  0xCF pinned): struck out as in the original, A refused, the planks below still work, and Select in the field opens
+  the menu as X does.
+- **Message Speed and Save hid four planks only (fixed 2026-12-21).** Those screens (states 0x38 and 0x3B, and
+  0x4A on the way out through Quit Game) hide the list's sprites 6 to 13 themselves (`cmp r6, #8` at 0x02060124,
+  0x02060664, and 0x0206143C), so the fifth plank stayed: "Quit Game" under LOW in Message Speed, and over the play
+  time row of the Save screen, also when Select opens it from the field. In every release from v0.1.7 to v0.1.10.
+  The three loops count to 10 now (`test_system_screens`: only those shots change, and only in the plank's
+  rectangle).
 - **A in the bestiary does nothing** (Jeff, 2026-11-26): the game's card list page used a field card on A; field
   cards are used from the field Magic page now. After the Item page's key lookup (0x020574C4) A becomes an
   ignored code on the Cards list page. `test_bestiary_no_use`: no prompt, Blob keeps 800 points, B back to System.
@@ -630,9 +638,11 @@ feat_card_slots.py, feature `cards` (both editions, after `skills`):
 
 - The leave wrapper of `leave-drops-gear` (feat_party.py) clears seven slots instead of five, so a leaving
   member's card and ring stay with the party; without the card feature the two extra slots are always 0.
-  **Not seen in the emulator:** `test_leave_gear` no longer reaches its leave (the opening now skips Jian's
-  wake-up scene it pokes; it fails the same way on the build without the card feature), so `test_card_leave`,
-  made from it, needs a new way to the leave.
+  `test_leave_gear` no longer reaches its leave (the opening now skips Jian's wake-up scene it pokes; it fails
+  the same way on the build without the card feature). **Seen 2026-12-21** with a new `test_card_leave`: Lucia in
+  slot 1 wearing Quetzalcoatl and the Blazing Ring; Y starts the think-aloud and the op it waits on is replaced by
+  party_leave 1: the handler runs (0x02040238), slot 1 becomes empty, her seven gear slots go to 0, and the card
+  and ring stay 1 in the bag.
 - An old save is read back (func_0206d7fc, at its `mov fp, #1`) with any dragon ring in an accessory slot moved
   to the empty ring slot (cave_card_load_rings). **Seen** (`make_old_ring_save` on the build without the card
   feature: Jian wears the Blazing Ring as his accessory and saves; `test_card_old_save` on the new build loads
@@ -726,8 +736,10 @@ since the game turns it into a plain attack. **Seen:**
 - `test_card_auto`: Auto with Jian and Lucia both wearing Quetzalcoatl at 2000: several rounds, the points never
   move (Auto never uses the card).
 
-Not seen: Shaitan's and Vitra's basic versions on a picked ally (the same picker as Comet, Kind NONE so no
-refusal), a status card's refusal (the skills' status test, written into spell 63's record).
+Not seen: Shaitan's basic version on a picked ally (the same picker as Comet, Kind NONE so no refusal; Vitra's:
+`test_card_pair_vitra_basic`). A status card's refusal (`test_card_refuse`, 2026-12-21): Lucia's Shreeker poisons
+an enemy in round 1 (points 1300 -> 1200); in round 2 the same enemy, now in the front row, is refused with
+"No effect!", the grid stays up, and the points stay 1200.
 
 ### 11.8 Every pair, basic and upgraded (2026-11-25)
 
