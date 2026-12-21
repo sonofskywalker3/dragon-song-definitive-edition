@@ -136,6 +136,7 @@ BUILD_ROWS_CALLS = (
     (0x02039948, 0xEBFFEE70),
     (0x0203A004, 0xEBFFECC1),
 )
+PAGE_TAB_BUILD_CALL = 0x0203A004  # the PAGE tab's handler: r5 holds the cursor across it
 DOTS_UPDATE = 0x02035CAC
 LOAD_LABELS = 0x02035784  # (0): row labels from the item name images
 DOTS_BUILD = 0x020358A4

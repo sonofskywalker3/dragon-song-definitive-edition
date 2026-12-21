@@ -1,0 +1,68 @@
+# Picker with four enemies in the front row (forced formation: four Ticks, one flyer behind), Jian alone:
+# Right three times reaches the fourth Tick on page 2 (ff_06), Left goes back to page 1, and A on the fourth
+# attacks battler 11 (attack_target r0 = 0xB). Run with --save.
+include boot_from_save
+include cheats_strong
+pin u16 0x020B77EC 6
+press Right 40
+press Down,Right 40
+press Right 40
+press Down 80
+wait 200
+unpin
+include cheats_strong
+pinptr u32 0x020B8620 0x14 999
+# Formation: lead Tick (40); back slot 0 Bealzebub (44); front slots 4..7 Ticks
+execpoke 0x0202BC28 u16 0x020B85EA 40
+execpoke 0x0202BC28 u16 0x020B85EC 44
+execpoke 0x0202BC28 u16 0x020B85EE 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F0 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F2 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F4 40
+execpoke 0x0202BC28 u16 0x020B85F6 40
+execpoke 0x0202BC28 u16 0x020B85F8 40
+execpoke 0x0202BC28 u16 0x020B85FA 40
+poke u16 0x020B7838 0
+poke u16 0x020B783A 0
+poke u32 0x020B0010 0x73
+waituntil u32 0x020B0010 7 3000
+wait 110
+battlers
+shot ff_00_cmd
+press A 3
+wait 60
+shot ff_01
+press A 3
+wait 60
+shot ff_03_grid
+dump 0x01FF85E0 12 tgt_state
+dump 0x020B8840 0x30 menu
+press Right 3
+wait 25
+shot ff_04_r1
+press Right 3
+wait 25
+shot ff_05_r2
+press Right 3
+wait 40
+shot ff_06_r3_page2
+dump 0x020B8840 0x30 menu
+press Right 3
+wait 25
+shot ff_07_r4
+press Up 3
+wait 25
+shot ff_08_up
+press Left 3
+wait 40
+shot ff_09_left_page1
+press Right 3
+wait 40
+shot ff_10_page2_again
+exec 0x02051C48 attack_target
+press A 3
+wait 30
+shot ff_11_confirm
+wait 200
+shot ff_12_attack
+battlers

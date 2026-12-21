@@ -1,0 +1,75 @@
+# Picker: the PAGE tab with four front-row Ticks and one flyer behind (forced formation), Jian and Flora.
+# Jian (front row only): touching PAGE shows the fourth Tick selected, A picks it. Flora (both rows): her cursor
+# is on the flyer (top row); page 2's top cell is empty, so touching PAGE must put the cursor on the fourth Tick
+# (fp_05: OK stamp on the cell, corners on the Tick) and A attacks battler 11 (before the fix the cursor sat on
+# the empty cell and A did nothing). Run with --save.
+# Jian (front row only): touching PAGE shows the fourth Tick selected, A picks it. Flora (both rows): her cursor
+# is on the flyer (top row); page 2's top cell is empty, so touching PAGE must put the cursor on the fourth Tick
+# (fp_05: OK stamp on the cell, corners on the Tick) and A attacks battler 11 (before the fix the cursor sat on
+# the empty cell and A did nothing). Run with --save.
+include boot_from_save
+include cheats_strong
+pin u16 0x020B77EC 6
+press Right 40
+press Down,Right 40
+press Right 40
+press Down 80
+wait 200
+unpin
+include cheats_strong
+pinptr u32 0x020B8620 0x14 999
+poke u16 0x020B4650 3
+poke u16 0x020B4780 999
+poke u16 0x020B477C 999
+# Formation: lead Tick (40); back slot 0 Bealzebub (44); front slots 4..7 Ticks
+execpoke 0x0202BC28 u16 0x020B85EA 40
+execpoke 0x0202BC28 u16 0x020B85EC 44
+execpoke 0x0202BC28 u16 0x020B85EE 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F0 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F2 0xFFFF
+execpoke 0x0202BC28 u16 0x020B85F4 40
+execpoke 0x0202BC28 u16 0x020B85F6 40
+execpoke 0x0202BC28 u16 0x020B85F8 40
+execpoke 0x0202BC28 u16 0x020B85FA 40
+poke u16 0x020B7838 0
+poke u16 0x020B783A 0
+poke u32 0x020B0010 0x73
+waituntil u32 0x020B0010 7 3000
+wait 110
+press A 3
+wait 60
+shot fp_00_fight
+press A 3
+wait 60
+shot fp_01_grid
+touch 238 76 4
+wait 45
+shot fp_02_page_touched
+dump 0x020B8840 0x30 menu
+press A 3
+wait 30
+shot fp_03_a_after_page
+exec 0x02051C48 attack_target
+wait 60
+press A 3
+wait 60
+shot fp_04_flora_grid
+touch 238 76 4
+wait 45
+shot fp_05_flora_page2
+dump 0x020B8840 0x30 menu
+press Up 3
+wait 25
+shot fp_06_up
+press Left 3
+wait 40
+shot fp_07_left
+touch 238 76 4
+wait 45
+shot fp_08_page2_again
+press A 3
+wait 40
+shot fp_09_a
+wait 400
+shot fp_10_end
+battlers

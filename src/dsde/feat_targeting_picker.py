@@ -36,6 +36,7 @@ from dsde.targeting_consts import (
     MENU_KEYS_CALL,
     MENU_PAGE,
     PAGE_LIST,
+    PAGE_TAB_BUILD_CALL,
     ROWS_ANY,
     ROWS_BACK,
     ROWS_FRONT,
@@ -191,6 +192,39 @@ built_buttons:
     .word {BUTTONS_PTR:#x}
 """
 
+# Replaces the BUILD_ROWS call of the PAGE tab's handler, which keeps the cursor's place on the page
+# in r5 across the call. On the picker that place can be an empty cell of the new page (one row has
+# four enemies, the other fewer), where A did nothing: move it to the same column's other cell.
+PAGED_ASM = f"""
+    push  {{r4, lr}}
+    bl    ${{cave_tgt_built}}
+    cmp   r5, #0
+    poplt {{r4, pc}}
+    ldr   r4, paged_state
+    ldrb  r0, [r4, #{STATE_MODE}]
+    cmp   r0, #0
+    popeq {{r4, pc}}
+    ldr   r1, paged_menu
+    ldrsh r0, [r1, #{MENU_PAGE:#x}]
+    cmp   r0, #{PAGE_LIST}
+    popne {{r4, pc}}
+    ldr   r2, [r1, #{MENU_FIRST_SHOWN:#x}]
+    ldr   r3, [r1, #{MENU_COUNT:#x}]
+    add   r0, r2, r5
+    cmp   r0, r3
+    subge r0, r3, #1
+    add   r1, r4, #{STATE_MAP}
+    ldrb  r1, [r1, r0]
+    cmp   r1, #{HOLE:#x}
+    eoreq r0, r0, #1
+    sub   r5, r0, r2
+    pop   {{r4, pc}}
+paged_state:
+    .word ${{cave_tgt_state}}
+paged_menu:
+    .word {MENU:#x}
+"""
+
 
 def _hook(addr: int, old: int, asm: str, note: str) -> AsmPatch:
     return AsmPatch(addr, addr + 4, old, old, asm, note)
@@ -211,8 +245,14 @@ PICKER_PATCHES: tuple[CaveCode | AsmPatch | Patch | DataPatch, ...] = (
     CaveCode("cave_tgt_built", BUILT_ASM, "remove empty grid cells"),
     CaveCode("cave_tgt_keys", KEYS_ASM, "D-pad on the enemy grid"),
     _hook(MENU_KEYS_CALL, 0xEBFFE917, "bl ${cave_tgt_keys}", "D-pad on the enemy grid"),
+    CaveCode("cave_tgt_paged", PAGED_ASM, "PAGE tab keeps the cursor on an enemy"),
     *(
-        _hook(addr, old, "bl ${cave_tgt_built}", "remove empty grid cells")
+        _hook(
+            addr,
+            old,
+            "bl ${cave_tgt_paged}" if addr == PAGE_TAB_BUILD_CALL else "bl ${cave_tgt_built}",
+            "remove empty grid cells",
+        )
         for addr, old in BUILD_ROWS_CALLS
     ),
 )
