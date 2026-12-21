@@ -514,8 +514,9 @@ QUIT_RETURNS = (
 QUIT_BRACKETS = (0x02060010, 0xE3A01006, 0xE3A01008)
 LAST_KEY = 0xC
 # Message Speed (state 0x38), Save (0x3B), and one more screen hide the System list's planks themselves, sprites
-# 6 to 13 of the list (`cmp r6, #8`): with five planks the last one's two sprites, 14 and 15, stayed on screen
-# ("Quit Game" under LOW, and over the play time on the Save screen).
+# 6 + r6 of the list up to 13 (`cmp r6, #8`; Message Speed's loop starts at r6 = 6, having reused the first three
+# planks): with five planks the last one's two sprites, 14 and 15, stayed on screen ("Quit Game" under LOW, and
+# over the play time on the Save screen). Save builds its own sprites 13 to 15 after its loop.
 PLANK_HIDE_LOOPS = (0x02060124, 0x02060664, 0x0206143C)
 PLANK_HIDE_WORD = 0xE3560008
 PLANK_HIDE_WORD_NEW = 0xE356000A
