@@ -23,17 +23,17 @@ v0.1.10: build from that branch (`uv run python -m dsde.patches`, and `--edition
 
 ## Worth a look while playing
 
-5. **A picked enemy that dies first.** Queue a skill or a card on an enemy another member kills earlier in the
+6. **A picked enemy that dies first.** Queue a skill or a card on an enemy another member kills earlier in the
    round: the cast should move to another enemy, or be dropped with no MP or points spent when none is left.
-6. **Status cards.** A second poison or blind on the same enemy is refused with "No effect!" and costs nothing.
-7. **Blue chests.** Clear a room, leave without opening its blue chest, come back: it is locked again until the
+7. **Status cards.** A second poison or blind on the same enemy is refused with "No effect!" and costs nothing.
+8. **Blue chests.** Clear a room, leave without opening its blue chest, come back: it is locked again until the
    restocked enemies are beaten (intended).
-8. **A story leave with a card and a ring worn.** When a member leaves the party, their card and ring should be
+9. **A story leave with a card and a ring worn.** When a member leaves the party, their card and ring should be
    back in the bag. Driven in the emulator only by forcing the leave, never through the story.
-9. **Bosses reached through the story.** Every boss fight in the emulator was forced from the field. EXP and
+10. **Bosses reached through the story.** Every boss fight in the emulator was forced from the field. EXP and
    silver were right there (Gronk in the Cathedral: 1196); the scripted lead-in and the return to the scene after
    the result pages were never seen with the card and skill features on.
-10. **Three-member parties.** Flora's Great Bow and multi-hit attacks with three members, and Rufus's picker with
+11. **Three-member parties.** Flora's Great Bow and multi-hit attacks with three members, and Rufus's picker with
     a knocked-out ally, were not driven.
 
 ## Not driven at all
