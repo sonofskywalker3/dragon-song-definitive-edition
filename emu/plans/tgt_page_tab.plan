@@ -3,10 +3,6 @@
 # is on the flyer (top row); page 2's top cell is empty, so touching PAGE must put the cursor on the fourth Tick
 # (fp_05: OK stamp on the cell, corners on the Tick) and A attacks battler 11 (before the fix the cursor sat on
 # the empty cell and A did nothing). Run with --save.
-# Jian (front row only): touching PAGE shows the fourth Tick selected, A picks it. Flora (both rows): her cursor
-# is on the flyer (top row); page 2's top cell is empty, so touching PAGE must put the cursor on the fourth Tick
-# (fp_05: OK stamp on the cell, corners on the Tick) and A attacks battler 11 (before the fix the cursor sat on
-# the empty cell and A did nothing). Run with --save.
 include boot_from_save
 include cheats_strong
 pin u16 0x020B77EC 6
