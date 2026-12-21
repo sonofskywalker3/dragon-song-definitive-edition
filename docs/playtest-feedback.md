@@ -327,7 +327,8 @@ PC 0x0228EBD8 with lr 0x01FF9EA0 (inside cave_kill_on_hit). The acting enemy is 
 on it (likely Jian countering) went through kill-on-hit, which wrote the death timer for index 12 past its
 12-entry table into the first word of cave_kill_on_hit (`push {r4, lr}` became `push {r2, r5, lr}`), so the next
 return popped a data pointer into pc. Kill-on-hit now only acts on enemy slots 4..11; hits on the scratch copies
-keep vanilla's deferred damage. Not reproduced in the emulator (no way found yet to force a counter); the battle
+keep vanilla's deferred damage. Reproduced in the emulator on 2026-12-21 (`test_kill_counter`: fast enemies attack
+a strong Jian wearing the Counter Prototype; the countered enemy dies when its action ends and the battle goes on); the battle
 regressions (test_kill_on_hit, tgt_multihit_jian, tgt_no_leap, tgt_drop_column, tgt_drop_exp) are unchanged.
 Confirmed on the 3DS (Jeff, 2026-10-07, build 5e0fc15e): Jian countered and the game did not crash.
 
