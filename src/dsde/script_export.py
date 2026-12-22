@@ -2,7 +2,8 @@
 script editor (dsde.script_editor).
 
 For each message op of each event script (script.dat, as the Retold build has it): the place, the speaker,
-the text shown now, the original game's text where Retold changed it, the Japanese line, and the PAGES it
+the text shown now, the original game's text where Retold changed it, the Japanese line with its literal
+English translation (script_editor/japanese_literal.json), and the PAGES it
 can play on. A page is the play between two story events (dsde.script_timeline, dsde.script_events): a
 line is on a page when its code can be reached with the flags of that stretch and its place can be reached
 by then.
@@ -45,6 +46,8 @@ DEFAULT_RETOLD = (
     ROOT / "build" / "script_editor" / "retold_extract" / "files" / "script.dat"
 )
 DEFAULT_OUT = ROOT / "build" / "script_editor" / "script.json"
+# {line key: the Japanese line translated literally into English}, shown beside each line
+LITERAL = ROOT / "script_editor" / "japanese_literal.json"
 KIND_SCENE, KIND_TALK, KIND_DELIVERY = (
     "Story scenes",
     "Talking to people",
@@ -191,6 +194,9 @@ def export(retold_dat: Path) -> dict:
     order = [s for s in PLACES if s not in (OPENING_SCRIPT, PARTY_CHAT_SCRIPT)]
     timeline = build(retold, traces, order)
     opens = dict(timeline.opens)
+    literal = (
+        json.loads(LITERAL.read_text(encoding="utf-8")) if LITERAL.exists() else {}
+    )
     lines = []
     for script, data in enumerate(vanilla):
         ops = message_ops(data)
@@ -240,6 +246,7 @@ def export(retold_dat: Path) -> dict:
                     "japanese": editor_text(decode(jp, jp_ops[index].text, JP_TABLE))
                     if 0 <= index < len(jp_ops)
                     else "",
+                    "literal": literal.get(f"{script:03d}@{op:#06x}", ""),
                     "traced": traced,
                     "removed": removed,
                     "added": index < 0,

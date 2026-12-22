@@ -48,7 +48,8 @@
   #about { border: 1px solid var(--edge); border-radius: 6px; padding: 10px 12px; margin: 0 0 14px; background: var(--tint); }
   #about h1 { font-size: 18px; margin: 0 0 4px; }
   #about p { margin: 3px 0; font-size: 14px; }
-  #about .dim { opacity: .8; font-size: 13px; }
+  #about .dim, details .dim { opacity: .8; font-size: 13px; }
+  details pre { white-space: pre-wrap; }
   label { white-space: nowrap; }
 </style>
 </head>
@@ -225,10 +226,13 @@ function lineCard(line) {
 }
 
 function reference(line) {
-  if (!line.original && !line.japanese) return "";
-  const box = el("details", null, el("summary", {textContent: line.original ? "Original game and Japanese" : "Japanese"}));
-  if (line.original) box.append(el("pre", {textContent: line.original}));
-  if (line.japanese) box.append(el("pre", {textContent: line.japanese, lang: "ja"}));
+  const japanese = line.literal || line.japanese;
+  if (!line.original && !japanese) return "";
+  const label = line.literal ? "what the Japanese says" : "Japanese";
+  const box = el("details", null, el("summary", {textContent: line.original ? "Original game and " + label : label[0].toUpperCase() + label.slice(1)}));
+  if (line.original) box.append(el("div", {className: "dim", textContent: "Original game:"}), el("pre", {textContent: line.original}));
+  if (japanese) box.append(el("div", {className: "dim", textContent: line.literal ? "The Japanese line, translated literally:" : "Japanese (not translated yet):"}),
+    el("pre", {textContent: japanese, lang: line.literal ? "en" : "ja"}));
   return box;
 }
 
