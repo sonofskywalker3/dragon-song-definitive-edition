@@ -97,6 +97,21 @@ RETOLD_EDITS = (
         "<Jian>\n",
         "first Y hint without the stray 'Anyway...'",
     ),
+    # Two lines whose compass directions the English release swapped. The Japanese lines agree with the
+    # world map (exit table 0x020A3B20: Red Dragon Cave at x 50, Black Dragon Cave at x 420; Rebric's
+    # right exit leads to the Moto entrance east of the village) and with the English party chat.
+    TextEdit(
+        3,
+        "Flame Red in the east\nand night Black for the west!",
+        "Flame Red in the west\nand night Black for the east!",
+        "Enos: the Red Dragon is in the west and the Black Dragon in the east",
+    ),
+    TextEdit(
+        12,
+        "Head right for the {West Moto}\n{Rainforest}... and left for the{East Moto Rainforest}!",
+        "Head right for the {East Moto}\n{Rainforest}... and left for the{West Moto Rainforest}!",
+        "Janice: Rebric's right exit is East Moto and its left exit West Moto",
+    ),
 )
 
 

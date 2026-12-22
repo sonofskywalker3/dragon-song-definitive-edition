@@ -246,6 +246,10 @@ original's, scene for scene.
   talked to. This changes the story's path, so it is Retold only; the Classic edition keeps the original's.
 - **Cherenkov's lobby line** points you to Fountain Square.
 - The Y-button think-aloud no longer opens with a stray "Anyway...".
+- **Two swapped directions put right** (not yet released). Enos in Perit Village now says the Red Dragon is in
+  the west and the Black Dragon in the east, and Janice in Rebric Village now says the right exit leads to the
+  East Moto Rainforest and the left exit to the West Moto Rainforest. The English release had each pair the wrong
+  way round; the Japanese release, the world map, and the party's own later lines all agree with the fix.
 
 ## Presentation
 
