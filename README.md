@@ -228,10 +228,12 @@ You need your own copy of the game. This repo never contains the ROM or anything
    ```
 
 7. Edit the script. The script editor lists every line of dialogue (1,226 message boxes, the Y-button hints
-   included) by story point, place, and speaker, each in a box you can type in, with the original and the
-   Japanese line beside it and a warning when a line is wider than the game's 30 characters. New party chats
-   can be added per place, story point, and who is in the party. Double-click
-   `script_editor/Script Editor.cmd`, or:
+   included) on story pages: a page is the play between two story events ("The package is stolen in the
+   Thieves' Woods"), and it shows everything anyone can say, anywhere you can get to, in that stretch. Each
+   line is in a box you can type in, with the original and the Japanese line beside it and a warning when a
+   line is wider than the game's 30 characters. New party chats can be added per place, stretch of the story,
+   and who is in the party. The events, their order, and their titles are in `src/dsde/script_events.py`.
+   Double-click `script_editor/Script Editor.cmd`, or:
 
    ```
    uv run python -m dsde.script_editor            # --refresh after a new Retold build, --lan for another device

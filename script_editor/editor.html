@@ -40,17 +40,21 @@
   .chatgrid { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 6px; font-size: 13.5px; }
   .chatgrid select { font: inherit; max-width: 340px; }
   .help { font-size: 13px; opacity: .85; margin: 0 0 12px; }
+  #about { border: 1px solid var(--edge); border-radius: 6px; padding: 10px 12px; margin: 0 0 14px; background: var(--tint); }
+  #about h1 { font-size: 18px; margin: 0 0 4px; }
+  #about p { margin: 3px 0; font-size: 14px; }
+  #about .dim { opacity: .8; font-size: 13px; }
   label { white-space: nowrap; }
 </style>
 </head>
 <body>
 <header>
-  <select id="stage" title="Story point: the story flag a line needs"></select>
+  <select id="stage" title="Page: a stretch of the story, from one event to the next"></select>
   <select id="place" title="Place"></select>
   <select id="kind" title="Kind of line"></select>
   <select id="speaker" title="Speaker"></select>
   <input id="find" type="search" placeholder="Find text" size="14">
-  <label><input id="current" type="checkbox" checked> also lines still current here</label>
+  <label title="Hide what could already be said on the page before"><input id="newOnly" type="checkbox"> only what is new on this page</label>
   <label><input id="editedOnly" type="checkbox"> edited only</label>
   <label title="Lines of the original game that the Retold edition no longer plays"><input id="dropped" type="checkbox"> replaced lines</label>
   <button id="newChat">+ New party chat</button>
@@ -61,8 +65,10 @@
   <p class="help">One game line per line; the shaded part of a box starts past 30 characters, the widest the game shows.
     A line of <code>---</code> starts a new text box (a party chat box holds 5 lines). <code>&lt;Name&gt;</code> is the speaker tag,
     <code>{Place}</code> shows blue, <code>[item]</code> in the item color. Everything you type saves by itself.
-    Each place lists its story scenes first, then what people say when you talk to them, then what they say when you
-    bring them a Gad's Express package. Scenes are in the order the game stores them, which is not always the order they play.</p>
+    A page is the play between two story events: it lists everything anyone can say, anywhere you can get to, in that
+    stretch. Each place lists its story scenes first, then what people say when you talk to them, then what they say
+    when you bring them a Gad's Express package.</p>
+  <div id="about"></div>
   <div id="chats"></div>
   <div id="list"></div>
 </main>
@@ -70,17 +76,15 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const hex = n => "0x" + n.toString(16).toUpperCase();
-let DATA, EDITS = {version: 1, lines: {}, chats: []}, FLAG = new Map(), dirty = false, timer = 0, saving = false;
+let DATA, EDITS = {version: 1, lines: {}, chats: []}, dirty = false, timer = 0, saving = false;
 
-const stageOf = line => line.stage !== undefined ? line.stage : line.on.length ? Math.max(...line.on) : 0;
+const UNPLACED = "none";
+const onPage = (line, page) => line.pages.some(([first, last]) => first <= page && page <= last);
+const pageOfFlag = flag => DATA.pages.findIndex(p => p.flag === flag);
 
 function flagLabel(flag) {
-  const f = FLAG.get(flag);
-  if (!f) return hex(flag);
-  let s = hex(flag);
-  if (f.where) s += " · set in " + f.where; else s += " · set by the game";
-  if (f.after) s += " · after “" + f.after.slice(0, 48) + "…”";
-  return s;
+  const page = pageOfFlag(flag);
+  return page > 0 ? hex(flag) + ": " + DATA.pages[page].title : "flag " + hex(flag);
 }
 
 function fillSelect(sel, options) {
@@ -88,17 +92,15 @@ function fillSelect(sel, options) {
 }
 
 function setup() {
-  DATA.flags.forEach(f => FLAG.set(f.flag, f));
-  const counts = new Map();
-  DATA.lines.forEach(l => counts.set(stageOf(l), (counts.get(stageOf(l)) || 0) + 1));
-  const stages = [...counts.keys()].sort((a, b) => a - b);
-  fillSelect($("stage"), [["all", "Every line (" + DATA.lines.length + ")"]].concat(stages.map(s =>
-    [s, (s ? flagLabel(s) : "From the start: lines that need no flag") + "  (" + counts.get(s) + ")"])));
+  const unplaced = DATA.lines.filter(l => !l.pages.length && !l.removed).length;
+  fillSelect($("stage"), DATA.pages.map((p, k) =>
+    [k, (k + 1) + ". " + p.title + "  (" + DATA.lines.filter(l => onPage(l, k)).length + ")"])
+    .concat([[UNPLACED, "Lines I could not place on any page (" + unplaced + ")"], ["all", "Every line in the game (" + DATA.lines.length + ")"]]));
   fillSelect($("place"), [["", "Every place"]].concat(DATA.places.map(p => [p, p])));
   fillSelect($("kind"), [["", "Scenes, talk, and deliveries"]].concat(DATA.kinds.map(k => [k, k])));
   const speakers = [...new Set(DATA.lines.map(l => l.speaker).filter(Boolean))].sort();
   fillSelect($("speaker"), [["", "Every speaker"]].concat(speakers.map(s => [s, s])));
-  for (const id of ["stage", "place", "kind", "speaker", "current", "editedOnly", "dropped"]) $(id).addEventListener("change", render);
+  for (const id of ["stage", "place", "kind", "speaker", "newOnly", "editedOnly", "dropped"]) $(id).addEventListener("change", render);
   $("find").addEventListener("input", () => { clearTimeout(setup.t); setup.t = setTimeout(render, 250); });
   $("newChat").addEventListener("click", addChat);
   const saved = JSON.parse(sessionStorage.getItem("view") || "{}");
@@ -120,10 +122,10 @@ function shown(line) {
     if (!hay.includes(find)) return false;
   }
   if (stage === "all") return true;
-  const at = Number(stage);
-  if (stageOf(line) === at) return true;
-  if (line.stage !== undefined) return false;  // a Y-button hint plays at its own story point only
-  return $("current").checked && stageOf(line) < at && !line.off.some(f => f <= at);
+  if (stage === UNPLACED) return !line.pages.length && !line.removed;
+  const page = Number(stage);
+  if (!onPage(line, page)) return false;
+  return !$("newOnly").checked || page === 0 || !onPage(line, page - 1);
 }
 
 function problems(text, boxLimit) {
@@ -153,8 +155,6 @@ function chips(line) {
   const out = [];
   line.on.forEach(f => out.push(el("span", {className: "chip", title: flagLabel(f), textContent: "needs " + hex(f)})));
   line.off.forEach(f => out.push(el("span", {className: "chip off", title: flagLabel(f), textContent: "until " + hex(f)})));
-  line.any.forEach(fs => out.push(el("span", {className: "chip", textContent: "needs one of " + fs.map(hex).join(", ")})));
-  line.notall.forEach(fs => out.push(el("span", {className: "chip off", textContent: "until all of " + fs.map(hex).join(", ")})));
   if (!line.traced) out.push(el("span", {className: "chip off", textContent: line.added ? "added in Retold" : "condition not traced"}));
   if (line.removed) out.push(el("span", {className: "chip off", textContent: "replaced: Retold no longer plays this"}));
   return out;
@@ -169,7 +169,7 @@ function lineCard(line) {
   const card = el("div", {className: "card"},
     el("div", {className: "meta"}, el("b", {textContent: line.speaker || "(no speaker tag)"}),
       el("span", {textContent: line.place}),
-      el("span", {textContent: "script " + line.key.slice(0, 3) + (line.index >= 0 ? " #" + line.index : "") , title: line.key + (line.trigger.length ? "  " + line.trigger.join(", ") : "")}),
+      el("span", {textContent: "script " + line.key.slice(0, 3) + (line.index >= 0 ? " #" + line.index : "") , title: line.key}),
       ...chips(line)),
     el("div", {className: "row"}, area, el("div", {className: "side"}, note, warn, revert, reference(line))));
   const update = () => {
@@ -198,14 +198,15 @@ function reference(line) {
 
 /* ---- new party chats ---- */
 function stageOptions(none) {
-  return [["", none]].concat(DATA.flags.map(f => [f.flag, flagLabel(f.flag)]));
+  return [["", none]].concat(DATA.pages.slice(1).map((p, k) => [p.flag, (k + 2) + ". " + p.title]));
 }
 
 function addChat() {
   const stage = $("stage").value, place = $("place").value;
   EDITS.chats.push({
     where: DATA.chat_places.includes(place) ? place : "Anywhere",
-    from: stage === "all" || stage === "0" ? "" : Number(stage), until: "",
+    from: Number(stage) > 0 ? DATA.pages[Number(stage)].flag : "",
+    until: Number(stage) >= 0 && Number(stage) + 1 < DATA.pages.length ? DATA.pages[Number(stage) + 1].flag : "",
     with: [], without: [], replaces_hint: false, note: "",
     talk: [{who: "Jian", face: 0, text: ""}], hint: {who: "Jian", face: 0, text: ""},
   });
@@ -257,7 +258,7 @@ function chatCard(chat, index) {
   chat.talk.forEach((say, i) => talk.append(sayRow(say, chat.talk.length > 1 ? () => { chat.talk.splice(i, 1); touch(); renderChats(); } : null)));
   return el("div", {className: "card edited"},
     el("div", {className: "meta"}, el("b", {textContent: "New party chat " + (index + 1)})),
-    el("div", {className: "chatgrid"}, el("label", null, "Where ", where), el("label", null, "From ", from), el("label", null, "Until ", until)),
+    el("div", {className: "chatgrid"}, el("label", null, "Where ", where), el("label", null, "From the event ", from), el("label", null, "Until the event ", until)),
     el("div", {className: "chatgrid"}, memberBoxes(chat, "with", "Only when in the party:"), memberBoxes(chat, "without", "Only when not in the party:")),
     el("div", {className: "side", style: "margin-bottom:6px"}, note),
     talk,
@@ -278,15 +279,18 @@ function renderChats() {
   const stage = $("stage").value;
   const cards = [];
   EDITS.chats.forEach((chat, i) => {
-    if (stage === "all" || String(chat.from === "" ? 0 : chat.from) === stage) cards.push(chatCard(chat, i));
+    const first = chat.from === "" ? 0 : pageOfFlag(chat.from);
+    const last = chat.until === "" ? DATA.pages.length - 1 : pageOfFlag(chat.until) - 1;
+    if (stage === "all" || (first <= Number(stage) && Number(stage) <= Math.max(first, last))) cards.push(chatCard(chat, i));
   });
   const hidden = EDITS.chats.length - cards.length;
-  $("chats").replaceChildren(...(cards.length || hidden ? [el("h2", {textContent: "New party chats" + (hidden ? " (" + hidden + " more at other story points)" : "")})] : []), ...cards);
+  $("chats").replaceChildren(...(cards.length || hidden ? [el("h2", {textContent: "New party chats" + (hidden ? " (" + hidden + " more on other pages)" : "")})] : []), ...cards);
 }
 
 /* ---- list, saving ---- */
 function render() {
   sessionStorage.setItem("view", JSON.stringify({stage: $("stage").value, place: $("place").value, kind: $("kind").value, speaker: $("speaker").value}));
+  about();
   const lines = DATA.lines.filter(shown);
   const list = $("list");
   list.replaceChildren();
@@ -298,6 +302,23 @@ function render() {
   }
   $("count").textContent = lines.length + " lines · " + Object.keys(EDITS.lines).length + " edited · " + EDITS.chats.length + " new chats";
   renderChats();
+}
+
+function about() {
+  const stage = $("stage").value, box = $("about");
+  if (stage === "all" || stage === UNPLACED) {
+    box.replaceChildren(el("p", {textContent: stage === "all" ? "Every line in the game, whatever the story point."
+      : "Lines whose conditions fit no page: usually a line the game can never show, sometimes one I traced wrongly."}));
+    return;
+  }
+  const k = Number(stage), page = DATA.pages[k], next = DATA.pages[k + 1];
+  const parts = [el("h1", {textContent: (k + 1) + ". " + page.title})];
+  if (k > 0 && !page.read) parts.push(el("p", {className: "dim", textContent: "The game sets flag " + hex(page.flag) + " by itself here; I worked this title out from the hint below, so it may be off."}));
+  parts.push(el("p", {textContent: next ? "This page runs until: " + next.title + "." : "This page runs to the end of the game."}));
+  if (page.opens) parts.push(el("p", {textContent: "Now within reach: " + page.opens.join(", ") + "."}));
+  if (page.hint) parts.push(el("p", {className: "dim", textContent: "The party's Y-button hint here: “" + page.hint + "…”"}));
+  if (k > 0) parts.push(el("p", {className: "dim", textContent: "Story flag " + hex(page.flag) + "."}));
+  box.replaceChildren(...parts);
 }
 
 function touch() {
