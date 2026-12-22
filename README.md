@@ -229,7 +229,9 @@ You need your own copy of the game. This repo never contains the ROM or anything
 
 7. Edit the script. The script editor lists every line of dialogue (1,226 message boxes, the Y-button hints
    included) on story pages: a page is the play between two story events ("The package is stolen in the
-   Thieves' Woods"), and it shows everything anyone can say, anywhere you can get to, in that stretch. Each
+   Thieves' Woods"), and it shows everything anyone can say, anywhere you can get to, in that stretch.
+   Smaller things that change a line inside a page (talking to someone once, a puzzle step) are listed
+   under it as steps, and a line that depends on one says so. Each
    line is in a box you can type in, with the original and the Japanese line beside it and a warning when a
    line is wider than the game's 30 characters. New party chats can be added per place, stretch of the story,
    and who is in the party. The events, their order, and their titles are in `src/dsde/script_events.py`.

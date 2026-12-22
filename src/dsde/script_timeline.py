@@ -162,9 +162,9 @@ class Timeline:
     ]  # page k runs from events[k - 1] (page 0: the start) to events[k]
     sure: list[set[int]]  # per page: flags certainly set
     maybe: list[set[int]]  # per page: flags that may be set
-    place_from: dict[int, int] = field(
+    opens: dict[int, int] = field(
         default_factory=dict
-    )  # script -> first page it can be reached
+    )  # script -> the first page its place can be reached on
 
 
 def story_events(set_by_chat: set[int]) -> list[Event]:
@@ -219,7 +219,27 @@ def possible(ways: Ways, sure: set[int], maybe: set[int]) -> bool:
     return False
 
 
-def build(scripts: list[bytes], traces: dict[int, dict[int, Ways]]) -> Timeline:
+def _opens(place_from: dict[int, int], order: list[int]) -> dict[int, int]:
+    """{script: the first page its place can be reached on}, for the scripts of order (the places in
+    story order). A place with no story event of its own opens with the place before it; one whose
+    first event is set by the game opens no later than the next place."""
+    out: dict[int, int] = {}
+    before = 0
+    for i, script in enumerate(order):
+        own = place_from.get(script)
+        later = [place_from[s] for s in order[i + 1 :] if s in place_from]
+        if own is None:
+            own = before
+        elif later and own > later[0]:
+            own = later[0]
+        out[script] = before = own
+    return out
+
+
+def build(
+    scripts: list[bytes], traces: dict[int, dict[int, Ways]], order: list[int]
+) -> Timeline:
+    """order: the scripts of the places, in story order."""
     sites: dict[int, list[tuple[int, int]]] = defaultdict(
         list
     )  # flag -> (script, op address)
@@ -234,11 +254,19 @@ def build(scripts: list[bytes], traces: dict[int, dict[int, Ways]]) -> Timeline:
     page_of = {
         event.flag: k + 1 for k, event in enumerate(events)
     }  # the page an event opens
-    # the Retold opening sets its flags during the wake-up scene, which is itself on the first page
-    sure = [set() if page == 0 else set(STORY_FLAGS) for page in range(pages)]
-    maybe: list[set[int]] = [
-        set(STORY_FLAGS) if page == 0 else set() for page in range(pages)
-    ]
+    # a place can be reached on the page before the first event set there
+    place_from: dict[int, int] = {}
+    for event in events:
+        if event.flag >= PUZZLE_FLAGS:
+            continue
+        for script, _ in sites.get(event.flag, []):
+            place_from[script] = min(
+                place_from.get(script, pages), page_of[event.flag] - 1
+            )
+    opens = _opens(place_from, order)
+    # the Retold opening sets its flags before the player has control: they hold from the first page
+    sure = [set(STORY_FLAGS) for _ in range(pages)]
+    maybe: list[set[int]] = [set() for _ in range(pages)]
     for k, event in enumerate(events):
         for page in range(k + 1, pages):
             if (
@@ -294,14 +322,15 @@ def build(scripts: list[bytes], traces: dict[int, dict[int, Ways]]) -> Timeline:
         for flag, where in sites.items():
             if flag in first_sure:  # a story flag is never set before its own page
                 continue
-            if flag == RUN_FLAG:  # set for the opening run and cleared when it ends
-                maybe[0].add(flag)
+            if flag == RUN_FLAG:  # set and cleared again before the player has control
                 continue
             for page in range(pages):
                 if flag in sure[page] or flag in maybe[page]:
                     continue
                 if any(
-                    possible(traces[s][pc], sure[page], maybe[page]) for s, pc in where
+                    opens.get(s, 0) <= page
+                    and possible(traces[s][pc], sure[page], maybe[page])
+                    for s, pc in where
                 ):
                     for later in range(page, pages):
                         if flag not in sure[later]:
@@ -321,13 +350,4 @@ def build(scripts: list[bytes], traces: dict[int, dict[int, Ways]]) -> Timeline:
                 if flag in sure[page]:
                     sure[page].discard(flag)
                     maybe[page].add(flag)
-    timeline = Timeline(events, sure, maybe)
-    # a place can be reached on the page before the first event set there
-    for event in events:
-        if event.flag >= PUZZLE_FLAGS:
-            continue
-        for script, _ in sites.get(event.flag, []):
-            first = page_of[event.flag] - 1
-            if first < timeline.place_from.get(script, pages):
-                timeline.place_from[script] = first
-    return timeline
+    return Timeline(events, sure, maybe, opens)

@@ -104,3 +104,11 @@ EVENTS: tuple[tuple[int, str, bool], ...] = (
     (0xD0, "After the last battle", INFERRED),
 )
 START_TITLE = "The start: Jian wakes up late in Port Searis"
+
+# Titles for the steps inside a page (dsde.script_steps) that the scripts do not describe well by
+# themselves: states the game turns on and off, and flags the game sets without a script.
+STEP_TITLES = {
+    0x02: "Lucia is walking with Jian",
+    0x03: "Gabryel is walking with Jian",
+    0x33: "Jian is cursed in the Coliseum",
+}

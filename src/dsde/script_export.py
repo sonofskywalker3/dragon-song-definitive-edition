@@ -24,7 +24,9 @@ from dsde.jp_hint_pairs import USA_LINE_WIDTH, USA_TABLE, decode
 from dsde.jp_text import TABLE as JP_TABLE
 from dsde.party_chat import FACE_BASE, PAGE_LINES
 from dsde.party_chat_places import Place
+from dsde.feat_opening import RUN_FLAG, STORY_FLAGS
 from dsde.script_events import START_TITLE
+from dsde.script_steps import steps, tested_flags
 from dsde.script_timeline import (
     PARTY_CHAT_SCRIPT,
     Timeline,
@@ -56,6 +58,7 @@ ENDING = "Ending"
 PAGE_MARK = " | "  # dsde.jp_hint_pairs.decode's page break
 EDITOR_PAGE = "\n---\n"  # the editor's: a line of three dashes
 MAX_NAME = 20
+SAME_HANDLER = 0x40  # a flag is set within this many bytes of the line it goes with
 # script -> place, in the order the story reaches them (docs/story-npcs.md section 0)
 PLACES = {
     26: "Opening narration",
@@ -110,12 +113,18 @@ def summarize(ways: Ways) -> dict:
     literals = shared(ways)
     on: set[int] = set()
     off: set[int] = set()
+    one_of: list[list[int]] = []
+    not_all: list[list[int]] = []
     triggers = {lit[1] for way in ways for lit in way if lit[0] == "var"}
     for kind, flags in (lit for lit in literals if lit[0] != "var"):
         if kind == "on" or (kind == "any" and len(flags) == 1):
             on.update(flags)
         elif kind == "off" or (kind == "notall" and len(flags) == 1):
             off.update(flags)
+        elif kind == "any":
+            one_of.append(list(flags))
+        else:
+            not_all.append(list(flags))
     kind = KIND_SCENE
     if EVENT_TALK in triggers:
         kind = KIND_TALK
@@ -125,33 +134,14 @@ def summarize(ways: Ways) -> dict:
         "kind": kind,
         "on": sorted(on),
         "off": sorted(off),
+        "any": sorted(one_of),
+        "notall": sorted(not_all),
         "ending": ENDING_MAP in triggers,
     }
 
 
 def _scripts(dat: bytes) -> list[bytes]:
     return [decompress(raw) for raw in read_archive(dat)]
-
-
-def place_pages(timeline: Timeline) -> dict[int, int]:
-    """{script: the first page its place can be reached on}. A place with no story event of its own (or
-    one whose first event is set by the game) opens with the place before it, or no later than the next."""
-    order = [s for s in PLACES if s not in (OPENING_SCRIPT, PARTY_CHAT_SCRIPT)]
-    out: dict[int, int] = {}
-    before = 0
-    for i, script in enumerate(order):
-        own = timeline.place_from.get(script)
-        later = [
-            timeline.place_from[s] for s in order[i + 1 :] if s in timeline.place_from
-        ]
-        if own is None:
-            own = before
-        elif (
-            later and own > later[0]
-        ):  # its first event is one the game sets: no later than the next place
-            own = later[0]
-        out[script] = before = own
-    return out
 
 
 def _ranges(pages: list[int]) -> list[list[int]]:
@@ -198,8 +188,9 @@ def export(retold_dat: Path) -> dict:
         for c in changes(VANILLA_SCRIPTS.read_bytes(), retold_dat.read_bytes())
     }
     traces = {n: trace(data) for n, data in enumerate(retold) if len(data) > 8}
-    timeline = build(retold, traces)
-    opens = place_pages(timeline)
+    order = [s for s in PLACES if s not in (OPENING_SCRIPT, PARTY_CHAT_SCRIPT)]
+    timeline = build(retold, traces, order)
+    opens = dict(timeline.opens)
     lines = []
     for script, data in enumerate(vanilla):
         ops = message_ops(data)
@@ -255,12 +246,42 @@ def export(retold_dat: Path) -> dict:
                     "kind": cond["kind"],
                     "on": cond["on"],
                     "off": cond["off"],
+                    "any": cond["any"],
+                    "notall": cond["notall"],
+                    "_ways": ways,
                     "pages": []
                     if removed
                     else line_pages(script, cond, ways, timeline),
                 }
             )
     gate(lines, opens)
+    # the Retold wake-up scene plays before its flags are set: it belongs on the first page. A line of
+    # the original game that those flags rule out for good is one the Retold build no longer plays.
+    before = set(STORY_FLAGS) | {RUN_FLAG}
+    for line in lines:
+        ways = line.pop("_ways")
+        if line["pages"] or line["removed"] or not possible(ways, set(), before):
+            continue
+        if line["added"]:
+            line["pages"] = [[0, 0]]
+        else:
+            line["removed"] = True
+    table = USA_TABLE | EXTRA_PUNCT
+    spoken = {n: message_ops(data) for n, data in enumerate(retold)}
+
+    def text_near(script: int, address: int) -> str:
+        """The message just before the address, or else just after it: the line a flag is set with."""
+        before = [m for m in spoken[script] if 0 <= address - m.op <= SAME_HANDLER]
+        after = [m for m in spoken[script] if 0 < m.op - address <= SAME_HANDLER]
+        near = before[-1:] or after[:1]
+        if not near:
+            return ""
+        return decode(retold[script], near[0].text, table, USA_LINE_WIDTH)
+
+    tested = tested_flags(
+        traces, {n: [m.op for m in ops] for n, ops in spoken.items() if n in traces}
+    )
+    inside = steps(retold, traces, timeline, tested, text_near, PLACES)
     places = list(dict.fromkeys(PLACES.values()))
     lines.sort(
         key=lambda m: (
@@ -279,6 +300,19 @@ def export(retold_dat: Path) -> dict:
     return {
         "lines": lines,
         "pages": pages,
+        "steps": [
+            {
+                "flag": step.flag,
+                "title": step.title,
+                "quote": step.quote,
+                "first": step.first,
+                "sure": step.sure,
+                "state": step.state,
+                "sites": step.sites,
+                "script": step.script,
+            }
+            for step in inside
+        ],
         "places": places,
         "kinds": list(KINDS),
         "chat_places": ["Anywhere"]
