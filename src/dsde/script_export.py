@@ -24,7 +24,8 @@ from dsde.edition_check import changes
 from dsde.feat_text import TEXT_CODES, VANILLA_SCRIPTS
 from dsde.jp_hint_pairs import USA_LINE_WIDTH, USA_TABLE, decode
 from dsde.jp_text import TABLE as JP_TABLE
-from dsde.party_chat import FACE_BASE, PAGE_LINES
+from dsde.party_chat import FACE_BASE, PAGE_LINES, Hint
+from dsde.party_chat_hints import HINTS
 from dsde.party_chat_places import Place
 from dsde import party_chat_places
 from dsde.script import (
@@ -211,6 +212,20 @@ def summarize(literals: frozenset) -> dict:
     }
 
 
+def chat_stages() -> list[tuple[int, int]]:
+    """(code address of a Y-button hint, the flag that picks it), sorted by address.
+
+    The hint tree tests chapter flags first and the hint's own flag last, so the flag that says when a
+    hint plays is the last one on its path, not the highest-numbered. dsde.party_chat_hints lists each
+    hint's flags in path order. A hint reached at several story points counts at the earliest."""
+    stages: dict[int, int] = {}
+    for hint in HINTS:  # latest story point first, so the earliest one is written last
+        if isinstance(hint, Hint):
+            path = hint.when.on + hint.when.any_on
+            stages[hint.leaf] = path[-1] if path else 0
+    return sorted(stages.items())
+
+
 def _scripts(dat: bytes) -> list[bytes]:
     return [decompress(raw) for raw in read_archive(dat)]
 
@@ -223,6 +238,7 @@ def export(retold_dat: Path) -> dict:
         for c in changes(VANILLA_SCRIPTS.read_bytes(), retold_dat.read_bytes())
     }
     retold = _scripts(retold_dat.read_bytes())
+    hint_stages = chat_stages()
     lines = []
     set_at: dict[int, list[tuple[int, int]]] = defaultdict(list)
     tested: dict[int, int] = defaultdict(int)
@@ -247,6 +263,10 @@ def export(retold_dat: Path) -> dict:
                 else original
             )
             cond = summarize(known.get(message.op, frozenset()))
+            if script == PARTY_CHAT_SCRIPT:
+                before = [flag for leaf, flag in hint_stages if leaf <= message.op]
+                if before:
+                    cond["stage"] = before[-1]
             for flag in (
                 cond["on"] + cond["off"] + sum(cond["any"] + cond["notall"], [])
             ):
