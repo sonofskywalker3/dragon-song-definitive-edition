@@ -137,7 +137,7 @@ the design are in [docs/design.md](docs/design.md).
   single-target spell it replaces.
 - **Mental Gum restores 20 MP and Mental Drop 50 MP**, instead of a small share of max MP. Mental Gum costs 1000
   silver and is sold in every item shop from the third town on; Mental Drop is still a rare reward.
-- **A new game no longer starts with four Mental Gums** (not yet released; thanks to nf6429). At the new price they
+- **A new game no longer starts with four Mental Gums** (new in v0.1.13; thanks to nf6429). At the new price they
   sold for 500 each, 2,000 silver before the first fight. Cheaper spells make up for them.
 
 ## Cards and rings
@@ -277,6 +277,12 @@ gameplay, interface, and pacing change and keeps the original story and dialogue
 the Classic edition plus the rewrite: the new narration, the new wake-up, and the story work to come. Earlier
 releases were a single patch with the rewritten opening, like today's Retold edition. (The editions were first
 published as Engine and Story; the names changed the same day.)
+
+### v0.1.13 (2026-12-22)
+
+- A new game no longer starts with four Mental Gums. This hack raised their price to 1000, so they sold for 500 each:
+  2,000 silver before the first fight, against a purse of 150
+  ([issue 2](https://github.com/sonofskywalker3/dragon-song-definitive-edition/issues/2), reported by nf6429).
 
 ### v0.1.12 (2026-12-22)
 
