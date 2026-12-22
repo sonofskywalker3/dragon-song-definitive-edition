@@ -1,0 +1,39 @@
+# mp-items: Mental Gum (bought for 1000) sells for 15; the other items for half their price. Run with --save.
+include boot_from_save
+pin u16 0x020B77EC 0x97
+press Right 40
+press Down,Right 40
+press Right 40
+press Down 80
+wait 200
+unpin
+peek u16 0x020B6BE4 map
+poke u32 0x020B4824 5000
+poke u16 0x020B7838 3
+poke u32 0x020B0010 0x68
+wait 120
+press Right 8
+wait 20
+press A 8
+wait 60
+press Down 8
+wait 20
+press Right 8
+wait 20
+press A 8
+wait 60
+shot sell_first
+press Right 8
+wait 20
+press Down 8
+wait 30
+shot sell_gum
+press A 8
+wait 60
+shot sell_qty
+press A 8
+wait 90
+shot sell_confirm
+press A 8
+wait 90
+peek u32 0x020B4824 silver_after

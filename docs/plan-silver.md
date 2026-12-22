@@ -101,6 +101,8 @@ balance" (`equipment-balance`): so far the Sneakers and Clogs swap; more is deci
 
 ## Limits of the model
 
+- It did not count selling what a new game starts with. The four Mental Gums sold for 500 each (half the new price of
+  1000), 2,000 silver at the first shop; nf6429 found it. They sell for 15 again, as in the original.
 - Which maps of a dungeon are on the way and which are optional is read from the door graph, not from play.
 - The four ways to play are definitions, not measurements.
 - Healing-item spending is assumed. Accessories (Leephon, 5,000 to 12,000 each) and cards are not bought.
