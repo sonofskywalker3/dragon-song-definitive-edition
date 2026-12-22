@@ -96,7 +96,8 @@ whole back near it. Built in both editions.
 **Retold may need more silver later.** Once any of the five can be called into the party, a player has to equip
 whoever they may want to use, so upgrades cost more in all. Run the model again with the real party rules then; the
 cut can be made smaller or dropped in Retold alone. The installer keeps one silver switch, "Silver from battles":
-the amount is part of it (and so are the Sneakers and Clogs), never a choice of its own.
+the amount is part of it, never a choice of its own. Gear stats and prices are a separate switch, "Fix equipment
+balance" (`equipment-balance`): so far the Sneakers and Clogs swap; more is decided as playtesting reaches each town.
 
 ## Limits of the model
 

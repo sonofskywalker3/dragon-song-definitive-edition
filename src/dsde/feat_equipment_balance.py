@@ -1,4 +1,8 @@
-"""Jian's early shoes in the right order: Sneakers and Clogs trade attack and price.
+"""Equipment balance: attack, defense, and price fixes for gear that is out of line where it is found or sold.
+
+Every such fix goes in this one feature (one installer switch). So far there is one:
+
+Jian's early shoes in the right order: Sneakers and Clogs trade attack and price.
 
 In the original the first town sells Sneakers (attack 30, 100 silver) and the starting purse is 150, so Jian can
 wear them before his first fight. The first blue chests and the second town then offer Clogs (attack 15, 40
@@ -33,8 +37,8 @@ def _swap(
 
 _CLOGS = (CLOGS_ATTACK, CLOGS_PRICE)
 _SNEAKERS = (SNEAKERS_ATTACK, SNEAKERS_PRICE)
-EARLY_SHOES = Feature(
-    "early-shoes",
+EQUIPMENT_BALANCE = Feature(
+    "equipment-balance",
     _swap(SNEAKERS, "Sneakers", _SNEAKERS, _CLOGS)
     + _swap(CLOGS, "Clogs", _CLOGS, _SNEAKERS),
 )

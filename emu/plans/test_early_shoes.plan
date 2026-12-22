@@ -1,4 +1,4 @@
-# early-shoes: Port Searis (map 0x97) sells Sneakers at 40 silver, attack 15. Run with --save.
+# equipment-balance: Port Searis (map 0x97) sells Sneakers at 40 silver, attack 15. Run with --save.
 include boot_from_save
 pin u16 0x020B77EC 0x97
 press Right 40
