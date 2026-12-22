@@ -1,7 +1,7 @@
 """Text edits in the event scripts (script.dat), in two features (docs/plan-two-editions.md):
 
-- `text-fixes` (both editions): speaker tags matched to the names the job menu uses. No line changes what it
-  says; only the name tag over it is respelled.
+- `text-fixes` (both editions): plain errors of the English release put right. Speaker tags matched to the
+  names the job menu uses, and two lines whose compass directions were swapped.
 - `text-edits` (Retold edition): every change to what a line says: the rewritten opening narration and the
   Y-button hint's stray "Anyway..." cut.
 
@@ -87,16 +87,6 @@ TEXT_FIX_EDITS = (
     speaker_rename(5, "Tartallia", "Tartaglia", 4, "Gad's Express recipient Tartaglia"),
     speaker_rename(7, "Raiban", "Laban", 6, "Gad's Express recipient Laban"),
     speaker_rename(11, "Davida", "Devida", 2, "Gad's Express recipient Devida"),
-)
-RETOLD_EDITS = (
-    # The field Y-button hint (Jian thinking aloud) opened with an "Anyway..." that follows nothing
-    # (Jeff, 2026-10-07; the hints are to become party chat, docs/playtest-feedback.md item 9)
-    TextEdit(
-        18,
-        "<Jian>\nAnyway...\n",
-        "<Jian>\n",
-        "first Y hint without the stray 'Anyway...'",
-    ),
     # Two lines whose compass directions the English release swapped. The Japanese lines agree with the
     # world map (exit table 0x020A3B20: Red Dragon Cave at x 50, Black Dragon Cave at x 420; Rebric's
     # right exit leads to the Moto entrance east of the village) and with the English party chat.
@@ -111,6 +101,16 @@ RETOLD_EDITS = (
         "Head right for the {West Moto}\n{Rainforest}... and left for the{East Moto Rainforest}!",
         "Head right for the {East Moto}\n{Rainforest}... and left for the{West Moto Rainforest}!",
         "Janice: Rebric's right exit is East Moto and its left exit West Moto",
+    ),
+)
+RETOLD_EDITS = (
+    # The field Y-button hint (Jian thinking aloud) opened with an "Anyway..." that follows nothing
+    # (Jeff, 2026-10-07; the hints are to become party chat, docs/playtest-feedback.md item 9)
+    TextEdit(
+        18,
+        "<Jian>\nAnyway...\n",
+        "<Jian>\n",
+        "first Y hint without the stray 'Anyway...'",
     ),
 )
 

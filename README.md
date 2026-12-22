@@ -107,8 +107,9 @@ pacing above; they differ only in what the characters say.
 
 - **Classic** (the default): the original story and dialogue, word for word, and the original opening scene for
   scene. Classic no longer skips to Lucia: as in the original, she waits at Fountain Square only after you have
-  talked to Cherenkov and found Jack. The only text changes are name tags fixed to match the job menu, and the
-  labels of changed controls and menus. Pick this if you liked the original's story or want to judge the
+  talked to Cherenkov and found Jack. The only text changes are plain errors put right (name tags fixed to match
+  the job menu, and two lines that had their compass directions swapped), and the labels of changed controls
+  and menus. Pick this if you liked the original's story or want to judge the
   gameplay fixes on their own.
 - **Retold** (in progress): Classic plus the rewrite. So far that is a new opening narration retranslated from
   the Japanese, a new wake-up scene in which Jian walks out of the inn, and Lucia waiting at Fountain Square from
