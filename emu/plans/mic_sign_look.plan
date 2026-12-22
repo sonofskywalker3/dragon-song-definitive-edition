@@ -1,0 +1,11 @@
+# The battle sign during the first command input (temple battle, Jian alone). Run with --save.
+include boot_from_save
+include cheats_strong
+include warp6
+waituntil u32 0x020B0010 7 3000
+wait 20
+shot sign_a
+wait 60
+shot sign_b
+wait 60
+shot sign_c

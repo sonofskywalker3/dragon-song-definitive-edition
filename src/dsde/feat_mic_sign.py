@@ -1,8 +1,8 @@
-"""The battle screen's wooden sign says "L+R" instead of "MIC" (design 7).
+"""The battle screen's wooden sign says "HOLD L+R" instead of "MIC" (design 7).
 
 During command input the top screen shows a wooden sign with a running man and "MIC": blowing into
 the microphone used to run from battle. Running is now holding L and R (feat_battle_run.py), so the
-sign's lettering is redrawn.
+sign's lettering is redrawn. It said only "L+R" until v0.1.11; a player did not see that it takes a hold.
 
 The sign is 6 x 5 tiles (48 x 40 pixels, 4bpp) of the battle UI tile set, btldata entry 3 (an "MNCG"
 file: header, palettes from 0x10, tiles from 0x130). The game copies the tiles to engine B (top
@@ -11,7 +11,8 @@ file's palette 7), at tile column 26, row 19. No other tile set holds these tile
 
 The lettering keeps the original's style: 1-pixel strokes 6 rows high, shaded white, white, cream,
 tan, blue, blue from top to bottom, with a black outline around every stroke on the plank's wood.
-The new tiles are made at build time from the vanilla tiles: only the lettering band is redrawn.
+The new tiles are made at build time from the vanilla tiles: only the "MIC" band and the pixels under the new
+letters are redrawn.
 """
 
 from pathlib import Path
@@ -37,11 +38,14 @@ NIBBLE_BITS = 4
 
 # Palette indexes of bank 8
 OUTLINE = 0x1
-# Lettering band of the plank (sign pixels): rows 26..33, columns 15..36. Row 26 and row 33 are the
-# plank's dark top and bottom edges; the letters fill rows 27..32.
+# The band "MIC" fills on the plank (sign pixels): rows 26..33, columns 15..36, put back to bare wood first.
+# Row 26 and row 33 are the plank's dark top and bottom edges; the letters fill rows 27..32.
 BAND_LEFT = 15
 BAND_RIGHT = 36
 LETTER_TOP = 27
+# Columns the new lettering may use, with its outline: the plank's width at its narrowest row
+TEXT_LEFT = 6
+TEXT_RIGHT = 43
 # Wood color of each band row away from the letters (the plank's middle shades), rows 26..33
 WOOD_BY_ROW = (0x2, 0xC, 0xB, 0xB, 0x8, 0x8, 0x5, 0x4)
 BAND_TOP = LETTER_TOP - 1
@@ -74,8 +78,17 @@ GLYPHS = {  # 6 rows each, "#" = stroke
         "#...#",
     ),
 }
-TEXT = "L+R"
-LETTER_GAP = 2  # columns between letters (the outline between them stays black)
+SIGN_GLYPHS = {  # four columns or fewer, so that "HOLD L+R" fits on the plank
+    "H": ("#..#", "#..#", "####", "#..#", "#..#", "#..#"),
+    "O": (".##.", "#..#", "#..#", "#..#", "#..#", ".##."),
+    "L": GLYPHS["L"],
+    "D": ("###.", "#..#", "#..#", "#..#", "#..#", "###."),
+    " ": ("..",) * 6,
+    "+": ("...", ".#.", "###", ".#.", "...", "..."),
+    "R": ("###.", "#..#", "#..#", "###.", "#.#.", "#..#"),
+}
+TEXT = "HOLD L+R"
+LETTER_GAP = 1  # columns between letters (the outline between them stays black)
 STROKE = "#"
 
 
@@ -105,12 +118,12 @@ def _encode(pixels: list[list[int]]) -> bytes:
 
 
 def _strokes() -> set[tuple[int, int]]:
-    """Sign pixels (x, y) of the lettering, centered in the band."""
-    width = sum(len(GLYPHS[c][0]) for c in TEXT) + LETTER_GAP * (len(TEXT) - 1)
-    x = (BAND_LEFT + BAND_RIGHT + 1 - width) // 2
+    """Sign pixels (x, y) of the lettering, centered on the plank."""
+    width = sum(len(SIGN_GLYPHS[c][0]) for c in TEXT) + LETTER_GAP * (len(TEXT) - 1)
+    x = (TEXT_LEFT + TEXT_RIGHT + 1 - width) // 2
     strokes = set()
     for char in TEXT:
-        glyph = GLYPHS[char]
+        glyph = SIGN_GLYPHS[char]
         for row, line in enumerate(glyph):
             strokes.update(
                 (x + col, LETTER_TOP + row) for col, c in enumerate(line) if c == STROKE
@@ -120,20 +133,18 @@ def _strokes() -> set[tuple[int, int]]:
 
 
 def sign_pixels(vanilla: bytes) -> list[list[int]]:
-    """The sign's pixels with the lettering band redrawn as "L+R"."""
+    """The sign's pixels with "MIC" replaced by "HOLD L+R"."""
     pixels = _decode(vanilla)
-    strokes = _strokes()
     for row, wood in enumerate(WOOD_BY_ROW):
-        y = BAND_TOP + row
         for x in range(BAND_LEFT, BAND_RIGHT + 1):
-            if (x, y) in strokes:
-                pixels[y][x] = INK_BY_ROW[y - LETTER_TOP]
-            elif any(
-                (x + dx, y + dy) in strokes for dx in (-1, 0, 1) for dy in (-1, 0, 1)
-            ):
-                pixels[y][x] = OUTLINE
-            else:
-                pixels[y][x] = wood
+            pixels[BAND_TOP + row][x] = wood
+    strokes = _strokes()
+    for x, y in strokes:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                pixels[y + dy][x + dx] = OUTLINE
+    for x, y in strokes:
+        pixels[y][x] = INK_BY_ROW[y - LETTER_TOP]
     return pixels
 
 
@@ -151,7 +162,7 @@ def _sign_patch() -> DataPatch:
         SIGN_OFFSET,
         old,
         _encode(sign_pixels(old)),
-        'battle sign: "L+R" instead of "MIC"',
+        'battle sign: "HOLD L+R" instead of "MIC"',
     )
 
 

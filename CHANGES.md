@@ -64,6 +64,9 @@ the design are in [docs/design.md](docs/design.md).
   level, so a party far above an area is not paid more and more for the same enemies (the cap is new in
   v0.1.11; thanks to nf6429 for the report that silver came in too fast). The victory screen counts your silver up from what you
   carried, as it counts each character's experience up from their total, and a second page lists the items received.
+- **The first blue chest is worth opening.** Sneakers (sold in the first town) and Clogs (in the first blue chest
+  and in Perit) trade attack and price: Sneakers are now attack 15 for 40 silver, Clogs attack 30 for 100. In the
+  original you could buy the stronger pair before your first fight (not yet released; thanks to nf6429).
 - **Bosses give experience** (in the original they gave almost none): about ten regular enemies' worth from the
   area they are fought in.
 - **Characters out of the party earn the same experience as the party**, including characters who have not
@@ -110,7 +113,7 @@ the design are in [docs/design.md](docs/design.md).
 ### Controls
 
 - **No microphone.** Run from a battle by holding L and R together for half a second on the command screen; the
-  battle sign says L+R instead of MIC. L and R no longer fast-forward.
+  battle sign says HOLD L+R instead of MIC (it said L+R before; not yet released, thanks to nf6429). L and R no longer fast-forward.
 
 ### Story mechanics
 

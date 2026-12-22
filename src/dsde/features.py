@@ -28,6 +28,7 @@ from dsde.feat_enemy_speed import ENEMY_SPELL_SPEED, ENEMY_SPRITE_SPEED
 from dsde.feat_experience_name import EXPERIENCE_NAME
 from dsde.feat_field_menu import FLOOR_MIX, MENU_SPEED_FEATURE, menu_floor
 from dsde.feat_gad import GAD_EXPRESS
+from dsde.feat_gear_prices import EARLY_SHOES
 from functools import partial
 
 from dsde.feat_guidebook import GUIDEBOOK, GUIDEBOOK_PAGES, PAGE_USES, guidebook_page
@@ -411,6 +412,7 @@ FEATURES: tuple[Feature, ...] = (
     WALK_SPEED,
     NO_RAMP_SLOWDOWN,
     GAD_EXPRESS,
+    EARLY_SHOES,
     MIC_SIGN,
     OPENING_FLAGS,
     OPENING,
@@ -479,6 +481,7 @@ CLASSIC_FEATURES: tuple[str, ...] = (
     WALK_SPEED.name,
     NO_RAMP_SLOWDOWN.name,
     GAD_EXPRESS.name,
+    EARLY_SHOES.name,  # Sneakers and Clogs trade attack and price
     MIC_SIGN.name,
     HOLD_A.name,
     HOLD_B.name,

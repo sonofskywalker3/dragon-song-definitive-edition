@@ -235,7 +235,7 @@ SWITCHES: tuple[Switch, ...] = (
         21,
         BATTLES,
         "Silver from battles",
-        "A battle gives as much silver as experience.",
+        "Each enemy pays its experience value in silver, counted at no more than 4 levels above its area's own level.",
         ("silver-drops",),
     ),
     Switch(
@@ -310,7 +310,7 @@ SWITCHES: tuple[Switch, ...] = (
         31,
         BATTLES,
         "Hold L and R to run instead of the microphone (the sign follows)",
-        "Hold L and R together for half a second to run from a battle; the battle sign says L+R. The "
+        "Hold L and R together for half a second to run from a battle; the battle sign says HOLD L+R. The "
         "microphone is ignored.",
         ("hold-lr-to-run", "mic-sign"),
     ),
@@ -423,6 +423,14 @@ SWITCHES: tuple[Switch, ...] = (
         "Gad's Express jobs grow with the journey",
         "Delivery offices offer jobs whose items you can find by then, and one future job that pays more.",
         ("gad-express",),
+    ),
+    Switch(
+        49,
+        EXTRAS,
+        "Early shoes in order",
+        "Sneakers (attack 15, 40 silver) and Clogs (attack 30, 100 silver) trade places, so the first blue chest "
+        "beats what the first town sells.",
+        ("early-shoes",),
     ),
     Switch(
         47,

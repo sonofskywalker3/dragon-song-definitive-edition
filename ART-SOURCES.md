@@ -76,7 +76,7 @@ changes each piece is linked so you can see what it does.
 |---|---|---|
 | The red "Definitive Edition / Classic" seal on the title screen; the title art's palette merges close colors to make room | [feat_title_seal.py](src/dsde/feat_title_seal.py) | drawn as pixel art in code by AI |
 | The blue "Retold" seal (Retold edition) | [feat_title_seal.py](src/dsde/feat_title_seal.py) | the Classic seal recolored by the AI-written script |
-| The battle's wooden sign reading "L+R" instead of "MIC" | [feat_mic_sign.py](src/dsde/feat_mic_sign.py) | the game's sign with new letters drawn in code by AI |
+| The battle's wooden sign reading "HOLD L+R" instead of "MIC" | [feat_mic_sign.py](src/dsde/feat_mic_sign.py) | the game's sign with new letters drawn in code by AI |
 | The plank under the status bar reading NORMAL, FAST, or FASTER | [feat_battle_speed_label.py](src/dsde/feat_battle_speed_label.py) | letters and shading drawn in code by AI, in the sign's style |
 | The System list's "Bestiary" plank | [plank_word.py](src/dsde/plank_word.py) | the game's blank plank; the word's e, s, t, i, and a cut by the AI-written script from the game's own plank words (Save, Quit Game, Music Hall), the B, r, and y the game lacks drawn in code by AI in those letters' colors and shading (the B after the D of MID, the r from Quit's u turned over, the y from Save's v with a tail), the outline laid around them as the game's words have it |
 | The "Bubble" icon for the Blue Dragon's summons in the target picker | [feat_targeting_names.py](src/dsde/feat_targeting_names.py) | one frame of the bubbles' battle sprite, recolored to the icon palette by the AI-written script |

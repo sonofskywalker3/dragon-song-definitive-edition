@@ -72,6 +72,26 @@ Reading it:
 - Perit and Port Olbeage come after very few battles, so nobody but a thorough player can buy much there (3 to
   35%) under any rule tried. Their prices, not the silver rate, are the lever.
 
+## Party size and other income (2026-12-22, not built)
+
+The Lunar yardstick counts battle and chest silver against every upgrade for the party of four or five. The table
+sets this game beside it with the party that is really there (two or three), for the guide-paced player. "All" adds
+sold trophies, boss loot, deliveries (one per trip), and spare chest gear sold.
+
+| Income over upgrade cost so far | Battles and chests, now | All, now | All, at 3/4 battle pay |
+| --- | --- | --- | --- |
+| Healriz, first visit | 0.56 | 0.70 | 0.56 |
+| Port Olbeage, second visit | 0.65 | 0.84 | 0.68 |
+| Lind | 0.50 | 0.64 | 0.52 |
+| Noapeace, first visit | 0.90 | 1.07 | 0.86 |
+| Rebric, first visit | 0.55 | 0.65 | 0.52 |
+| Rebric, second visit | 0.80 | 0.92 | 0.72 |
+
+Lunar: 0.55 to 0.86 after the first island, 0.73 at the last shop. A smaller party does not make this game cheaper,
+because each member's gear costs more battles here (14 to 40 per town in the middle of the game, against 8 to 22).
+The other income does: with it the guide-paced player passes Lunar's range from Noapeace on, and 3/4 pay brings the
+whole back near it.
+
 ## Limits of the model
 
 - Which maps of a dungeon are on the way and which are optional is read from the door graph, not from play.

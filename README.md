@@ -78,6 +78,7 @@ how each one was built and tested is in [docs/status.md](docs/status.md).
 - Switch between three battle speeds by pressing R: Fast (the default), Faster, and Normal. Party attacks and the gaps between them are
   quicker, Auto switches to Faster, and a plank on the battle screen shows the speed.
 - No microphone: hold L and R to run away.
+- Sneakers and Clogs trade attack and price, so the first blue chest beats what the first town sells.
 - Benched characters gain the same exp as the party, including before you meet them.
 - Gear and items that are broken or stolen during battle are returned after you win.
 

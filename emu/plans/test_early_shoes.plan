@@ -1,0 +1,23 @@
+# early-shoes: Port Searis (map 0x97) sells Sneakers at 40 silver, attack 15. Run with --save.
+include boot_from_save
+pin u16 0x020B77EC 0x97
+press Right 40
+press Down,Right 40
+press Right 40
+press Down 80
+wait 200
+unpin
+peek u16 0x020B6BE4 map
+poke u32 0x020B4824 5000
+poke u16 0x020B7838 1
+poke u32 0x020B0010 0x68
+wait 120
+press A 8
+wait 60
+shot shoes_buy
+press Right 8
+wait 30
+shot shoes_second
+press Down 8
+wait 30
+shot shoes_third
