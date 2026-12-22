@@ -227,6 +227,19 @@ You need your own copy of the game. This repo never contains the ROM or anything
    git -C .worktrees/gh-pages commit -am "Installer page vX.Y.Z" && git -C .worktrees/gh-pages push
    ```
 
+7. Edit the script. The script editor lists every line of dialogue (1,226 message boxes, the Y-button hints
+   included) by story point, place, and speaker, each in a box you can type in, with the original and the
+   Japanese line beside it and a warning when a line is wider than the game's 30 characters. New party chats
+   can be added per place, story point, and who is in the party. Double-click
+   `script_editor/Script Editor.cmd`, or:
+
+   ```
+   uv run python -m dsde.script_editor            # --refresh after a new Retold build, --lan for another device
+   ```
+
+   What you type is saved as you go to `script_editor/edits.json`. Nothing in the game changes until those
+   edits are applied to the Retold edition, which is a separate step.
+
 An unmodified rebuild (`tools/dsd.exe rom build -c extract/config.yaml -o build/rebuild.nds`) matches the
 original byte for byte except the secure area checksum at header offset 0x6C and the header CRC at 0x15E,
 which need an ARM7 BIOS (`-7`) to recompute. Emulators ignore them.

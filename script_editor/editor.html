@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon Song script editor</title>
+<style>
+  :root { color-scheme: light dark; --edge: #8886; --tint: #8881; --warn: #c33; --ok: #2a7; --mark: #e9a80033; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.4 system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: Canvas; border-bottom: 1px solid var(--edge);
+           padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  header select, header input[type=search] { font: inherit; padding: 4px 6px; max-width: 100%; }
+  #stage { flex: 1 1 420px; min-width: 0; }
+  #status { margin-left: auto; font-size: 13px; }
+  #status.bad { color: var(--warn); font-weight: 600; }
+  #status.good { color: var(--ok); }
+  main { padding: 12px; max-width: 1100px; margin: 0 auto; }
+  h2 { font-size: 16px; margin: 22px 0 8px; border-bottom: 1px solid var(--edge); padding-bottom: 4px; }
+  .card { border: 1px solid var(--edge); border-radius: 6px; padding: 8px 10px; margin: 0 0 10px; }
+  .card.edited { background: var(--mark); }
+  .meta { font-size: 12.5px; opacity: .85; display: flex; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 6px; }
+  .meta b { font-size: 14px; opacity: 1; }
+  .chip { border: 1px solid var(--edge); border-radius: 10px; padding: 0 7px; white-space: nowrap; }
+  .chip.off { border-style: dashed; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+  textarea.game { font: 14px/1.35 ui-monospace, Consolas, monospace; padding: 6px 8px; width: calc(34ch + 18px);
+                  max-width: 100%; resize: vertical; tab-size: 2;
+                  background-image: linear-gradient(to right, transparent calc(30ch + 8px), var(--tint) calc(30ch + 8px));
+                  border: 1px solid var(--edge); border-radius: 4px; }
+  .side { flex: 1 1 260px; min-width: 0; font-size: 13px; }
+  .side input, .side textarea.note { font: inherit; width: 100%; padding: 4px 6px; }
+  .warn { color: var(--warn); font-size: 12.5px; white-space: pre-line; }
+  details { margin-top: 6px; font-size: 13px; }
+  details pre { font: 13px/1.35 ui-monospace, Consolas, monospace; white-space: pre-wrap; margin: 4px 0; padding: 6px 8px;
+                background: var(--tint); border-radius: 4px; }
+  button { font: inherit; padding: 3px 10px; cursor: pointer; }
+  .say { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; margin: 6px 0; }
+  .say select { font: inherit; }
+  .chatgrid { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 6px; font-size: 13.5px; }
+  .chatgrid select { font: inherit; max-width: 340px; }
+  .help { font-size: 13px; opacity: .85; margin: 0 0 12px; }
+  label { white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <select id="stage" title="Story point: the story flag a line needs"></select>
+  <select id="place" title="Place"></select>
+  <select id="speaker" title="Speaker"></select>
+  <input id="find" type="search" placeholder="Find text" size="14">
+  <label><input id="current" type="checkbox" checked> also lines still current here</label>
+  <label><input id="editedOnly" type="checkbox"> edited only</label>
+  <button id="newChat">+ New party chat</button>
+  <span id="count"></span>
+  <span id="status">Loading…</span>
+</header>
+<main>
+  <p class="help">One game line per line; the shaded part of a box starts past 30 characters, the widest the game shows.
+    A line of <code>---</code> starts a new text box (a party chat box holds 5 lines). <code>&lt;Name&gt;</code> is the speaker tag,
+    <code>{Place}</code> shows blue, <code>[item]</code> in the item color. Everything you type saves by itself.</p>
+  <div id="chats"></div>
+  <div id="list"></div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const hex = n => "0x" + n.toString(16).toUpperCase();
+let DATA, EDITS = {version: 1, lines: {}, chats: []}, FLAG = new Map(), dirty = false, timer = 0, saving = false;
+
+const stageOf = line => line.on.length ? Math.max(...line.on) : 0;
+
+function flagLabel(flag) {
+  const f = FLAG.get(flag);
+  if (!f) return hex(flag);
+  let s = hex(flag);
+  if (f.where) s += " · set in " + f.where; else s += " · set by the game";
+  if (f.after) s += " · after “" + f.after.slice(0, 48) + "…”";
+  return s;
+}
+
+function fillSelect(sel, options) {
+  sel.replaceChildren(...options.map(([value, text]) => new Option(text, value)));
+}
+
+function setup() {
+  DATA.flags.forEach(f => FLAG.set(f.flag, f));
+  const counts = new Map();
+  DATA.lines.forEach(l => counts.set(stageOf(l), (counts.get(stageOf(l)) || 0) + 1));
+  const stages = [...counts.keys()].sort((a, b) => a - b);
+  fillSelect($("stage"), [["all", "Every line (" + DATA.lines.length + ")"]].concat(stages.map(s =>
+    [s, (s ? flagLabel(s) : "From the start: lines that need no flag") + "  (" + counts.get(s) + ")"])));
+  fillSelect($("place"), [["", "Every place"]].concat(DATA.places.map(p => [p, p])));
+  const speakers = [...new Set(DATA.lines.map(l => l.speaker).filter(Boolean))].sort();
+  fillSelect($("speaker"), [["", "Every speaker"]].concat(speakers.map(s => [s, s])));
+  for (const id of ["stage", "place", "speaker", "current", "editedOnly"]) $(id).addEventListener("change", render);
+  $("find").addEventListener("input", () => { clearTimeout(setup.t); setup.t = setTimeout(render, 250); });
+  $("newChat").addEventListener("click", addChat);
+  const saved = JSON.parse(sessionStorage.getItem("view") || "{}");
+  for (const id of ["stage", "place", "speaker"]) if (saved[id] !== undefined) $(id).value = saved[id];
+  render();
+}
+
+function shown(line) {
+  const stage = $("stage").value, place = $("place").value, speaker = $("speaker").value;
+  const find = $("find").value.trim().toLowerCase();
+  if (place && line.place !== place) return false;
+  if (speaker && line.speaker !== speaker && !line.text.includes("<" + speaker + ">")) return false;
+  if ($("editedOnly").checked && !EDITS.lines[line.key]) return false;
+  if (find) {
+    const edit = EDITS.lines[line.key];
+    const hay = (line.text + "\n" + (edit ? edit.text + "\n" + (edit.note || "") : "")).toLowerCase();
+    if (!hay.includes(find)) return false;
+  }
+  if (stage === "all") return true;
+  const at = Number(stage);
+  if (stageOf(line) === at) return true;
+  return $("current").checked && stageOf(line) < at && !line.off.some(f => f <= at);
+}
+
+function problems(text, boxLimit) {
+  const out = [];
+  let lines = 0, box = 1;
+  text.split("\n").forEach((raw, i) => {
+    if (raw === "---") { lines = 0; box++; return; }
+    if (/^<[^>]*>$/.test(raw)) return;
+    const visible = raw.replace(/<[^>]*>|[{}\[\]]/g, "");
+    if (visible.length > DATA.line_width) out.push("Line " + (i + 1) + " is " + visible.length + " characters (" + DATA.line_width + " fit).");
+    if (boxLimit && ++lines === DATA.page_lines + 1) out.push("Text box " + box + " has more than " + DATA.page_lines + " lines.");
+    const bad = [...new Set([...raw].filter(c => !DATA.letters.includes(c)))];
+    if (bad.length) out.push("Line " + (i + 1) + ": the game's font has no " + bad.map(c => "“" + c + "”").join(" "));
+  });
+  return out.join("\n");
+}
+
+function fit(area) { area.rows = Math.max(2, area.value.split("\n").length + 1); }
+
+function el(tag, props, ...kids) {
+  const node = Object.assign(document.createElement(tag), props || {});
+  node.append(...kids.filter(k => k !== null && k !== undefined && k !== ""));
+  return node;
+}
+
+function chips(line) {
+  const out = [];
+  line.on.forEach(f => out.push(el("span", {className: "chip", title: flagLabel(f), textContent: "needs " + hex(f)})));
+  line.off.forEach(f => out.push(el("span", {className: "chip off", title: flagLabel(f), textContent: "until " + hex(f)})));
+  line.any.forEach(fs => out.push(el("span", {className: "chip", textContent: "needs one of " + fs.map(hex).join(", ")})));
+  line.notall.forEach(fs => out.push(el("span", {className: "chip off", textContent: "until all of " + fs.map(hex).join(", ")})));
+  if (!line.traced) out.push(el("span", {className: "chip off", textContent: line.added ? "added in Retold" : "condition not traced"}));
+  if (line.removed) out.push(el("span", {className: "chip off", textContent: "not shown in Retold"}));
+  return out;
+}
+
+function lineCard(line) {
+  const edit = EDITS.lines[line.key];
+  const area = el("textarea", {className: "game", value: edit ? edit.text : line.text, spellcheck: true});
+  const note = el("input", {placeholder: "Note for this line (optional)", value: edit ? edit.note || "" : ""});
+  const warn = el("div", {className: "warn"});
+  const revert = el("button", {textContent: "Put back", title: "Undo your change to this line"});
+  const card = el("div", {className: "card"},
+    el("div", {className: "meta"}, el("b", {textContent: line.speaker || "(no speaker tag)"}),
+      el("span", {textContent: line.place}),
+      el("span", {textContent: "script " + line.key.slice(0, 3) + (line.index >= 0 ? " #" + line.index : "") , title: line.key + (line.trigger.length ? "  " + line.trigger.join(", ") : "")}),
+      ...chips(line)),
+    el("div", {className: "row"}, area, el("div", {className: "side"}, note, warn, revert, reference(line))));
+  const update = () => {
+    fit(area);
+    warn.textContent = problems(area.value);
+    const changed = area.value !== line.text || note.value.trim() !== "";
+    card.classList.toggle("edited", changed);
+    revert.hidden = area.value === line.text;
+    if (changed) EDITS.lines[line.key] = {script: line.script, index: line.index, speaker: line.speaker, base: line.text, text: area.value, note: note.value.trim()};
+    else delete EDITS.lines[line.key];
+  };
+  area.addEventListener("input", () => { update(); touch(); });
+  note.addEventListener("input", () => { update(); touch(); });
+  revert.addEventListener("click", () => { area.value = line.text; update(); touch(); });
+  update();
+  return card;
+}
+
+function reference(line) {
+  if (!line.original && !line.japanese) return "";
+  const box = el("details", null, el("summary", {textContent: line.original ? "Original game and Japanese" : "Japanese"}));
+  if (line.original) box.append(el("pre", {textContent: line.original}));
+  if (line.japanese) box.append(el("pre", {textContent: line.japanese, lang: "ja"}));
+  return box;
+}
+
+/* ---- new party chats ---- */
+function stageOptions(none) {
+  return [["", none]].concat(DATA.flags.map(f => [f.flag, flagLabel(f.flag)]));
+}
+
+function addChat() {
+  const stage = $("stage").value, place = $("place").value;
+  EDITS.chats.push({
+    where: DATA.chat_places.includes(place) ? place : "Anywhere",
+    from: stage === "all" || stage === "0" ? "" : Number(stage), until: "",
+    with: [], without: [], replaces_hint: false, note: "",
+    talk: [{who: "Jian", face: 0, text: ""}], hint: {who: "Jian", face: 0, text: ""},
+  });
+  touch(); renderChats();
+  $("chats").lastElementChild.scrollIntoView({behavior: "smooth", block: "center"});
+}
+
+function sayRow(say, onRemove) {
+  const who = el("select"); fillSelect(who, DATA.party.map(p => [p, p])); who.value = say.who;
+  const face = el("select", {title: "Expression"}); fillSelect(face, [0, 1, 2, 3].map(n => [n, "face " + n])); face.value = say.face;
+  const area = el("textarea", {className: "game", value: say.text, spellcheck: true});
+  const warn = el("div", {className: "warn"});
+  const update = () => { fit(area); warn.textContent = problems(area.value, true); say.who = who.value; say.face = Number(face.value); say.text = area.value; };
+  for (const node of [who, face]) node.addEventListener("change", () => { update(); touch(); });
+  area.addEventListener("input", () => { update(); touch(); });
+  update();
+  const side = el("div", {className: "side"}, who, " ", face, warn);
+  if (onRemove) side.append(" ", el("button", {textContent: "Remove", onclick: onRemove}));
+  return el("div", {className: "say"}, area, side);
+}
+
+function memberBoxes(chat, key, title) {
+  const wrap = el("span", null, title + " ");
+  DATA.party.filter(p => p !== "Jian").forEach(p => {
+    const box = el("input", {type: "checkbox", checked: chat[key].includes(p)});
+    box.addEventListener("change", () => {
+      chat[key] = chat[key].filter(x => x !== p).concat(box.checked ? [p] : []);
+      touch();
+    });
+    wrap.append(el("label", null, box, " " + p + " "));
+  });
+  return wrap;
+}
+
+function chatCard(chat, index) {
+  const where = el("select"); fillSelect(where, DATA.chat_places.map(p => [p, p])); where.value = chat.where;
+  const from = el("select"); fillSelect(from, stageOptions("from the start")); from.value = chat.from;
+  const until = el("select"); fillSelect(until, stageOptions("no end")); until.value = chat.until;
+  const replaces = el("input", {type: "checkbox", checked: chat.replaces_hint});
+  const note = el("input", {placeholder: "Note (what this chat is for, who it is aimed at)", value: chat.note});
+  const sync = () => {
+    chat.where = where.value; chat.from = from.value === "" ? "" : Number(from.value);
+    chat.until = until.value === "" ? "" : Number(until.value); chat.replaces_hint = replaces.checked; chat.note = note.value;
+    touch();
+  };
+  for (const node of [where, from, until, replaces]) node.addEventListener("change", sync);
+  note.addEventListener("input", sync);
+  const talk = el("div");
+  chat.talk.forEach((say, i) => talk.append(sayRow(say, chat.talk.length > 1 ? () => { chat.talk.splice(i, 1); touch(); renderChats(); } : null)));
+  return el("div", {className: "card edited"},
+    el("div", {className: "meta"}, el("b", {textContent: "New party chat " + (index + 1)})),
+    el("div", {className: "chatgrid"}, el("label", null, "Where ", where), el("label", null, "From ", from), el("label", null, "Until ", until)),
+    el("div", {className: "chatgrid"}, memberBoxes(chat, "with", "Only when in the party:"), memberBoxes(chat, "without", "Only when not in the party:")),
+    el("div", {className: "side", style: "margin-bottom:6px"}, note),
+    talk,
+    el("button", {textContent: "+ Another box", onclick: () => { chat.talk.push({who: chat.talk.at(-1).who === "Jian" ? "Lucia" : "Jian", face: 0, text: ""}); touch(); renderChats(); }}),
+    el("div", {className: "meta", style: "margin-top:10px"}, "Hint, said last (leave empty for none):"),
+    sayRow(chat.hint, null),
+    el("div", {className: "chatgrid"},
+      el("label", null, replaces, " takes the place of the game's own hint here"),
+      el("button", {textContent: "Copy this chat", title: "Make a second version, for a different party", onclick: () => { EDITS.chats.splice(index + 1, 0, JSON.parse(JSON.stringify(chat))); touch(); renderChats(); }}),
+      el("button", {textContent: "Delete chat", onclick: () => { if (confirmDelete(chat)) { EDITS.chats.splice(index, 1); touch(); renderChats(); } }})));
+}
+
+function confirmDelete(chat) {
+  return chat.talk.every(s => !s.text.trim()) && !chat.hint.text.trim() || window.confirm("Delete this party chat and its text?");
+}
+
+function renderChats() {
+  const stage = $("stage").value;
+  const cards = [];
+  EDITS.chats.forEach((chat, i) => {
+    if (stage === "all" || String(chat.from === "" ? 0 : chat.from) === stage) cards.push(chatCard(chat, i));
+  });
+  const hidden = EDITS.chats.length - cards.length;
+  $("chats").replaceChildren(...(cards.length || hidden ? [el("h2", {textContent: "New party chats" + (hidden ? " (" + hidden + " more at other story points)" : "")})] : []), ...cards);
+}
+
+/* ---- list, saving ---- */
+function render() {
+  sessionStorage.setItem("view", JSON.stringify({stage: $("stage").value, place: $("place").value, speaker: $("speaker").value}));
+  const lines = DATA.lines.filter(shown);
+  const list = $("list");
+  list.replaceChildren();
+  let place = null;
+  for (const line of lines) {
+    if (line.place !== place) { place = line.place; list.append(el("h2", {textContent: place})); }
+    list.append(lineCard(line));
+  }
+  $("count").textContent = lines.length + " lines · " + Object.keys(EDITS.lines).length + " edited · " + EDITS.chats.length + " new chats";
+  renderChats();
+}
+
+function touch() {
+  dirty = true;
+  $("status").className = ""; $("status").textContent = "Saving…";
+  clearTimeout(timer); timer = setTimeout(save, 600);
+}
+
+async function save() {
+  if (saving) { timer = setTimeout(save, 300); return; }
+  saving = true; dirty = false;
+  try {
+    const answer = await fetch("/save", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(EDITS)});
+    if (!answer.ok) throw new Error(answer.status);
+    if (!dirty) { $("status").className = "good"; $("status").textContent = "Saved " + new Date().toLocaleTimeString(); }
+    $("count").textContent = $("count").textContent.replace(/· \d+ edited · \d+ new chats/, "· " + Object.keys(EDITS.lines).length + " edited · " + EDITS.chats.length + " new chats");
+  } catch (error) {
+    dirty = true;
+    $("status").className = "bad"; $("status").textContent = "NOT SAVED: is the editor's window still running? Retrying…";
+    timer = setTimeout(save, 3000);
+  }
+  saving = false;
+}
+
+window.addEventListener("beforeunload", event => { if (dirty) event.preventDefault(); });
+
+(async () => {
+  try {
+    [DATA, EDITS] = await Promise.all([fetch("/data").then(r => r.json()), fetch("/edits").then(r => r.json())]);
+    EDITS.lines = EDITS.lines || {}; EDITS.chats = EDITS.chats || [];
+    setup();
+    $("status").className = "good"; $("status").textContent = "Ready";
+  } catch (error) {
+    $("status").className = "bad"; $("status").textContent = "Could not load: " + error;
+  }
+})();
+</script>
+</body>
+</html>
