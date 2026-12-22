@@ -50,14 +50,27 @@ DEFAULT_OUT = ROOT / "build" / "script_editor" / "script.json"
 OP_SET_FLAG = 0x19
 OP_CALL_IF = 0x0E
 OP_ALL, OP_ANY, OP_NONE = 0x13, 0x14, 0x15
+# ops that hand the interpreter a second piece of code to run (a scene's follow-up, an actor's own
+# routine): {op: offset of the u32 code address}. Found as the only operands that point into code
+# nothing else reaches; what each does beyond that is not traced.
+OP_SIDE_CODE = {0x26: 8, 0x2E: 4, 0x44: 4, 0x4C: 4}
+KIND_SCENE, KIND_TALK, KIND_DELIVERY = (
+    "Story scenes",
+    "Talking to people",
+    "Gad's Express deliveries",
+)
+EVENT_TALK, EVENT_DELIVERY, EVENT_MAP = "var0 == 10", "var0 == 77", "var0 == 1"
+ENDING_MAP = "var1 == 258"
+ENDING = "Ending"
 PARTY_CHAT_SCRIPT = 18
 PAGE_MARK = " | "  # dsde.jp_hint_pairs.decode's page break
 EDITOR_PAGE = "\n---\n"  # the editor's: a line of three dashes
 COMPARES = {0: "==", 1: "!=", 2: ">", 3: ">=", 4: "<", 5: "<="}
 SNIPPET = 70
+MAX_NAME = 20
 # script -> place, in the order the story reaches them (docs/story-npcs.md section 0)
 PLACES = {
-    26: "Opening narration and ending",
+    26: "Opening narration",
     1: "Port Searis",
     2: "Thieves' Woods",
     3: "Perit Village",
@@ -83,6 +96,7 @@ PLACES = {
     24: "Negri Ocean Lab",
     21: "Vile Castle and the endgame",
     PARTY_CHAT_SCRIPT: "Party chat (Y button)",
+    27: ENDING,  # no script 027 has text: the ending's lines are script 026's, on map 258
 }
 STORY_ORDER = {script: i for i, script in enumerate(PLACES)}
 
@@ -113,6 +127,11 @@ def _edges(data: bytes, pc: int, state: frozenset) -> list[tuple[int, frozenset]
         return [(t, state) for t in struct.unpack_from("<II", data, pc + 4)]
     if op in STOP_OPS or op == OP_RET:
         return []
+    if op in OP_SIDE_CODE:
+        side = struct.unpack_from("<I", data, pc + OP_SIDE_CODE[op])[0]
+        code = struct.unpack_from("<I", data, 4)[0]
+        if code <= side < len(data) and side % 4 == 0:
+            return [(side, state), (nxt, state)]
     return [(nxt, state)]
 
 
@@ -152,8 +171,12 @@ def editor_text(raw: str) -> str:
 
 
 def speaker_of(text: str) -> str:
+    """The name in the opening speaker tag. The Retold opening also uses the tag's color for Jian's
+    asides, whole sentences, which are not names."""
     if text.startswith("<") and ">" in text:
-        return text[1 : text.index(">")]
+        name = text[1 : text.index(">")]
+        if len(name) <= MAX_NAME and not set(name) & set(".,!?"):
+            return name
     return ""
 
 
@@ -173,7 +196,13 @@ def summarize(literals: frozenset) -> dict:
             either.append(list(flags))
         else:
             not_all.append(list(flags))
+    kind = KIND_SCENE
+    if EVENT_TALK in trigger:
+        kind = KIND_TALK
+    elif EVENT_DELIVERY in trigger:
+        kind = KIND_DELIVERY
     return {
+        "kind": kind,
         "on": sorted(on),
         "off": sorted(off),
         "any": sorted(either),
@@ -255,12 +284,27 @@ def export(retold_dat: Path) -> dict:
                     **summarize(frozenset()),
                 }
             )
-    lines.sort(key=lambda m: (STORY_ORDER.get(m["script"], len(STORY_ORDER)), m["key"]))
+    kinds = (KIND_SCENE, KIND_TALK, KIND_DELIVERY)
+    for line in lines:
+        if ENDING_MAP in line["trigger"]:
+            line["place"] = ENDING
+    places = list(dict.fromkeys(PLACES.values()))
+    lines.sort(
+        key=lambda m: (
+            places.index(m["place"]) if m["place"] in places else len(places),
+            kinds.index(m["kind"]),
+            not m.get(
+                "added", False
+            ),  # a scene the Retold build adds plays before the old ones
+            m["key"],
+        )
+    )
     flags = _flag_rows(lines, set_at, tested)
     return {
         "lines": lines,
         "flags": flags,
-        "places": list(dict.fromkeys(PLACES.values())),
+        "places": places,
+        "kinds": list(kinds),
         "chat_places": ["Anywhere"]
         + [p.name for p in vars(party_chat_places).values() if isinstance(p, Place)],
         "party": list(FACE_BASE),

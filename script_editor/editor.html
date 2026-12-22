@@ -47,6 +47,7 @@
 <header>
   <select id="stage" title="Story point: the story flag a line needs"></select>
   <select id="place" title="Place"></select>
+  <select id="kind" title="Kind of line"></select>
   <select id="speaker" title="Speaker"></select>
   <input id="find" type="search" placeholder="Find text" size="14">
   <label><input id="current" type="checkbox" checked> also lines still current here</label>
@@ -58,7 +59,9 @@
 <main>
   <p class="help">One game line per line; the shaded part of a box starts past 30 characters, the widest the game shows.
     A line of <code>---</code> starts a new text box (a party chat box holds 5 lines). <code>&lt;Name&gt;</code> is the speaker tag,
-    <code>{Place}</code> shows blue, <code>[item]</code> in the item color. Everything you type saves by itself.</p>
+    <code>{Place}</code> shows blue, <code>[item]</code> in the item color. Everything you type saves by itself.
+    Each place lists its story scenes first, then what people say when you talk to them, then what they say when you
+    bring them a Gad's Express package. Scenes are in the order the game stores them, which is not always the order they play.</p>
   <div id="chats"></div>
   <div id="list"></div>
 </main>
@@ -91,13 +94,14 @@ function setup() {
   fillSelect($("stage"), [["all", "Every line (" + DATA.lines.length + ")"]].concat(stages.map(s =>
     [s, (s ? flagLabel(s) : "From the start: lines that need no flag") + "  (" + counts.get(s) + ")"])));
   fillSelect($("place"), [["", "Every place"]].concat(DATA.places.map(p => [p, p])));
+  fillSelect($("kind"), [["", "Scenes, talk, and deliveries"]].concat(DATA.kinds.map(k => [k, k])));
   const speakers = [...new Set(DATA.lines.map(l => l.speaker).filter(Boolean))].sort();
   fillSelect($("speaker"), [["", "Every speaker"]].concat(speakers.map(s => [s, s])));
-  for (const id of ["stage", "place", "speaker", "current", "editedOnly"]) $(id).addEventListener("change", render);
+  for (const id of ["stage", "place", "kind", "speaker", "current", "editedOnly"]) $(id).addEventListener("change", render);
   $("find").addEventListener("input", () => { clearTimeout(setup.t); setup.t = setTimeout(render, 250); });
   $("newChat").addEventListener("click", addChat);
   const saved = JSON.parse(sessionStorage.getItem("view") || "{}");
-  for (const id of ["stage", "place", "speaker"]) if (saved[id] !== undefined) $(id).value = saved[id];
+  for (const id of ["stage", "place", "kind", "speaker"]) if (saved[id] !== undefined) $(id).value = saved[id];
   render();
 }
 
@@ -105,6 +109,7 @@ function shown(line) {
   const stage = $("stage").value, place = $("place").value, speaker = $("speaker").value;
   const find = $("find").value.trim().toLowerCase();
   if (place && line.place !== place) return false;
+  if ($("kind").value && line.kind !== $("kind").value) return false;
   if (speaker && line.speaker !== speaker && !line.text.includes("<" + speaker + ">")) return false;
   if ($("editedOnly").checked && !EDITS.lines[line.key]) return false;
   if (find) {
@@ -278,13 +283,14 @@ function renderChats() {
 
 /* ---- list, saving ---- */
 function render() {
-  sessionStorage.setItem("view", JSON.stringify({stage: $("stage").value, place: $("place").value, speaker: $("speaker").value}));
+  sessionStorage.setItem("view", JSON.stringify({stage: $("stage").value, place: $("place").value, kind: $("kind").value, speaker: $("speaker").value}));
   const lines = DATA.lines.filter(shown);
   const list = $("list");
   list.replaceChildren();
   let place = null;
   for (const line of lines) {
-    if (line.place !== place) { place = line.place; list.append(el("h2", {textContent: place})); }
+    const heading = line.place + (line.place === line.kind ? "" : " · " + line.kind);
+    if (heading !== place) { place = heading; list.append(el("h2", {textContent: heading})); }
     list.append(lineCard(line));
   }
   $("count").textContent = lines.length + " lines · " + Object.keys(EDITS.lines).length + " edited · " + EDITS.chats.length + " new chats";
