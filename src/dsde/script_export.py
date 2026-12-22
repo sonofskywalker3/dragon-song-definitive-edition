@@ -222,6 +222,7 @@ def export(retold_dat: Path) -> dict:
         (c.script, c.op): c.new
         for c in changes(VANILLA_SCRIPTS.read_bytes(), retold_dat.read_bytes())
     }
+    retold = _scripts(retold_dat.read_bytes())
     lines = []
     set_at: dict[int, list[tuple[int, int]]] = defaultdict(list)
     tested: dict[int, int] = defaultdict(int)
@@ -230,6 +231,8 @@ def export(retold_dat: Path) -> dict:
         if not ops:
             continue
         known = conditions(data)
+        # a line the original reaches and the Retold build's code no longer does (a replaced scene)
+        still = known if retold[script] == data else conditions(retold[script])
         for flag, sites in flag_sets(data, known).items():
             set_at[flag] += [(script, pc) for pc in sites]
         jp_path = JP_DIR / f"{script:03d}.bin"
@@ -261,7 +264,8 @@ def export(retold_dat: Path) -> dict:
                     if index < len(jp_ops)
                     else "",
                     "traced": message.op in known,
-                    "removed": (script, message.op) in now and changed is None,
+                    "removed": ((script, message.op) in now and changed is None)
+                    or (message.op in known and message.op not in still),
                     **cond,
                 }
             )

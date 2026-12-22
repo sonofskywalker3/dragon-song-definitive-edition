@@ -52,6 +52,7 @@
   <input id="find" type="search" placeholder="Find text" size="14">
   <label><input id="current" type="checkbox" checked> also lines still current here</label>
   <label><input id="editedOnly" type="checkbox"> edited only</label>
+  <label title="Lines of the original game that the Retold edition no longer plays"><input id="dropped" type="checkbox"> replaced lines</label>
   <button id="newChat">+ New party chat</button>
   <span id="count"></span>
   <span id="status">Loading…</span>
@@ -97,7 +98,7 @@ function setup() {
   fillSelect($("kind"), [["", "Scenes, talk, and deliveries"]].concat(DATA.kinds.map(k => [k, k])));
   const speakers = [...new Set(DATA.lines.map(l => l.speaker).filter(Boolean))].sort();
   fillSelect($("speaker"), [["", "Every speaker"]].concat(speakers.map(s => [s, s])));
-  for (const id of ["stage", "place", "kind", "speaker", "current", "editedOnly"]) $(id).addEventListener("change", render);
+  for (const id of ["stage", "place", "kind", "speaker", "current", "editedOnly", "dropped"]) $(id).addEventListener("change", render);
   $("find").addEventListener("input", () => { clearTimeout(setup.t); setup.t = setTimeout(render, 250); });
   $("newChat").addEventListener("click", addChat);
   const saved = JSON.parse(sessionStorage.getItem("view") || "{}");
@@ -108,6 +109,7 @@ function setup() {
 function shown(line) {
   const stage = $("stage").value, place = $("place").value, speaker = $("speaker").value;
   const find = $("find").value.trim().toLowerCase();
+  if (line.removed && !$("dropped").checked && !EDITS.lines[line.key]) return false;
   if (place && line.place !== place) return false;
   if ($("kind").value && line.kind !== $("kind").value) return false;
   if (speaker && line.speaker !== speaker && !line.text.includes("<" + speaker + ">")) return false;
@@ -153,7 +155,7 @@ function chips(line) {
   line.any.forEach(fs => out.push(el("span", {className: "chip", textContent: "needs one of " + fs.map(hex).join(", ")})));
   line.notall.forEach(fs => out.push(el("span", {className: "chip off", textContent: "until all of " + fs.map(hex).join(", ")})));
   if (!line.traced) out.push(el("span", {className: "chip off", textContent: line.added ? "added in Retold" : "condition not traced"}));
-  if (line.removed) out.push(el("span", {className: "chip off", textContent: "not shown in Retold"}));
+  if (line.removed) out.push(el("span", {className: "chip off", textContent: "replaced: Retold no longer plays this"}));
   return out;
 }
 
