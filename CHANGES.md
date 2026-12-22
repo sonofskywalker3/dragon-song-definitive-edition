@@ -61,8 +61,8 @@ the design are in [docs/design.md](docs/design.md).
 
 - **One battle mode.** The Combat / Virtue switch is gone: every battle gives experience, items, and silver.
 - **Battles drop silver**: each enemy's experience value, counted at no more than 4 levels above its area's own
-  level, so a party far above an area is not paid more and more for the same enemies (the cap is not yet
-  released; thanks to nf6429 for the report that silver came in too fast). The victory screen counts your silver up from what you
+  level, so a party far above an area is not paid more and more for the same enemies (the cap is new in
+  v0.1.11; thanks to nf6429 for the report that silver came in too fast). The victory screen counts your silver up from what you
   carried, as it counts each character's experience up from their total, and a second page lists the items received.
 - **Bosses give experience** (in the original they gave almost none): about ten regular enemies' worth from the
   area they are fought in.
@@ -255,10 +255,10 @@ original's, scene for scene.
 
 - A crash when an enemy was killed by a counterattack during its own attack (v0.1.3).
 - The System list's "Quit Game" plank no longer stays on screen in Message Speed and on the Save screen, where
-  it covered the play time (not yet released).
+  it covered the play time (v0.1.11).
 - On the enemy picker with four enemies in one row, touching PAGE no longer leaves the cursor on an empty cell
-  where A did nothing (not yet released).
-- After a card or ring is taken off, the equip box no longer keeps its icon on the worn line (not yet released).
+  where A did nothing (v0.1.11).
+- After a card or ring is taken off, the equip box no longer keeps its icon on the worn line (v0.1.11).
 
 ## Version history
 
@@ -268,6 +268,16 @@ gameplay, interface, and pacing change and keeps the original story and dialogue
 the Classic edition plus the rewrite: the new narration, the new wake-up, and the story work to come. Earlier
 releases were a single patch with the rewritten opening, like today's Retold edition. (The editions were first
 published as Engine and Story; the names changed the same day.)
+
+### v0.1.11 (2026-12-22)
+
+- Silver balance: each enemy's silver is counted at no more than 4 levels above its area's own level, so a party
+  far above an area no longer earns more and more from the same enemies. Experience is unchanged
+  ([docs/plan-silver.md](docs/plan-silver.md);
+  [issue 2](https://github.com/sonofskywalker3/dragon-song-definitive-edition/issues/2), reported by nf6429).
+- Fixed the "Quit Game" plank staying on screen in Message Speed and on the Save screen, the enemy picker's PAGE
+  tab leaving the cursor on an empty cell with four enemies in a row, and the equip box keeping a card's or ring's
+  icon after it was taken off.
 
 ### v0.1.10 (2026-12-12)
 
