@@ -60,13 +60,13 @@ the design are in [docs/design.md](docs/design.md).
 ### Rewards
 
 - **One battle mode.** The Combat / Virtue switch is gone: every battle gives experience, items, and silver.
-- **Battles drop silver**: three quarters of each enemy's experience value (the quarter off is not yet released), counted at no more than 4 levels above its area's own
+- **Battles drop silver**: three quarters of each enemy's experience value (the quarter off is new in v0.1.12), counted at no more than 4 levels above its area's own
   level, so a party far above an area is not paid more and more for the same enemies (the cap is new in
   v0.1.11; thanks to nf6429 for the report that silver came in too fast). The victory screen counts your silver up from what you
   carried, as it counts each character's experience up from their total, and a second page lists the items received.
 - **The first blue chest is worth opening.** Sneakers (sold in the first town) and Clogs (in the first blue chest
   and in Perit) trade attack and price: Sneakers are now attack 15 for 40 silver, Clogs attack 30 for 100. In the
-  original you could buy the stronger pair before your first fight (not yet released; thanks to nf6429).
+  original you could buy the stronger pair before your first fight (new in v0.1.12; thanks to nf6429).
 - **Bosses give experience** (in the original they gave almost none): about ten regular enemies' worth from the
   area they are fought in.
 - **Characters out of the party earn the same experience as the party**, including characters who have not
@@ -113,7 +113,7 @@ the design are in [docs/design.md](docs/design.md).
 ### Controls
 
 - **No microphone.** Run from a battle by holding L and R together for half a second on the command screen; the
-  battle sign says HOLD L+R instead of MIC (it said L+R before; not yet released, thanks to nf6429). L and R no longer fast-forward.
+  battle sign says HOLD L+R instead of MIC (it said L+R before v0.1.12; thanks to nf6429). L and R no longer fast-forward.
 
 ### Story mechanics
 
@@ -249,7 +249,7 @@ original's, scene for scene.
   talked to. This changes the story's path, so it is Retold only; the Classic edition keeps the original's.
 - **Cherenkov's lobby line** points you to Fountain Square.
 - The Y-button think-aloud no longer opens with a stray "Anyway...".
-- **Two swapped directions put right, in both editions** (not yet released). Enos in Perit Village now says the Red Dragon is in
+- **Two swapped directions put right, in both editions** (v0.1.12). Enos in Perit Village now says the Red Dragon is in
   the west and the Black Dragon in the east, and Janice in Rebric Village now says the right exit leads to the
   East Moto Rainforest and the left exit to the West Moto Rainforest. The English release had each pair the wrong
   way round; the Japanese release, the world map, and the party's own later lines all agree with the fix.
@@ -275,6 +275,17 @@ gameplay, interface, and pacing change and keeps the original story and dialogue
 the Classic edition plus the rewrite: the new narration, the new wake-up, and the story work to come. Earlier
 releases were a single patch with the rewritten opening, like today's Retold edition. (The editions were first
 published as Engine and Story; the names changed the same day.)
+
+### v0.1.12 (2026-12-22)
+
+- Battles pay a quarter less silver, bosses included, so income sits closer to Lunar 1's and 2's for this game's
+  smaller party, its sold trophies, and its deliveries ([docs/plan-silver.md](docs/plan-silver.md)).
+- New switch, "Fix equipment balance". Its first change: Sneakers and Clogs trade attack and price (Sneakers 15 for
+  40 silver, Clogs 30 for 100), so the first blue chest beats what the first town sells
+  ([issue 2](https://github.com/sonofskywalker3/dragon-song-definitive-edition/issues/2), reported by nf6429).
+- The battle sign says HOLD L+R instead of L+R (same report).
+- Two lines gave compass directions the wrong way round: Enos on the Red and Black Dragons, and Janice on the two
+  Moto Rainforests. Fixed in both editions.
 
 ### v0.1.11 (2026-12-22)
 
