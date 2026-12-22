@@ -362,7 +362,7 @@ SWITCHES: tuple[Switch, ...] = (
         SPELLS,
         "MP items restore a flat amount",
         "Mental Gum and Mental Drop restore a set amount of MP, not a share of max MP. Mental Gum costs 1000 "
-        "and is sold in item shops from the third town on.",
+        "and is sold in item shops from the third town on. A new game no longer starts with four to sell.",
         ("mp-items",),
     ),
     Switch(

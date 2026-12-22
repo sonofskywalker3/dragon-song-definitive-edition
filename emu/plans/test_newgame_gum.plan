@@ -1,0 +1,11 @@
+# mp-items: a new game starts with ten Healing Gums and no Mental Gum (four in the original). Run without --save.
+wait 1800
+touch 40 108 5
+wait 300
+press A 5
+wait 200
+press A 3
+wait 60
+peek u32 0x020B4824 silver
+peek u8 0x0213BA43 healing_gum
+peek u8 0x0213BA45 mental_gum

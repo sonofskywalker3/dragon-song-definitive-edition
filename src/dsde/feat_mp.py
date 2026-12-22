@@ -6,7 +6,7 @@ New costs change only what casting takes (func_0206aabc, which also applies the 
 reductions): spells are learned by level (feat_spell_levels.py), not when max MP reaches the cost.
 """
 
-from dsde.patching import AsmPatch, CaveCode, Feature, Patch
+from dsde.patching import ARM_NOP, AsmPatch, Feature, Patch
 
 
 SPELL_COST_TABLE = 0x0209497C  # u32 cost at +4 of each 0x0C-byte spell entry
@@ -70,22 +70,12 @@ ITEM_PRICE = 0x10
 MENTAL_GUM = 0x116
 MENTAL_GUM_PRICE_OLD = 30
 MENTAL_GUM_PRICE = 1000
-# Shops buy an item for half its price (func_0206b7ac). At the new price that is 500 silver, and a new game starts with
-# four Gums, 2,000 silver at the first shop against a purse of 150 (nf6429, GitHub issue 2). So a Gum still sells for
-# what it did in the original. The hook is the function's halving step: r0 = price, r2 = item id * ITEM_ENTRY_SIZE.
-MENTAL_GUM_SELL_PRICE = MENTAL_GUM_PRICE_OLD // 2
-SELL_HALF = 0x0206B7D4
-SELL_HALF_WORD = 0xE1A000C0  # asr r0, r0, #1
-SELL_GUM_ASM = f"""
-    ldr   r1, gum_offset
-    cmp   r2, r1
-    moveq r0, #{MENTAL_GUM_SELL_PRICE}
-    bxeq  lr
-    asr   r0, r0, #1
-    b     {SELL_HALF + 4:#x}
-gum_offset:
-    .word {MENTAL_GUM * ITEM_ENTRY_SIZE:#x}
-"""
+# Shops buy an item for half its price, so a Mental Gum sells for 500, what Lunar 1 pays for a Star Light. A new game
+# started with four, 2,000 silver at the first shop against a purse of 150 (nf6429, GitHub issue 2). A new game no
+# longer has any (func_02055760 adds them after ten Healing Gums): spells cost about 40% of what they did, and healing
+# statues are free. The Gums found later are in five chests, from Roland Forest on.
+NEW_GAME_ADD_GUM = 0x020557C4
+NEW_GAME_ADD_GUM_WORD = 0xEB005870  # bl func_0206b98c (inventory, Mental Gum, 4)
 SHOP_LIST_SIZE = 0x3C
 ITEM_SHOP_SLOT = 3
 ITEM_SHOPS = {  # town script: shop list base (slot 1)
@@ -144,16 +134,11 @@ MP_ITEMS = Feature(
             MENTAL_GUM_PRICE,
             "Mental Gum costs 1000",
         ),
-        CaveCode(
-            "cave_sell_gum", SELL_GUM_ASM, "Mental Gum sells for its original price"
-        ),
-        AsmPatch(
-            SELL_HALF,
-            SELL_HALF + 4,
-            SELL_HALF_WORD,
-            SELL_HALF_WORD,
-            "b ${cave_sell_gum}",
-            "Mental Gum sells for its original price",
+        Patch(
+            NEW_GAME_ADD_GUM,
+            NEW_GAME_ADD_GUM_WORD,
+            ARM_NOP,
+            "a new game has no Mental Gum",
         ),
         *_shop_patches(),
     ),

@@ -136,8 +136,9 @@ the design are in [docs/design.md](docs/design.md).
   goes at the end, so nothing you already have moves; an all-enemy or all-ally version takes the place of the
   single-target spell it replaces.
 - **Mental Gum restores 20 MP and Mental Drop 50 MP**, instead of a small share of max MP. Mental Gum costs 1000
-  silver and is sold in every item shop from the third town on, but sells for 15 as in the original (it sold for 500
-  until now, not yet released; thanks to nf6429); Mental Drop is still a rare reward.
+  silver and is sold in every item shop from the third town on; Mental Drop is still a rare reward.
+- **A new game no longer starts with four Mental Gums** (not yet released; thanks to nf6429). At the new price they
+  sold for 500 each, 2,000 silver before the first fight. Cheaper spells make up for them.
 
 ## Cards and rings
 
