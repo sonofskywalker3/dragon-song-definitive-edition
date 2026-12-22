@@ -2,8 +2,8 @@
 # or at four levels above the area's base level when it rolled higher (enemy levels follow the party's).
 # Delrich Temple (map 6, base level 4), forced formation of four Ticks (row 40: EXP 6 at level 0, 570 at 98).
 # Battle 1, a strong Jian alone at level index 0: the Ticks are level 4, 29 EXP each; pool 116, silver + 116
-# (150 -> 266), the same as before the rule. Battle 2, his level index pinned to 18: the Ticks roll level 16 to
-# 18 and the pool is 397, but each pays as at level 8, 52: silver + 208 (266 -> 474). The sr_pour shots catch the Silver line
+# less a quarter, 87 (150 -> 237). Battle 2, his level index pinned to 18: the Ticks roll level 16 to
+# 18 and the pool is 397, but each pays as at level 8, 52: 208 less a quarter, silver + 156 (237 -> 393). The sr_pour shots catch the Silver line
 # counting up alongside the EXP in both battles. Run with --save.
 include boot_from_save
 include cheats_strong

@@ -166,11 +166,13 @@ FIX_SAVE_GLITCH = Feature(
 # battle's pool (0x02053674, func_02053384) also adds silver to cave_silver_pending: the enemy's EXP at its own
 # level, or at SILVER_LEVEL_CAP levels above the area's base level when it rolled higher. Enemy levels follow the
 # party's, so without the cap a party far above an area was paid far more for the same enemies. At the EXP step
-# func_02052fb8 fetches the pool (before the game doubles it) and the hook pays the pending silver, which is
+# func_02052fb8 fetches the pool (before the game doubles it) and the hook pays the pending silver less a quarter
+# (SILVER_CUT_SHIFT: silver - silver / 4, rounded up; the party is smaller than Lunar 1's and 2's), which is
 # also kept in cave_silver_gained for the Silver line on the result-screens EXP page.
 SILVER = 0x020B4824
 SILVER_CAP = 999_999
 SILVER_LEVEL_CAP = 4
+SILVER_CUT_SHIFT = 2
 GET_EXP_POOL = 0x0202AF34
 SILVER_HOOK = 0x02052FE0
 KILL_EXP_ADD = 0x02053674  # `bl func_0202af3c` (battle, EXP): r4 = the dead enemy's offset in the stat records
@@ -252,6 +254,7 @@ kill_rows:
     str   r0, [r1]
     ldr   r1, silver_pending
     ldr   r4, [r1]
+    sub   r4, r4, r4, lsr #{SILVER_CUT_SHIFT}
     mov   r2, #0
     str   r2, [r1]
     ldr   r1, silver_gained

@@ -1446,6 +1446,11 @@ with the Four Dragons? So what's he playing at?" (Francesca, 008 #21) and "Ignat
 Dragonmaster, right? The guardian of the Goddess? So why's he causing all this trouble?" (Lena, 015 #67)
 (docs/story-npcs.md 2.6). Everything below is **suggested**.
 
+**Idea to keep (Jeff, 2026-12-22), for the winnable Ignatius fight: everyone gets into it.** When an ally falls, a
+reserve member steps into the place; or Ignatius himself disables someone and another jumps in. It fits beat 21
+("Fights Ignatius, with everyone"). It means the player has a reason to keep all five equipped. Not designed or
+built; swapping a member in during a battle has not been looked into.
+
 ### 11.1 His history: three options
 
 What any version must fit: he took the White Dragon's trial and became a Dragonmaster (006 #5); he is "the

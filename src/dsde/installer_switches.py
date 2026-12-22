@@ -235,8 +235,9 @@ SWITCHES: tuple[Switch, ...] = (
         21,
         BATTLES,
         "Silver from battles",
-        "Each enemy pays its experience value in silver, counted at no more than 4 levels above its area's own level.",
-        ("silver-drops",),
+        "Enemies pay silver as well as experience, balanced against the shops' prices. Jian's first two shop shoes "
+        "trade places in price and attack, so the first blue chest is worth opening.",
+        ("silver-drops", "early-shoes"),
     ),
     Switch(
         22,
@@ -423,14 +424,6 @@ SWITCHES: tuple[Switch, ...] = (
         "Gad's Express jobs grow with the journey",
         "Delivery offices offer jobs whose items you can find by then, and one future job that pays more.",
         ("gad-express",),
-    ),
-    Switch(
-        49,
-        EXTRAS,
-        "Early shoes in order",
-        "Sneakers (attack 15, 40 silver) and Clogs (attack 30, 100 silver) trade places, so the first blue chest "
-        "beats what the first town sells.",
-        ("early-shoes",),
     ),
     Switch(
         47,

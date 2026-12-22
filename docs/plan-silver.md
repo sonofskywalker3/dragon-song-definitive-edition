@@ -7,7 +7,8 @@ issue 2) reported "you gain way too much gold per fight".
 
 - Each enemy beaten pays silver equal to its experience value at its own level, **or at 4 levels above the area's
   base level when it rolled higher** (`SILVER_LEVEL_CAP` in `src/dsde/features.py`, feature `silver-drops`).
-- Bosses are unchanged: a boss is fought at its area's level, so its silver is still its experience.
+- **The battle's total is then cut by a quarter** (`SILVER_CUT_SHIFT`, 2026-12-22; see "Party size and other income").
+- A boss is fought at its area's level, so only the quarter comes off its silver.
 - Before this rule a battle paid its whole experience pool, at whatever level the enemies rolled.
 
 Why a cap and not a smaller number: enemy levels follow the party's (the party's highest level minus 0 to
@@ -72,7 +73,7 @@ Reading it:
 - Perit and Port Olbeage come after very few battles, so nobody but a thorough player can buy much there (3 to
   35%) under any rule tried. Their prices, not the silver rate, are the lever.
 
-## Party size and other income (2026-12-22, not built)
+## Party size and other income (2026-12-22: 3/4 pay built)
 
 The Lunar yardstick counts battle and chest silver against every upgrade for the party of four or five. The table
 sets this game beside it with the party that is really there (two or three), for the guide-paced player. "All" adds
@@ -90,7 +91,12 @@ sold trophies, boss loot, deliveries (one per trip), and spare chest gear sold.
 Lunar: 0.55 to 0.86 after the first island, 0.73 at the last shop. A smaller party does not make this game cheaper,
 because each member's gear costs more battles here (14 to 40 per town in the middle of the game, against 8 to 22).
 The other income does: with it the guide-paced player passes Lunar's range from Noapeace on, and 3/4 pay brings the
-whole back near it.
+whole back near it. Built in both editions.
+
+**Retold may need more silver later.** Once any of the five can be called into the party, a player has to equip
+whoever they may want to use, so upgrades cost more in all. Run the model again with the real party rules then; the
+cut can be made smaller or dropped in Retold alone. The installer keeps one silver switch, "Silver from battles":
+the amount is part of it (and so are the Sneakers and Clogs), never a choice of its own.
 
 ## Limits of the model
 
@@ -100,6 +106,9 @@ whole back near it.
 - Deliveries are one per trip at mean fees; a player who farms them earns more.
 
 ## Test
+
+Since the quarter cut the two battles below pay 87 and 156 (150 to 237 to 393), on Classic and Retold; the amounts
+in the text are from before it.
 
 `emu/plans/test_silver_rule.plan` (run with `--save`): Delrich Temple (base level 4), four Ticks. Jian at level
 index 0: Ticks at level 4, pool 116, silver 150 to 266. Jian pinned to level index 18: Ticks at level 16 to 18,

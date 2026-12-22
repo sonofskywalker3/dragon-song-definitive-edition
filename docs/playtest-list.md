@@ -20,11 +20,11 @@ v0.1.10: build from that branch (`uv run python -m dsde.patches`, and `--edition
    Then Quit Game itself, back to the title, and Continue.
 5. **Taking a card or ring off.** Items, Cards (or Accessories for a dragon ring), A on the worn one: the worn
    line should show the black square of an empty slot, not the old icon.
-6. **Silver per battle.** A kill now pays its experience value at no more than 4 levels above the area's own
+6. **Silver per battle.** A kill now pays three quarters of its experience value, at no more than 4 levels above the area's own
    level ([plan-silver.md](plan-silver.md)). Go back to an early area with a strong party (the Thieves' Woods or
    the Delrich Temple): a battle should pay clearly less silver than the experience it gives, and the Silver line
-   should still count up alongside the experience and finish with it. In an area at your own level the two
-   amounts should be close. Note how the purse feels at each new shop: what you could and could not afford.
+   should still count up alongside the experience and finish with it. In an area at your own level the silver
+   should be about three quarters of the experience. The first area is the place to watch for too little. Note how the purse feels at each new shop: what you could and could not afford.
 
 ## Worth a look while playing
 

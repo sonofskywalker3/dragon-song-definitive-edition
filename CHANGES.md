@@ -60,7 +60,7 @@ the design are in [docs/design.md](docs/design.md).
 ### Rewards
 
 - **One battle mode.** The Combat / Virtue switch is gone: every battle gives experience, items, and silver.
-- **Battles drop silver**: each enemy's experience value, counted at no more than 4 levels above its area's own
+- **Battles drop silver**: three quarters of each enemy's experience value (the quarter off is not yet released), counted at no more than 4 levels above its area's own
   level, so a party far above an area is not paid more and more for the same enemies (the cap is new in
   v0.1.11; thanks to nf6429 for the report that silver came in too fast). The victory screen counts your silver up from what you
   carried, as it counts each character's experience up from their total, and a second page lists the items received.
